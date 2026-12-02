@@ -1282,6 +1282,70 @@ createApp({
         const eveningRevealExpanded = ref(false);
         let autoExpandedEveningOnce = false;
         const summaryMode = ref('today');
+
+        // ===== P0-2 轻量核心埋点（严格仅 6 个事件、5 个非敏感字段，绝不采集金额/份额/成本） =====
+        const ALLOWED_TRACK_EVENTS = new Set([
+            'fund_search',
+            'holding_add',
+            'penetration_run',
+            'reconcile_view',
+            'push_subscribe',
+            'share_click'
+        ]);
+        const recentTrackedEvents = [];
+        let lastPenetrationTrackAt = 0;
+
+        function formatBeijingIso(ms) {
+            const bj = new Date((Number.isFinite(ms) ? ms : Date.now()) + 8 * 3600 * 1000);
+            const pad2 = n => String(n).padStart(2, '0');
+            return `${bj.getUTCFullYear()}-${pad2(bj.getUTCMonth() + 1)}-${pad2(bj.getUTCDate())}T${pad2(bj.getUTCHours())}:${pad2(bj.getUTCMinutes())}:${pad2(bj.getUTCSeconds())}+08:00`;
+        }
+
+        function resolveCleanTrackPage(customPage) {
+            const raw = String(customPage || (typeof window !== 'undefined' && window.location?.pathname) || '/zh/').trim();
+            const noQuery = raw.split('?')[0].split('#')[0] || '/zh/';
+            return noQuery.startsWith('/') ? noQuery.slice(0, 80) : `/${noQuery.slice(0, 79)}`;
+        }
+
+        function trackEvent(eventName, opts = {}) {
+            const ev = String(eventName || '').trim();
+            if (!ALLOWED_TRACK_EVENTS.has(ev)) return null;
+            const rawCode = String(opts.code || '').trim();
+            const payload = {
+                event: ev,
+                ts: formatBeijingIso(fundNow()),
+                page: resolveCleanTrackPage(opts.page),
+                code: /^\d{6}$/.test(rawCode) ? rawCode : '',
+                isDemo: Boolean(opts.isDemo !== undefined ? opts.isDemo : demoMode.value)
+            };
+            recentTrackedEvents.push(payload);
+            if (recentTrackedEvents.length > 50) recentTrackedEvents.shift();
+            try {
+                const body = JSON.stringify(payload);
+                if (opts.beacon && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && typeof Blob !== 'undefined') {
+                    navigator.sendBeacon('/api/event', new Blob([body], { type: 'application/json' }));
+                } else if (typeof fetch === 'function') {
+                    Promise.resolve(fetch('/api/event', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body,
+                        keepalive: true
+                    })).catch(() => {});
+                }
+            } catch {}
+            return payload;
+        }
+
+        function trackPenetrationOnce(primaryCode = '') {
+            const nowMs = Date.now();
+            if (nowMs - lastPenetrationTrackAt < 600) return;
+            lastPenetrationTrackAt = nowMs;
+            trackEvent('penetration_run', { code: primaryCode || overlapItems.value[0]?.code || '' });
+        }
+
+        function recordPushSubscribe(code = '') {
+            return trackEvent('push_subscribe', { code });
+        }
         const TABLE_DENSITY_KEY = 'jijin_table_density_v1';
         let initTableDensity = 'compact';
         try {
@@ -1455,8 +1519,14 @@ createApp({
         };
         function switchWorkspaceTab(tab, updateHash = false) {
             if (!['portfolio', 'board', 'overlap'].includes(tab)) return;
+            const prevTab = activeWorkspaceTab.value;
             activeWorkspaceTab.value = tab;
-            if (tab === 'overlap') overlapExpanded.value = true;
+            if (tab === 'overlap') {
+                overlapExpanded.value = true;
+                if (prevTab !== 'overlap' && overlapItems.value.length >= 2) {
+                    trackPenetrationOnce(overlapItems.value[0]?.code || '');
+                }
+            }
             if (updateHash && typeof window !== 'undefined' && window.history?.replaceState) {
                 const hash = tab === 'board' ? '#fund-screener' : (tab === 'overlap' ? '#fund-overlap' : '#my-holdings');
                 try { window.history.replaceState(null, '', window.location.pathname + window.location.search + hash); } catch {}
@@ -1622,6 +1692,9 @@ createApp({
         async function loadOverlapData(codes, force = false) {
             const targets = [...new Set((codes || []).filter(c => /^\d{6}$/.test(c)))];
             if (!targets.length) return;
+            if (overlapItems.value.length >= 2) {
+                trackPenetrationOnce(overlapItems.value[0]?.code || targets[0] || '');
+            }
             overlapLoading.value = true;
             try {
                 const posTasks = targets.map(async code => {
@@ -1941,16 +2014,19 @@ createApp({
             const query = quickSearchInput.value.trim();
             if (!query) return;
             if (/^\d{6}$/.test(query)) {
+                trackEvent('fund_search', { code: query });
                 openFundByCode(query);
                 quickSearchInput.value = '';
                 return;
             }
             const match = HOT_FUNDS_CATALOG.find(h => h.name.includes(query) || h.code.includes(query));
             if (match) {
+                trackEvent('fund_search', { code: match.code });
                 openFundByCode(match.code);
                 quickSearchInput.value = '';
                 return;
             }
+            trackEvent('fund_search', { code: '' });
             showToast('未找到匹配基金，请输入 6 位基金代码精确查询', 'info');
         }
 
@@ -1976,6 +2052,7 @@ createApp({
                 group: ''
             });
             saveHoldings(holdings.value);
+            trackEvent('holding_add', { code, isDemo: false });
             showToast(`已将 ${name} 加入自选列表`, 'success');
             refreshAll();
         }
@@ -2605,6 +2682,7 @@ createApp({
                     } else { return; }
                 } else {
                     holdings.value.push({ ...nextHolding, createdAt: savedAt, updatedAt: savedAt });
+                    trackEvent('holding_add', { code, isDemo: false });
                     showToast('已添加: ' + code, 'success');
                 }
             }
@@ -3350,6 +3428,7 @@ createApp({
                         updated++;
                     } else {
                         holdings.value.push({ ...nextRec, group: '', createdAt: nextRec.baselineAt, updatedAt: nextRec.baselineAt });
+                        if (added === 0) trackEvent('holding_add', { code: item.code, isDemo: false });
                         added++;
                     }
                 }
@@ -3445,6 +3524,7 @@ createApp({
             }
             reportCardTab.value = nextTab;
             reportCardOpen.value = true;
+            trackEvent('share_click', { code: workspace.detailCode.value || '' });
             nextTick(redrawReportCanvas);
             if (nextTab === 'closing') hydratePortfolioOverlapForCard();
         }
@@ -3469,6 +3549,7 @@ createApp({
             document.body.appendChild(link);
             link.click();
             link.remove();
+            trackEvent('share_click', { code: workspace.detailCode.value || '' });
             showToast('已下载高清日报卡片 PNG', 'success');
         }
 
@@ -3482,6 +3563,7 @@ createApp({
                 const blob = await new Promise(resolve => reportCanvas.value.toBlob(resolve, 'image/png'));
                 if (!blob) throw new Error('生成图片失败');
                 await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                trackEvent('share_click', { code: workspace.detailCode.value || '' });
                 showToast('日报卡片图片已复制到剪贴板', 'success');
             } catch {
                 showToast('浏览器未授予剪贴板图片权限，请直接点击「下载高清 PNG」', 'info');
@@ -3493,6 +3575,7 @@ createApp({
             if (!text) return;
             try {
                 await navigator.clipboard.writeText(text);
+                trackEvent('share_click', { code: workspace.detailCode.value || '' });
                 showToast('文字战报已复制到剪贴板', 'success');
             } catch {
                 showToast('请手动全选下方文本框复制', 'info');
@@ -3737,6 +3820,15 @@ createApp({
         watch([reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, closingReportData, eveningReveal, meditationPresence, calmThreeLines, dca108Stats], () => {
             if (reportCardOpen.value) nextTick(redrawReportCanvas);
         });
+        watch(summaryMode, (mode) => {
+            if (mode === 'reconcile') trackEvent('reconcile_view');
+        });
+        watch(eveningRevealExpanded, (expanded, prev) => {
+            if (expanded && !prev) trackEvent('reconcile_view');
+        });
+        watch(() => workspace.detailTab.value, (tab) => {
+            if (tab === 'review') trackEvent('reconcile_view', { code: workspace.detailCode.value || '' });
+        });
         watch(eveningReveal, (rev) => {
             if (!autoExpandedEveningOnce && rev && rev.phase === 'reconciled' && beijingDate(currentTime.value).getUTCHours() >= 19) {
                 eveningRevealExpanded.value = true;
@@ -3872,7 +3964,8 @@ createApp({
             pauseMeditationTimer, resetMeditationTimer, rerollMyZenAlias, confirmHoldCalmly,
             dca108State, dca108Expanded, dca108Form, dca108MoodOptions, dca108BeadCoords, dca108Stats, dca108FundOptions,
             dca108BackfillCount, dca108BackfillAmount, submitDca108Checkin, toggleDca108Sound,
-            applyDca108Backfill, deleteDca108Record
+            applyDca108Backfill, deleteDca108Record,
+            trackEvent, recordPushSubscribe, recentTrackedEvents
         };
     }
 }).mount('#app');

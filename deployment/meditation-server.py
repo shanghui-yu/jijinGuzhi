@@ -24,6 +24,38 @@ SESSION_TTL_SECONDS = 75.0
 MAX_ACTIVE_SESSIONS = 2000
 MAX_VISIBLE_SITTERS = 36
 COMPLETE_COOLDOWN_SECONDS = 50.0
+ALLOWED_EVENTS = (
+    "fund_search",
+    "holding_add",
+    "penetration_run",
+    "reconcile_view",
+    "push_subscribe",
+    "share_click",
+)
+EVENT_PAGE_RE = re.compile(r"^/[A-Za-z0-9_./-]{0,79}$")
+ISO_TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$")
+
+
+def beijing_iso_str(ts: float | None = None) -> str:
+    dt = datetime.fromtimestamp(ts if ts is not None else time.time(), tz=BJ_TZ)
+    return dt.isoformat(timespec="seconds")
+
+
+def sanitize_event_page(raw: object) -> str:
+    s = str(raw or "").strip()
+    if not s:
+        return "/zh/"
+    parsed = urlparse(s)
+    path = parsed.path or "/zh/"
+    if not path.startswith("/"):
+        path = "/" + path
+    path = re.sub(r"/{2,}", "/", path)[:80]
+    return path if EVENT_PAGE_RE.fullmatch(path) else "/zh/"
+
+
+def sanitize_event_code(raw: object) -> str:
+    s = str(raw or "").strip()
+    return s if ROOM_RE.fullmatch(s) else ""
 
 
 def beijing_date_str(ts: float | None = None) -> str:
@@ -262,7 +294,169 @@ class MeditationStore:
             return 200, {"ok": True, "left": existed, "totalLiveCount": len(self.sessions)}
 
 
-def make_handler(store: MeditationStore):
+class EventStore:
+    """Lightweight privacy-safe 6-event recorder & daily local aggregator.
+
+    Strictly stores ONLY: {event, ts, page, code, isDemo}.
+    Never records amounts, shares, costs, IP addresses, cookies, or User-Agent.
+    """
+
+    def __init__(self, events_dir: str | None = None, now_fn=time.time) -> None:
+        self.events_dir = events_dir
+        self.now_fn = now_fn
+        self._lock = threading.Lock()
+        self.daily: dict[str, dict] = {}
+        self._load_summary()
+
+    def _summary_path(self) -> str | None:
+        if not self.events_dir:
+            return None
+        return os.path.join(self.events_dir, "daily-summary.json")
+
+    def _jsonl_path(self, date_str: str) -> str | None:
+        if not self.events_dir:
+            return None
+        return os.path.join(self.events_dir, f"events-{date_str}.jsonl")
+
+    def _empty_day(self) -> dict:
+        return {
+            "total": 0,
+            "demoCount": 0,
+            "realCount": 0,
+            "events": {ev: 0 for ev in ALLOWED_EVENTS},
+            "topCodes": {},
+        }
+
+    def _load_summary(self) -> None:
+        sp = self._summary_path()
+        if not sp or not os.path.exists(sp):
+            return
+        try:
+            with open(sp, encoding="utf-8") as fh:
+                loaded = json.load(fh)
+            by_date = loaded.get("byDate") if isinstance(loaded, dict) else None
+            if isinstance(by_date, dict):
+                for d_key, d_val in by_date.items():
+                    if not isinstance(d_val, dict):
+                        continue
+                    bucket = self._empty_day()
+                    bucket["total"] = max(0, int(d_val.get("total") or 0))
+                    bucket["demoCount"] = max(0, int(d_val.get("demoCount") or 0))
+                    bucket["realCount"] = max(0, int(d_val.get("realCount") or 0))
+                    evs = d_val.get("events")
+                    if isinstance(evs, dict):
+                        for ev in ALLOWED_EVENTS:
+                            bucket["events"][ev] = max(0, int(evs.get(ev) or 0))
+                    tc = d_val.get("topCodes")
+                    if isinstance(tc, dict):
+                        bucket["topCodes"] = {
+                            str(k): max(0, int(v)) for k, v in tc.items() if ROOM_RE.fullmatch(str(k))
+                        }
+                    self.daily[str(d_key)] = bucket
+        except Exception:
+            pass
+
+    def _save_summary_locked(self) -> None:
+        sp = self._summary_path()
+        if not sp:
+            return
+        try:
+            # Keep most recent 120 days in summary JSON
+            trimmed_keys = sorted(self.daily.keys())[-120:]
+            payload = {
+                "updatedAt": beijing_iso_str(self.now_fn()),
+                "allowedEvents": list(ALLOWED_EVENTS),
+                "byDate": {k: self.daily[k] for k in trimmed_keys},
+            }
+            atomic_write_json(sp, payload)
+        except Exception:
+            pass
+
+    def record(self, payload: dict) -> tuple[int, dict]:
+        event_name = str(payload.get("event") or "").strip()
+        if event_name not in ALLOWED_EVENTS:
+            return 400, {"ok": False, "error": "invalid event"}
+        now = self.now_fn()
+        raw_ts = str(payload.get("ts") or "").strip()
+        ts_str = raw_ts if ISO_TS_RE.fullmatch(raw_ts) else beijing_iso_str(now)
+        date_str = beijing_date_str(now)
+        page = sanitize_event_page(payload.get("page"))
+        code = sanitize_event_code(payload.get("code"))
+        is_demo = bool(payload.get("isDemo"))
+
+        clean_record = {
+            "event": event_name,
+            "ts": ts_str,
+            "page": page,
+            "code": code,
+            "isDemo": is_demo,
+        }
+
+        with self._lock:
+            if self.events_dir:
+                os.makedirs(self.events_dir, exist_ok=True)
+                jp = self._jsonl_path(date_str)
+                if jp:
+                    line = json.dumps(clean_record, ensure_ascii=False, separators=(",", ":")) + "\n"
+                    with open(jp, "a", encoding="utf-8") as fh:
+                        fh.write(line)
+            day_bucket = self.daily.setdefault(date_str, self._empty_day())
+            day_bucket["total"] += 1
+            if is_demo:
+                day_bucket["demoCount"] += 1
+            else:
+                day_bucket["realCount"] += 1
+            day_bucket["events"][event_name] = int(day_bucket["events"].get(event_name, 0)) + 1
+            if code:
+                day_bucket["topCodes"][code] = int(day_bucket["topCodes"].get(code, 0)) + 1
+            self._save_summary_locked()
+
+        return 200, {"ok": True, "record": clean_record}
+
+    def summary(self, days: int = 7) -> dict:
+        clean_days = max(1, min(90, int(days)))
+        with self._lock:
+            now = self.now_fn()
+            dates = [
+                beijing_date_str(now - i * 86400.0)
+                for i in range(clean_days - 1, -1, -1)
+            ]
+            totals = {ev: 0 for ev in ALLOWED_EVENTS}
+            grand_total = 0
+            demo_total = 0
+            real_total = 0
+            rows = []
+            for d in dates:
+                b = self.daily.get(d) or self._empty_day()
+                ev_map = {ev: int(b["events"].get(ev, 0)) for ev in ALLOWED_EVENTS}
+                for ev, cnt in ev_map.items():
+                    totals[ev] += cnt
+                grand_total += int(b["total"])
+                demo_total += int(b["demoCount"])
+                real_total += int(b["realCount"])
+                top_codes = sorted(b["topCodes"].items(), key=lambda kv: (-kv[1], kv[0]))[:10]
+                rows.append({
+                    "date": d,
+                    "total": int(b["total"]),
+                    "demoCount": int(b["demoCount"]),
+                    "realCount": int(b["realCount"]),
+                    "events": ev_map,
+                    "topCodes": [{"code": k, "count": v} for k, v in top_codes],
+                })
+            return {
+                "ok": True,
+                "days": clean_days,
+                "total": grand_total,
+                "demoCount": demo_total,
+                "realCount": real_total,
+                "totalsByEvent": totals,
+                "daily": rows,
+            }
+
+
+def make_handler(store: MeditationStore, event_store: EventStore | None = None):
+    active_events = event_store or EventStore(events_dir=None)
+
     class MeditationHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -294,12 +488,19 @@ def make_handler(store: MeditationStore):
 
         def do_GET(self) -> None:
             parsed = urlparse(self.path)
-            if parsed.path != "/api/meditation/status":
-                self._send_json(404, {"ok": False, "error": "not found"})
-                return
             qs = parse_qs(parsed.query)
-            room = (qs.get("room") or ["all"])[0]
-            self._send_json(200, store.status(room))
+            if parsed.path == "/api/meditation/status":
+                room = (qs.get("room") or ["all"])[0]
+                self._send_json(200, store.status(room))
+                return
+            if parsed.path == "/api/event/summary":
+                try:
+                    days = int((qs.get("days") or ["7"])[0])
+                except ValueError:
+                    days = 7
+                self._send_json(200, active_events.summary(days))
+                return
+            self._send_json(404, {"ok": False, "error": "not found"})
 
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
@@ -313,6 +514,8 @@ def make_handler(store: MeditationStore):
                 sc, res = store.complete(payload)
             elif parsed.path == "/api/meditation/leave":
                 sc, res = store.leave(payload)
+            elif parsed.path == "/api/event":
+                sc, res = active_events.record(payload)
             else:
                 sc, res = 404, {"ok": False, "error": "not found"}
             self._send_json(sc, res)
@@ -321,14 +524,17 @@ def make_handler(store: MeditationStore):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Anonymous presence service for 回撤静坐室")
+    parser = argparse.ArgumentParser(description="Anonymous presence & core event service")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8788)
     parser.add_argument("--stats-file", default="/var/lib/jijinGuzhi/meditation/stats.json")
+    parser.add_argument("--events-dir", default="")
     args = parser.parse_args()
 
+    events_dir = args.events_dir or os.path.join(os.path.dirname(os.path.abspath(args.stats_file)), "events")
     store = MeditationStore(stats_file=args.stats_file)
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(store))
+    event_store = EventStore(events_dir=events_dir)
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(store, event_store))
     server.daemon_threads = True
 
     def _stop(signum, frame):  # noqa: ANN001
