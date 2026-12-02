@@ -173,27 +173,21 @@ test('A4: 静坐室单人诚实人数文案与静室代号刷新持久化', () =
     assert.match(multiText, /除我外还有 2 位基民/);
 });
 
-test('A5: 示例持仓立即全覆盖估值；估值覆盖不全时门控派生占比', () => {
+test('A5: 示例持仓立即全覆盖估值（15 只各 ¥10）；估值覆盖不全时门控派生占比', () => {
     const { app } = createAuditHarness('2026-11-26T13:38:00+08:00');
-    app.applyCatalogSnapshot({
-        version: 1,
-        latestNavDate: '2026-11-25',
-        funds: {
-            '005827': { code: '005827', name: '易方达蓝筹精选混合', nav: 1.3289, navDate: '2026-11-25', navChangeNum: -0.51 },
-            '008888': { code: '008888', name: '华夏芯片ETF联接C', nav: 1.3470, navDate: '2026-11-25', navChangeNum: -6.03 },
-            '002611': { code: '002611', name: '博时黄金ETF联接C', nav: 2.3739, navDate: '2026-11-25', navChangeNum: -2.62 }
-        }
-    });
+    const realSnapshot = JSON.parse(fs.readFileSync(path.join(root, 'zh/fund-catalog-snapshot.json'), 'utf8'));
+    app.applyCatalogSnapshot(realSnapshot);
     app.loadDemoHoldings();
-    assert.equal(app.holdings.value.length, 3);
+    assert.equal(app.holdings.value.length, 15);
     assert.equal(app.isPortfolioCoverageComplete.value, true);
-    assert.equal(app.summary.value.pricedCount, 3);
-    assert.ok(app.summary.value.totalValue > 25000);
+    assert.equal(app.summary.value.pricedCount, 15);
+    assert.ok(app.holdings.value.every(h => h.costAmount === 10));
+    assert.ok(app.summary.value.totalCost === 150);
 
     // 移除其中 2 只的估值后，isPortfolioCoverageComplete 为 false，避免前端渲染「100% 头号持仓」
     delete app.fundEstimates['008888'];
     delete app.fundEstimates['002611'];
-    assert.equal(app.summary.value.pricedCount, 1);
+    assert.equal(app.summary.value.pricedCount, 13);
     assert.equal(app.isPortfolioCoverageComplete.value, false);
 });
 
@@ -346,7 +340,7 @@ test('极简改版回归：zh-minimal.css、三标签切换、更多操作折叠
     assert.match(zhHtml, /@click="switchWorkspaceTab\('portfolio'\)"[^>]*>我的持仓<\/button>/);
     assert.match(zhHtml, /@click="switchWorkspaceTab\('board'\)"[^>]*>热门榜单<\/button>/);
     assert.match(zhHtml, /@click="switchWorkspaceTab\('overlap'\)"[^>]*>重仓穿透<\/button>/);
-    assert.match(zhHtml, /id="fund-screener" v-show="activeWorkspaceTab === 'board'"/);
+    assert.match(zhHtml, /id="fund-screener" v-show="activeWorkspaceTab === 'board'(?: \|\| \(activeWorkspaceTab === 'portfolio' && holdings\.length === 0\))?"/);
     assert.match(zhHtml, /id="fund-overlap" v-show="activeWorkspaceTab === 'overlap'"/);
     assert.match(zhHtml, /id="my-holdings" v-show="activeWorkspaceTab === 'portfolio'"/);
 

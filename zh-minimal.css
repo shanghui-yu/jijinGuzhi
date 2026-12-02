@@ -715,8 +715,10 @@ html.zh-has-holdings .tool-hero .toolsite-heading span {
 
 .tool-hero.is-compact .hero-copy p,
 .tool-hero.is-compact .hot-chips-drawer,
+.tool-hero.is-compact .hero-activation-bar,
 html.zh-has-holdings .tool-hero .hero-copy p,
-html.zh-has-holdings .tool-hero .hot-chips-drawer {
+html.zh-has-holdings .tool-hero .hot-chips-drawer,
+html.zh-has-holdings .tool-hero .hero-activation-bar {
   display: none !important;
 }
 
@@ -2724,6 +2726,195 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
 
   .hb-code {
     font-size: 11px !important;
+  }
+}
+
+/* ===== P0-3 首访激活顺序与示例组合样式（严守暖纸底 #F7F5EF / 深绿 #14532D / 宋体 / 等宽数字） ===== */
+.tool-hero:not(.is-compact) .tool-hero-inner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.tool-hero:not(.is-compact) .hero-copy {
+  flex: 0 0 auto;
+}
+
+.tool-hero:not(.is-compact) .hero-search-dock {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.hero-activation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 2px;
+}
+
+.hero-demo-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-btn);
+  border: 1px solid #C9A227;
+  background: #F7F5EF;
+  color: #14532D;
+  font-family: var(--cjk);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.hero-demo-cta:hover {
+  background: #FFFFFF;
+}
+
+.hero-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-btn);
+  border: 1px solid rgba(245, 241, 230, 0.35);
+  background: rgba(245, 241, 230, 0.08);
+  color: #F5F1E6;
+  font-family: var(--cjk);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-secondary-cta:hover {
+  background: rgba(245, 241, 230, 0.16);
+}
+
+.hero-demo-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(245, 241, 230, 0.78);
+}
+
+.demo-holdings-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  margin: 0;
+  background: #F7F5EF;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.demo-banner-copy strong {
+  font-size: 13px;
+  color: #14532D;
+}
+
+.demo-banner-copy span {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.demo-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-replace-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #F7F5EF;
+  border: 1px solid rgba(20, 83, 45, 0.25);
+  border-radius: 8px;
+}
+
+.demo-replace-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 220px;
+}
+
+.demo-replace-copy strong {
+  font-size: 12.5px;
+  color: #14532D;
+}
+
+.demo-replace-copy span {
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 480px) {
+  .tool-hero-fund-search .search-bar-row {
+    flex-wrap: wrap !important;
+  }
+
+  .tool-hero-fund-search .search-input-wrap {
+    flex: 1 1 210px !important;
+  }
+
+  .hero-activation-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-demo-cta,
+  .hero-secondary-cta {
+    width: 100%;
+  }
+
+  .demo-holdings-banner {
+    padding: 10px 12px;
+  }
+
+  .demo-banner-actions {
+    width: 100%;
+  }
+
+  .demo-banner-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .summary-card.summary-primary {
+    grid-column: 1 / -1 !important;
+  }
+
+  .overlap-table-wrap,
+  .ssr-table-wrap,
+  .evening-reveal-table-wrap {
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
   }
 }
 

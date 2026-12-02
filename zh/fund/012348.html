@@ -82,7 +82,7 @@
 <!--/build:zh-jsonld-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e7b24c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
 <!--build:zh-styles-->
-<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=e5d3a79274" fetchpriority="high">
+<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=632e9ce905" fetchpriority="high">
 <!--/build:zh-styles-->
 <script id="zh-prepaint-init">try{var d=document.documentElement;d.classList.add('js-enhanced');var raw=localStorage.getItem('fund_estimate_holdings_v1');if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length>0)d.classList.add('zh-has-holdings');}}catch(e){}</script>
 <style>#app[v-cloak] .fund-profile { visibility: visible; } .fund-profile-meta { font-size: 13px; line-height: 1.65; margin-top: 8px; opacity: .9; } .fund-profile-faq { margin-top: 10px; font-size: 13px; line-height: 1.65; opacity: .88; } .fund-profile-faq summary { cursor: pointer; font-weight: 600; } .fund-profile-faq p { margin: 6px 0 0; }</style>
@@ -145,7 +145,7 @@
             </div>
             <template v-else>
             <div class="toolsite-heading">场外基金<span>盘中实时估值</span>查询</div>
-            <p>免费免登录 · 实时估涨跌、重仓穿透与晚间净值对账；大跌的时候，先来这里坐一会儿再决定卖不卖。</p>
+            <p>每天公开对账、估错了摆出来 · 免费免登录查盘中估值与重仓穿透，估值仅供参考，以官方净值为准。大跌的时候，先来这里坐一会儿再决定卖不卖。</p>
             </template>
         </div>
         <div class="hero-search-dock">
@@ -159,6 +159,14 @@
                     <button type="button" class="search-btn-action" @click="doQuickSearch">查询</button>
                 </div>
             </section>
+        </div>
+        <div class="hero-activation-bar" v-show="holdings.length === 0 && !detailCode">
+            <button type="button" class="hero-demo-cta" id="hero-demo-cta" @click="loadDemoHoldings">
+                <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>一键体验示例组合（15 只各 ¥10）</span>
+            </button>
+            <button type="button" class="hero-secondary-cta" @click="openCreateForm">+ 录入我的持仓</button>
+            <span class="hero-demo-note">点 1 次即看今日估盈亏、重仓穿透与晚间对账 · 仅内存预览，不写本机数据</span>
         </div>
         <details class="hot-chips-drawer">
             <summary>常用 60 只热门基金直达 ▾</summary>
@@ -321,107 +329,6 @@
             </div>
             <span class="index-note" v-if="indexError">{{ indexError }}</span>
         </div>
-
-        <!-- 场外基金实时筛选与估值榜（默认 10 条合并 A/C 紧凑行，搜索/排序/筛选抽屉收紧） -->
-        <section class="hotboard-panel" id="fund-screener" v-show="activeWorkspaceTab === 'board'" aria-labelledby="hotboard-title">
-            <div class="hotboard-header">
-                <div class="hotboard-title">
-                    <h2 id="hotboard-title">精选热门场外基金 · 实时筛选与估值榜</h2>
-                    <span class="hotboard-note">{{ isTradingTime ? '精选热门池（已合并 A/C 份额 · 同池覆盖 60 只）' : '精选热门池 · 最新估值或官方净值' }} · 全市场任意 6 位代码均可在顶部搜索</span>
-                </div>
-                <div class="hotboard-actions">
-                    <span class="hotboard-stat" :class="{ 'is-snapshot-fallback': hotBoardDataSource === 'snapshot' }" v-if="hotBoardStats">
-                        <template v-if="hotBoardDataSource === 'snapshot'">昨日快照 · </template>
-                        <b class="gain">{{ hotBoardStats.up }}</b> 涨 · <b class="loss">{{ hotBoardStats.down }}</b> 跌 · 平均 <b :class="profitClass(hotBoardStats.avg)">{{ formatSignedPercent(hotBoardStats.avg) }}</b>
-                    </span>
-                    <span class="hotboard-status" :class="{ error: hotBoardError }">
-                        {{ hotBoardError || (hotBoardSyncProgress.refining ? ('穿透校准 ' + hotBoardSyncProgress.done + '/' + hotBoardSyncProgress.total) : (hotBoardDataSource === 'snapshot' && snapshotLatestDate ? '昨日收盘快照 ' + snapshotLatestDate : (hotBoardUpdatedAt ? '更新于 ' + formatTime(hotBoardUpdatedAt) : '正在同步行情'))) }}
-                    </span>
-                    <button class="sector-refresh" @click="refreshMarket()" :disabled="isMarketInitialFetching" title="刷新估值榜与大盘指数" aria-label="刷新估值榜与大盘指数">
-                        <svg class="icon" :class="{ spin: isMarketInitialFetching || hotBoardSyncProgress.refining }" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                            <path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <div class="screener-controls" aria-label="场外基金筛选条件">
-                <div class="screener-bar-compact">
-                    <input type="text" v-model="screenerKeyword" class="screener-search" placeholder="筛选精选基金（名称 / 代码）" aria-label="按关键词筛选榜单">
-                    <select v-model="screenerSort" class="screener-select" aria-label="排序方式">
-                        <option value="gainDesc">涨幅优先</option>
-                        <option value="lossDesc">跌幅优先</option>
-                        <option value="liveFirst">盘中实时优先</option>
-                        <option value="codeAsc">代码升序</option>
-                    </select>
-                    <button type="button" class="screener-filter-toggle" :class="{ active: screenerFiltersOpen || activeScreenerFilterCount > 0 }" @click="screenerFiltersOpen = !screenerFiltersOpen" :aria-expanded="screenerFiltersOpen">
-                        筛选{{ activeScreenerFilterCount > 0 ? ' (' + activeScreenerFilterCount + ')' : '' }} {{ screenerFiltersOpen ? '▴' : '▾' }}
-                    </button>
-                    <button type="button" class="btn btn-ghost btn-sm" v-if="hasActiveScreenerFilters" @click="resetScreenerFilters">重置</button>
-                    <button type="button" class="btn btn-primary btn-sm" v-if="groupedHotBoard.length >= 2" @click="compareFilteredTop">前 {{ Math.min(4, groupedHotBoard.length) }} 只重仓对比</button>
-                </div>
-                <div class="screener-drawer" v-if="screenerFiltersOpen">
-                    <div class="screener-filter-row">
-                        <span class="screener-group-label">类型</span>
-                        <div class="screener-pills" role="group" aria-label="基金类型筛选">
-                            <button type="button" v-for="cat in SCREENER_CATEGORIES" :key="cat" class="screener-pill" :class="{ active: screenerCategory === cat }" :aria-pressed="screenerCategory === cat" @click="screenerCategory = cat">{{ cat }}</button>
-                        </div>
-                    </div>
-                    <div class="screener-filter-row">
-                        <span class="screener-group-label">主题</span>
-                        <div class="screener-pills" role="group" aria-label="基金主题筛选">
-                            <button type="button" v-for="thm in SCREENER_THEMES" :key="thm" class="screener-pill" :class="{ active: screenerTheme === thm }" :aria-pressed="screenerTheme === thm" @click="screenerTheme = thm">{{ thm }}</button>
-                        </div>
-                    </div>
-                    <div class="screener-filter-row">
-                        <span class="screener-group-label">份额</span>
-                        <div class="screener-pills" role="group" aria-label="份额类别筛选">
-                            <button type="button" v-for="sh in SCREENER_SHARES" :key="sh.value" class="screener-pill" :class="{ active: screenerShareClass === sh.value }" :aria-pressed="screenerShareClass === sh.value" @click="screenerShareClass = sh.value">{{ sh.label }}</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="screener-result-bar">
-                    <span>展示 <strong>{{ displayedHotBoard.length }}</strong> / {{ groupedHotBoard.length }} 只（A/C 已合并，原 {{ filteredHotBoard.length }} 只）<span v-if="overlapItems.length"> · 对比台已选 {{ overlapItems.length }}/6</span></span>
-                </div>
-            </div>
-            <ol class="hotboard-list" :class="{ expanded: hotBoardExpanded, 'is-snapshot-fallback': hotBoardDataSource === 'snapshot' }" v-if="displayedHotBoard.length">
-                <li v-for="(row, i) in displayedHotBoard" :key="row.groupKey || row.code" class="hotboard-item-wrap">
-                    <div class="hotboard-row" role="button" tabindex="0" @click="openFundByCode(row.code)" @keydown.enter.self.prevent="openFundByCode(row.code)" @keydown.space.self.prevent="openFundByCode(row.code)" :title="'查看详情：' + row.name">
-                        <span class="hb-rank" :class="{ top: i < 3 && row.hasData }">{{ i + 1 }}</span>
-                        <span class="hb-name">
-                            <span class="hb-name-main">
-                                <strong>{{ row.variants && row.variants.length > 1 ? row.baseName : row.name }}</strong>
-                                <span class="hb-code-inline">{{ row.code }}</span>
-                            </span>
-                            <span class="hb-share-switch" v-if="row.variants && row.variants.length > 1" @click.stop>
-                                <button type="button" v-for="v in row.variants" :key="v.code" class="hb-share-btn" :class="{ active: v.code === row.code }" @click.stop="selectBoardShareVariant(row.groupKey, v.shareClass)" :title="'切换至 ' + v.shareClass + ' 类 (' + v.code + ')'">{{ v.shareClass }}</button>
-                            </span>
-                        </span>
-                        <span class="hb-row-meta">
-                            <span class="hb-tag">{{ row.category }}</span>
-                            <span class="hb-tag drift" v-if="row.driftSuspected" title="近10日残差放大，基金经理季中可能已调仓">疑似调仓</span>
-                            <span class="hb-time-note" :class="{ qdii: formatBoardTime(row).includes('隔夜') || formatBoardTime(row).includes('跨境') }" v-if="row.hasData">{{ formatBoardTime(row) }}</span>
-                            <span class="hb-time-note" v-else>{{ hotBoardInitialLoading ? '获取中…' : '暂无' }}</span>
-                        </span>
-                        <span class="hb-bar" aria-hidden="true"><i :class="profitClass(row.percent)" :style="{ width: row.hasData && hotBoardStats ? Math.min(100, Math.abs(row.percent) / hotBoardStats.max * 100) + '%' : '0' }"></i></span>
-                        <span v-if="!row.hasData && hotBoardInitialLoading" class="hb-skeleton-pct" aria-hidden="true"></span>
-                        <span v-else class="hb-pct" :class="row.hasData ? profitClass(row.percent) : ''">{{ row.hasData ? formatSignedPercent(row.percent) : '--' }}</span>
-                    </div>
-                    <button type="button" class="hb-compare-btn" :class="{ selected: isInOverlap(row.code) }" @click="toggleOverlapFund(row.code)" :aria-pressed="isInOverlap(row.code)">{{ isInOverlap(row.code) ? '已选' : '+ 对比' }}</button>
-                </li>
-            </ol>
-            <div class="screener-empty" v-else>
-                <p>当前精选 60 只热门池中没有同时满足条件的基金（全市场任意 6 位基金代码均可直接查询）。</p>
-                <div class="screener-empty-actions">
-                    <button type="button" class="btn btn-primary btn-sm" v-if="/^\d{6}$/.test(screenerKeyword.trim())" @click="openFundByCode(screenerKeyword.trim())">去全市场查询基金 {{ screenerKeyword.trim() }} →</button>
-                    <button type="button" class="btn btn-ghost btn-sm" @click="resetScreenerFilters">重置全部条件</button>
-                </div>
-            </div>
-            <div class="snapshot-fallback-banner" v-if="hotBoardDataSource === 'snapshot'">
-                <span style="display:inline-flex;align-items:center;gap:6px"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg> 当前展示为 <strong>{{ snapshotLatestDate || '昨日' }} 昨日收盘快照</strong>（实时盘中数据接入中，仅供参考）</span>
-                <span>{{ isMarketInitialFetching ? '实时行情连接中…' : '稍后将自动切换为今日实时涨跌' }}</span>
-            </div>
-            <button type="button" class="hotboard-more" v-if="groupedHotBoard.length > 10" @click="hotBoardExpanded = !hotBoardExpanded">{{ hotBoardExpanded ? '收起至前 10 只' : '展开全部 ' + groupedHotBoard.length + ' 只基金' }}</button>
-        </section>
 
         <!-- 多基金重仓股穿透与重叠度对比台（默认折叠） -->
         <section class="overlap-panel" :class="{ collapsed: !overlapExpanded }" id="fund-overlap" v-show="activeWorkspaceTab === 'overlap'" aria-labelledby="overlap-title">
@@ -754,17 +661,17 @@
                 <section class="holdings-panel" :class="[{ 'is-empty': holdings.length === 0 }, 'density-' + tableDensity]" id="my-holdings" v-show="activeWorkspaceTab === 'portfolio'" aria-label="持仓明细">
                     <div class="empty-portfolio-bar" v-if="holdings.length === 0">
                         <div class="empty-portfolio-copy">
-                            <strong>我的持仓</strong>
-                            <span>还没有持仓（免登录本机保存 · 查询单只基金无需建账）</span>
+                            <strong>我的本机持仓账本</strong>
+                            <span>免登录、持仓数据仅存本机浏览器 localStorage · 先一键体验 15 只示例组合，或录入自己的基金</span>
                         </div>
                         <div class="empty-portfolio-actions">
-                            <button type="button" class="btn btn-primary btn-sm" @click="openOcrImport">
+                            <button type="button" class="btn btn-primary btn-sm" @click="loadDemoHoldings">一键体验示例组合（15 只各 ¥10）</button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="openOcrImport">
                                 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
                                 <span>截图导入（不上传）</span>
                             </button>
-                            <button type="button" class="btn btn-ghost btn-sm" @click="openCreateForm">+ 添加基金</button>
-                            <button type="button" class="btn btn-ghost btn-sm" @click="loadDemoHoldings">体验 3 只示例持仓</button>
-                            <button type="button" class="btn-link-subtle" @click="switchWorkspaceTab('board')">先逛逛热门榜单 →</button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="openCreateForm">+ 录入基金</button>
+                            <button type="button" class="btn-link-subtle" @click="switchWorkspaceTab('board')">查看完整 60 只热门榜 →</button>
                         </div>
                     </div>
                     <template v-else>
@@ -850,8 +757,16 @@
                         <span class="fund-toolbar-note" v-if="activeGroup !== '*'">列表已筛选 · 收益概览仍为全部持仓</span>
                     </div>
                     <div class="demo-holdings-banner" v-if="demoMode && holdings.length > 0">
-                        <span>当前展示 3 只示例持仓（仅保存在内存，方便体验看板与重仓穿透）</span>
-                        <button type="button" class="btn btn-ghost btn-sm" @click="clearDemoHoldings">清空示例</button>
+                        <div class="demo-banner-copy">
+                            <strong>当前正在体验 15 只热门基金示例组合（各 ¥10 · 仅内存预览，不覆盖本地数据）</strong>
+                            <span>已自动同步重仓穿透与晚间对账视图；录入你的第一只基金即可一键替换示例组合。</span>
+                        </div>
+                        <div class="demo-banner-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="demo-penetration-btn" @click="openDemoPenetration">查看重仓穿透</button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="openDemoReconcile">查看晚间对账</button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="openCreateForm">录入我的基金（替换示例）</button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="clearDemoHoldings">退出示例</button>
+                        </div>
                     </div>
                     <p v-if="workspaceError" class="workspace-warning" role="alert">{{ workspaceError }}</p>
                     <div class="table-scroll">
@@ -1042,6 +957,107 @@
                 </section>
             </main>
         </div>
+
+        <!-- 场外基金实时筛选与估值榜（首访下移至搜索与示例组合下方，默认 10 条合并 A/C 紧凑行） -->
+        <section class="hotboard-panel" id="fund-screener" v-show="activeWorkspaceTab === 'board' || (activeWorkspaceTab === 'portfolio' && holdings.length === 0)" aria-labelledby="hotboard-title">
+            <div class="hotboard-header">
+                <div class="hotboard-title">
+                    <h2 id="hotboard-title">精选热门场外基金 · 实时筛选与估值榜</h2>
+                    <span class="hotboard-note">{{ isTradingTime ? '精选热门池（已合并 A/C 份额 · 同池覆盖 60 只）' : '精选热门池 · 最新估值或官方净值' }} · 全市场任意 6 位代码均可在顶部搜索</span>
+                </div>
+                <div class="hotboard-actions">
+                    <span class="hotboard-stat" :class="{ 'is-snapshot-fallback': hotBoardDataSource === 'snapshot' }" v-if="hotBoardStats">
+                        <template v-if="hotBoardDataSource === 'snapshot'">昨日快照 · </template>
+                        <b class="gain">{{ hotBoardStats.up }}</b> 涨 · <b class="loss">{{ hotBoardStats.down }}</b> 跌 · 平均 <b :class="profitClass(hotBoardStats.avg)">{{ formatSignedPercent(hotBoardStats.avg) }}</b>
+                    </span>
+                    <span class="hotboard-status" :class="{ error: hotBoardError }">
+                        {{ hotBoardError || (hotBoardSyncProgress.refining ? ('穿透校准 ' + hotBoardSyncProgress.done + '/' + hotBoardSyncProgress.total) : (hotBoardDataSource === 'snapshot' && snapshotLatestDate ? '昨日收盘快照 ' + snapshotLatestDate : (hotBoardUpdatedAt ? '更新于 ' + formatTime(hotBoardUpdatedAt) : '正在同步行情'))) }}
+                    </span>
+                    <button class="sector-refresh" @click="refreshMarket()" :disabled="isMarketInitialFetching" title="刷新估值榜与大盘指数" aria-label="刷新估值榜与大盘指数">
+                        <svg class="icon" :class="{ spin: isMarketInitialFetching || hotBoardSyncProgress.refining }" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                            <path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="screener-controls" aria-label="场外基金筛选条件">
+                <div class="screener-bar-compact">
+                    <input type="text" v-model="screenerKeyword" class="screener-search" placeholder="筛选精选基金（名称 / 代码）" aria-label="按关键词筛选榜单">
+                    <select v-model="screenerSort" class="screener-select" aria-label="排序方式">
+                        <option value="gainDesc">涨幅优先</option>
+                        <option value="lossDesc">跌幅优先</option>
+                        <option value="liveFirst">盘中实时优先</option>
+                        <option value="codeAsc">代码升序</option>
+                    </select>
+                    <button type="button" class="screener-filter-toggle" :class="{ active: screenerFiltersOpen || activeScreenerFilterCount > 0 }" @click="screenerFiltersOpen = !screenerFiltersOpen" :aria-expanded="screenerFiltersOpen">
+                        筛选{{ activeScreenerFilterCount > 0 ? ' (' + activeScreenerFilterCount + ')' : '' }} {{ screenerFiltersOpen ? '▴' : '▾' }}
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm" v-if="hasActiveScreenerFilters" @click="resetScreenerFilters">重置</button>
+                    <button type="button" class="btn btn-primary btn-sm" v-if="groupedHotBoard.length >= 2" @click="compareFilteredTop">前 {{ Math.min(4, groupedHotBoard.length) }} 只重仓对比</button>
+                </div>
+                <div class="screener-drawer" v-if="screenerFiltersOpen">
+                    <div class="screener-filter-row">
+                        <span class="screener-group-label">类型</span>
+                        <div class="screener-pills" role="group" aria-label="基金类型筛选">
+                            <button type="button" v-for="cat in SCREENER_CATEGORIES" :key="cat" class="screener-pill" :class="{ active: screenerCategory === cat }" :aria-pressed="screenerCategory === cat" @click="screenerCategory = cat">{{ cat }}</button>
+                        </div>
+                    </div>
+                    <div class="screener-filter-row">
+                        <span class="screener-group-label">主题</span>
+                        <div class="screener-pills" role="group" aria-label="基金主题筛选">
+                            <button type="button" v-for="thm in SCREENER_THEMES" :key="thm" class="screener-pill" :class="{ active: screenerTheme === thm }" :aria-pressed="screenerTheme === thm" @click="screenerTheme = thm">{{ thm }}</button>
+                        </div>
+                    </div>
+                    <div class="screener-filter-row">
+                        <span class="screener-group-label">份额</span>
+                        <div class="screener-pills" role="group" aria-label="份额类别筛选">
+                            <button type="button" v-for="sh in SCREENER_SHARES" :key="sh.value" class="screener-pill" :class="{ active: screenerShareClass === sh.value }" :aria-pressed="screenerShareClass === sh.value" @click="screenerShareClass = sh.value">{{ sh.label }}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="screener-result-bar">
+                    <span>展示 <strong>{{ displayedHotBoard.length }}</strong> / {{ groupedHotBoard.length }} 只（A/C 已合并，原 {{ filteredHotBoard.length }} 只）<span v-if="overlapItems.length"> · 对比台已选 {{ overlapItems.length }}/6</span></span>
+                </div>
+            </div>
+            <ol class="hotboard-list" :class="{ expanded: hotBoardExpanded, 'is-snapshot-fallback': hotBoardDataSource === 'snapshot' }" v-if="displayedHotBoard.length">
+                <li v-for="(row, i) in displayedHotBoard" :key="row.groupKey || row.code" class="hotboard-item-wrap">
+                    <div class="hotboard-row" role="button" tabindex="0" @click="openFundByCode(row.code)" @keydown.enter.self.prevent="openFundByCode(row.code)" @keydown.space.self.prevent="openFundByCode(row.code)" :title="'查看详情：' + row.name">
+                        <span class="hb-rank" :class="{ top: i < 3 && row.hasData }">{{ i + 1 }}</span>
+                        <span class="hb-name">
+                            <span class="hb-name-main">
+                                <strong>{{ row.variants && row.variants.length > 1 ? row.baseName : row.name }}</strong>
+                                <span class="hb-code-inline">{{ row.code }}</span>
+                            </span>
+                            <span class="hb-share-switch" v-if="row.variants && row.variants.length > 1" @click.stop>
+                                <button type="button" v-for="v in row.variants" :key="v.code" class="hb-share-btn" :class="{ active: v.code === row.code }" @click.stop="selectBoardShareVariant(row.groupKey, v.shareClass)" :title="'切换至 ' + v.shareClass + ' 类 (' + v.code + ')'">{{ v.shareClass }}</button>
+                            </span>
+                        </span>
+                        <span class="hb-row-meta">
+                            <span class="hb-tag">{{ row.category }}</span>
+                            <span class="hb-tag drift" v-if="row.driftSuspected" title="近10日残差放大，基金经理季中可能已调仓">疑似调仓</span>
+                            <span class="hb-time-note" :class="{ qdii: formatBoardTime(row).includes('隔夜') || formatBoardTime(row).includes('跨境') }" v-if="row.hasData">{{ formatBoardTime(row) }}</span>
+                            <span class="hb-time-note" v-else>{{ hotBoardInitialLoading ? '获取中…' : '暂无' }}</span>
+                        </span>
+                        <span class="hb-bar" aria-hidden="true"><i :class="profitClass(row.percent)" :style="{ width: row.hasData && hotBoardStats ? Math.min(100, Math.abs(row.percent) / hotBoardStats.max * 100) + '%' : '0' }"></i></span>
+                        <span v-if="!row.hasData && hotBoardInitialLoading" class="hb-skeleton-pct" aria-hidden="true"></span>
+                        <span v-else class="hb-pct" :class="row.hasData ? profitClass(row.percent) : ''">{{ row.hasData ? formatSignedPercent(row.percent) : '--' }}</span>
+                    </div>
+                    <button type="button" class="hb-compare-btn" :class="{ selected: isInOverlap(row.code) }" @click="toggleOverlapFund(row.code)" :aria-pressed="isInOverlap(row.code)">{{ isInOverlap(row.code) ? '已选' : '+ 对比' }}</button>
+                </li>
+            </ol>
+            <div class="screener-empty" v-else>
+                <p>当前精选 60 只热门池中没有同时满足条件的基金（全市场任意 6 位基金代码均可直接查询）。</p>
+                <div class="screener-empty-actions">
+                    <button type="button" class="btn btn-primary btn-sm" v-if="/^\d{6}$/.test(screenerKeyword.trim())" @click="openFundByCode(screenerKeyword.trim())">去全市场查询基金 {{ screenerKeyword.trim() }} →</button>
+                    <button type="button" class="btn btn-ghost btn-sm" @click="resetScreenerFilters">重置全部条件</button>
+                </div>
+            </div>
+            <div class="snapshot-fallback-banner" v-if="hotBoardDataSource === 'snapshot'">
+                <span style="display:inline-flex;align-items:center;gap:6px"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg> 当前展示为 <strong>{{ snapshotLatestDate || '昨日' }} 昨日收盘快照</strong>（实时盘中数据接入中，仅供参考）</span>
+                <span>{{ isMarketInitialFetching ? '实时行情连接中…' : '稍后将自动切换为今日实时涨跌' }}</span>
+            </div>
+            <button type="button" class="hotboard-more" v-if="groupedHotBoard.length > 10" @click="hotBoardExpanded = !hotBoardExpanded">{{ hotBoardExpanded ? '收起至前 10 只' : '展开全部 ' + groupedHotBoard.length + ' 只基金' }}</button>
+        </section>
     </div>
 
     <!-- Add / Edit Holding Modal -->
@@ -1067,6 +1083,14 @@
                     <button type="button" class="btn btn-ghost btn-sm" @click="editFirstSuspicious">编辑第一只</button>
                     <button type="button" class="btn btn-danger btn-sm" @click="clearSuspiciousHoldings">清除疑似数据</button>
                 </div>
+            </div>
+
+            <div class="demo-replace-banner" v-if="demoMode && editingIndex < 0">
+                <div class="demo-replace-copy">
+                    <strong>正在体验 15 只示例组合（各 ¥10）</strong>
+                    <span>保存这只真实基金后，将自动一键替换示例组合并仅保存在本机浏览器。</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" @click="clearDemoHoldings">仅清空示例</button>
             </div>
 
             <div class="form-ocr-tip" v-if="editingIndex < 0">
@@ -1610,7 +1634,7 @@
 
 <!--build:zh-scripts-->
 <script src="/assets/vendor/vue-3.4.21.global.prod.js" defer></script>
-<script src="/zh/zh-app.bundle.js?v=d9626d433d" defer></script>
+<script src="/zh/zh-app.bundle.js?v=39bc58bf33" defer></script>
 <!--/build:zh-scripts-->
 </body>
 </html>

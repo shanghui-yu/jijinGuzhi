@@ -6828,14 +6828,17 @@ createApp({
             return workspace.detailEstimate.value;
         });
 
+        const DEMO_PORTFOLIO_CODES = [
+            '005827', '161725', '110011', '320007', '014193',
+            '018125', '003095', '161726', '012348', '000961',
+            '002611', '008888', '001594', '270042', '163406'
+        ];
+        const DEMO_OVERLAP_CODES = ['005827', '161725', '110011', '320007', '014193', '003095'];
+
         function loadDemoHoldings() {
             const now = fundNow();
             const today = formatDate(now);
-            const demoDefs = [
-                { code: '005827', costAmount: 10000, profit: 1280 },
-                { code: '008888', costAmount: 8000, profit: 640 },
-                { code: '002611', costAmount: 6000, profit: 920 }
-            ];
+            const demoDefs = DEMO_PORTFOLIO_CODES.map(code => ({ code, costAmount: 10, profit: 0 }));
             demoMode.value = true;
             holdings.value = demoDefs.map(d => {
                 const seedEst = fundEstimates[d.code] || boardEstimates[d.code] || officialFundNAVs[d.code] || null;
@@ -6858,14 +6861,45 @@ createApp({
                     baselineAt: new Date(now).toISOString()
                 };
             });
-            showToast('已载入 3 只示例持仓（仅用于体验，不覆盖本地数据）', 'info');
+            overlapItems.value = DEMO_OVERLAP_CODES.map(code => ({
+                code,
+                name: resolveFundName(code),
+                amount: 10
+            }));
+            overlapExpanded.value = true;
+            activeWorkspaceTab.value = 'portfolio';
+            showToast('已载入 15 只示例组合（各 ¥10 · 仅内存体验，不覆盖本地数据）', 'info');
             refreshAll(true);
+            loadOverlapData(DEMO_OVERLAP_CODES);
+        }
+
+        function openDemoPenetration() {
+            if (overlapItems.value.length < 2 && holdings.value.length >= 2) {
+                const seedCodes = demoMode.value
+                    ? DEMO_OVERLAP_CODES
+                    : holdings.value.slice(0, 6).map(h => h.code);
+                overlapItems.value = seedCodes.map(code => ({
+                    code,
+                    name: resolveFundName(code),
+                    amount: demoMode.value ? 10 : ''
+                }));
+                loadOverlapData(seedCodes);
+            }
+            switchWorkspaceTab('overlap');
+            overlapExpanded.value = true;
+        }
+
+        function openDemoReconcile() {
+            switchWorkspaceTab('portfolio');
+            summaryMode.value = 'reconcile';
+            eveningRevealExpanded.value = true;
         }
 
         function clearDemoHoldings() {
             demoMode.value = false;
             holdings.value = loadHoldings();
-            showToast('已清空示例持仓', 'info');
+            overlapItems.value = [];
+            showToast('已退出示例组合，已恢复本机持仓', 'info');
         }
 
         function cacheFundEstimate(code, data, today = formatDate()) {
@@ -7303,6 +7337,7 @@ createApp({
             }
             isUpdating.value = false;
 
+            const replacedDemo = demoMode.value;
             if (demoMode.value) {
                 demoMode.value = false;
                 holdings.value = loadHoldings();
@@ -7322,7 +7357,7 @@ createApp({
                 } else {
                     holdings.value.push({ ...nextHolding, createdAt: savedAt, updatedAt: savedAt });
                     trackEvent('holding_add', { code, isDemo: false });
-                    showToast('已添加: ' + code, 'success');
+                    showToast(replacedDemo ? ('已一键替换示例组合并保存: ' + code) : ('已添加: ' + code), 'success');
                 }
             }
             saveHoldings(holdings.value);
@@ -8565,7 +8600,7 @@ createApp({
 
         return {
             ...workspace, detailEstimate, filteredMetrics, holdingIndex, holdingGroup, importPortfolio,
-            holdings, demoMode, loadDemoHoldings, clearDemoHoldings, applyCatalogSnapshot,
+            holdings, demoMode, loadDemoHoldings, clearDemoHoldings, openDemoPenetration, openDemoReconcile, applyCatalogSnapshot,
             fundEstimates, realtimeFundEstimates, officialFundNAVs, boardEstimates,
             form, formOpen, editingIndex, codeInput, costInput,
             isUpdating, lastUpdated, displayUpdatedAt, serverTimeSynced, dataStatus, currentTime, isTradingTime,
