@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const p1Source = fs.readFileSync(path.join(root, 'fund-p1.js'), 'utf8');
 const featureSource = fs.readFileSync(path.join(root, 'fund-features.js'), 'utf8');
 const zhHtml = fs.readFileSync(path.join(root, 'zh/index.html'), 'utf8');
-const fund005827Html = fs.readFileSync(path.join(root, 'zh/.fund-pages/005827.html'), 'utf8');
+const fund005827Html = fs.readFileSync(path.join(root, 'zh/fund/005827.html'), 'utf8');
 const inlineScript = fs.readFileSync(path.join(root, 'zh/zh-app.js'), 'utf8');
 const fundIndexPayload = JSON.parse(fs.readFileSync(path.join(root, 'zh/fund-name-index.json'), 'utf8'));
 
@@ -274,7 +274,7 @@ test('Nginx 配置与 Python 刷新脚本满足 P1 需求且 Vue 3 模板零错�
         document: { createElement: () => ({ set innerHTML(v) { this.textContent = v; }, textContent: '' }) }
     };
     vm.runInNewContext(vueSrc, vueCtx);
-    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/.fund-pages/005827.html', fund005827Html]]) {
+    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/fund/005827.html', fund005827Html]]) {
         const visible = pageHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
         assert.equal(visible.includes('{{'), false, `${label} 裸 HTML 不应含 {{`);
         const appMatch = pageHtml.match(/<div id="app"[^>]*>([\s\S]*?)<\/div>\s*<script type="text\/x-template" id="zh-workspace-template">/);

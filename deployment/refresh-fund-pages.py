@@ -2,7 +2,7 @@
 """
 Nightly official NAV, 30-day model calibration, close-snapshot & SSR page updater for 113688.xyz.
 Runs directly on the origin server via cron so:
-  - /zh/.fund-pages/<code>.html, /zh/index.html, guzhi2.html, sitemap*.xml stay fresh
+  - /zh/fund/<code>.html, /zh/index.html, guzhi2.html, sitemap*.xml stay fresh
   - /zh/fund-catalog-snapshot.json provides pre-computed structural profiles,
     30-day regression calibrations, backtest reviews, and 15:00 live close pairs
   - --capture-close records 15:02 CST intraday close estimates for real live reconciliation
@@ -701,7 +701,8 @@ def extract_fund_codes(home_html: str) -> list[str]:
     m = re.search(r"<!--build:fund-links-->\n([\s\S]*?)\n<!--/build:fund-links-->", home_html)
     if not m:
         raise ValueError("Missing <!--build:fund-links--> region in zh/index.html")
-    codes = re.findall(r'href="/zh/\?code=(\d{6})"', m.group(1))
+    raw_matches = re.findall(r'href="/zh/(?:fund/(\d{6})\.html|\?code=(\d{6}))"', m.group(1))
+    codes = [a or b for a, b in raw_matches]
     seen = set()
     ordered = []
     for c in codes:
@@ -750,7 +751,7 @@ def render_home_ssr_snapshot(profiles: list[dict], snapshot_funds: dict[str, dic
         else:
             focus = "—"
         rows_html.append(
-            f'<tr><td><a href="/zh/?code={code}">{escape_html(p["name"])}</a></td>'
+            f'<tr><td><a href="/zh/fund/{code}.html">{escape_html(p["name"])}</a></td>'
             f'<td><code>{code}</code></td>'
             f'<td>{escape_html(p.get("category") or "")}</td>'
             f'<td class="right">{escape_html(p["nav"])}</td>'
@@ -775,7 +776,7 @@ def render_home_ssr_snapshot(profiles: list[dict], snapshot_funds: dict[str, dic
         '        </section>',
         '        <section class="ssr-static-card" id="fund-overlap">',
         '            <h2>多基金重仓股穿透与重叠度对比</h2>',
-        '            <p>支持输入任意 2–6 只公募基金代码（不限热门榜单），自动读取最新季报前十大重仓股并按等权或投入金额加权汇总，计算每只股票的穿透总仓位与两两基金重合度。热门示例：<a href="/zh/?code=005827">易方达蓝筹精选 (005827)</a> · <a href="/zh/?code=161725">招商中证白酒 (161725)</a> · <a href="/zh/?code=320007">诺安成长 (320007)</a>。</p>',
+        '            <p>支持输入任意 2–6 只公募基金代码（不限热门榜单），自动读取最新季报前十大重仓股并按等权或投入金额加权汇总，计算每只股票的穿透总仓位与两两基金重合度。热门示例：<a href="/zh/fund/005827.html">易方达蓝筹精选 (005827)</a> · <a href="/zh/fund/161725.html">招商中证白酒 (161725)</a> · <a href="/zh/fund/320007.html">诺安成长 (320007)</a>。</p>',
         '        </section>',
         '        <section class="ssr-static-card" id="my-holdings">',
         '            <h2>本机持仓账本与估值对账</h2>',
@@ -825,7 +826,7 @@ def render_fund_ssr_snapshot(fund: dict, snapshot_fund: dict | None, all_profile
             f'<td class="right">{format_signed_pct(d["estPct"], 2)}</td>'
             f'<td class="right">{format_signed_pct(d["officialPct"], 2)}</td>'
             f'<td class="right">{format_signed_pct(d["deviation"], 3)}</td></tr>'
-            for d in bt["days"][:10]
+            for d in bt["days"][:30]
         )
         backtest_block = "\n".join([
             f'            <h3>近 {bt["sampleDays"]} 个交易日穿透模型拟合复盘（MAE {bt["mae"]:.3f}% · 偏差 ≤0.5% 命中率 {bt["hitRate05"]:.1f}%）</h3>',
@@ -836,7 +837,7 @@ def render_fund_ssr_snapshot(fund: dict, snapshot_fund: dict | None, all_profile
         ])
 
     live_block = ""
-    paired_live = [r for r in live_rows if r.get("deviation") is not None][:10]
+    paired_live = [r for r in live_rows if r.get("deviation") is not None][:30]
     if paired_live:
         lr_rows = "".join(
             f'<tr><td>{escape_html(r["date"])}</td>'
@@ -856,7 +857,7 @@ def render_fund_ssr_snapshot(fund: dict, snapshot_fund: dict | None, all_profile
     peers = [p for p in all_profiles if p["code"] != code and p.get("category") == fund.get("category")][:6]
     if not peers:
         peers = [p for p in all_profiles if p["code"] != code][:6]
-    peer_links = " · ".join(f'<a href="/zh/?code={p["code"]}">{escape_html(p["name"])} ({p["code"]})</a>' for p in peers)
+    peer_links = " · ".join(f'<a href="/zh/fund/{p["code"]}.html">{escape_html(p["name"])} ({p["code"]})</a>' for p in peers)
 
     return "\n".join([
         '        <section class="ssr-board-card" id="fund-screener">',
@@ -896,7 +897,7 @@ def render_fund_profile(home_html: str, fund: dict, site_url: str = SITE_URL, sn
     holdings_date = fund.get("holdingsDate")
     linked_etf = fund.get("linkedETF")
     top_holdings = fund.get("topHoldings") or []
-    url = f"{site_url}/zh/?code={code}"
+    url = f"{site_url}/zh/fund/{code}.html"
 
     title = f"{code} {escape_html(name)} 盘中实时估值与最新净值（免登录）| 持仓视界"
     description = escape_html(summary)
@@ -992,13 +993,14 @@ def render_fund_profile(home_html: str, fund: dict, site_url: str = SITE_URL, sn
     out = out.replace("</head>", style_tag, 1)
 
     def hero_repl(m: re.Match) -> str:
-        fallback = m.group(1)
+        fallback = re.sub(r"<h1\b[^>]*>", '<div class="toolsite-heading">', m.group(1), count=1)
+        fallback = fallback.replace("</h1>", "</div>", 1)
         return (
             f'            <div class="fund-profile" v-if="detailCode === \'{code}\'">\n'
             f'                <h1 id="toolsite-title">{escape_html(name)}（{code}）</h1>\n'
             f"                <p>{description}</p>\n"
             f'                <p><time datetime="{nav_date}">{nav_date}</time> 单位净值快照 <strong>{nav} 元</strong>{nav_change_html} · '
-            f'<a href="{escape_html(nav_source)}" style="color:inherit;text-decoration:underline">净值来源</a></p>{holdings_line}\n'
+            f'<a href="{escape_html(nav_source)}" style="color:inherit;text-decoration:underline">净值来源</a> · <span>估值仅供参考，以官方净值为准</span></p>{holdings_line}\n'
             f'                <details class="fund-profile-faq">\n'
             f"                    <summary>{escape_html(name)}（{code}）估值偏差与净值更新说明</summary>\n"
             f"                    <p>{escape_html(nav_answer_text)}</p>\n"
@@ -1020,7 +1022,7 @@ def render_fund_profile(home_html: str, fund: dict, site_url: str = SITE_URL, sn
 def validate_rendered_fund_html(page_html: str, fund: dict, url: str) -> None:
     if f'<link rel="canonical" href="{url}">' not in page_html:
         raise ValueError(f"{fund['code']}: canonical validation failed")
-    if f'<h1 id="toolsite-title">{escape_html(fund["name"])}（{fund["code"]}）</h1>' not in page_html:
+    if not re.search(rf'<h1 id="toolsite-title"[^>]*>{re.escape(escape_html(fund["name"]))}（{fund["code"]}）</h1>', page_html):
         raise ValueError(f"{fund['code']}: h1 validation failed")
     if f'<time datetime="{fund["navDate"]}">{fund["navDate"]}</time> 单位净值快照 <strong>{fund["nav"]} 元</strong>' not in page_html:
         raise ValueError(f"{fund['code']}: nav snapshot validation failed")
@@ -1047,6 +1049,8 @@ def update_sitemap_lastmods(xml_text: str, updates: dict[str, str]) -> str:
             return re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{new_date}</lastmod>", block, count=1)
         return block.replace(f"<loc>{loc}</loc>", f"<loc>{loc}</loc>\n    <lastmod>{new_date}</lastmod>", 1)
 
+    if "<sitemapindex" in xml_text:
+        return re.sub(r"  <sitemap>\n    <loc>([^<]+)</loc>[\s\S]*?\n  </sitemap>", repl, xml_text)
     return re.sub(r"  <url>\n    <loc>([^<]+)</loc>[\s\S]*?\n  </url>", repl, xml_text)
 
 
@@ -1473,7 +1477,7 @@ def main() -> int:
 
     zh_home_path = os.path.join(args.web_root, "zh/index.html")
     guzhi_path = os.path.join(args.web_root, "guzhi2.html")
-    fund_dir = os.path.join(args.web_root, "zh/.fund-pages")
+    fund_dir = os.path.join(args.web_root, "zh/fund")
     snapshot_path = args.snapshot_file or os.path.join(args.web_root, "zh/fund-catalog-snapshot.json")
 
     with open(zh_home_path, encoding="utf-8") as fh:
@@ -1541,7 +1545,7 @@ def main() -> int:
     profiles, snapshot_funds = fetch_latest_profiles_and_snapshot(codes, existing_by_code, prev_snapshot_funds, close_map)
 
     new_links = "\n".join(
-        f'            <a class="hot-chip-link" href="/zh/?code={p["code"]}">{escape_html(p["name"])} <span class="hot-chip-code">{p["code"]}</span></a>'
+        f'            <a class="hot-chip-link" href="/zh/fund/{p["code"]}.html">{escape_html(p["name"])} <span class="hot-chip-code">{p["code"]}</span></a>'
         for p in profiles
     )
     updated_home_html = replace_region(home_html, "fund-links", new_links)
@@ -1564,13 +1568,14 @@ def main() -> int:
         if args.force or old_html != new_html:
             rendered_pages[page_path] = new_html
             changed_codes.append(code)
-        sitemap_updates[f"{args.site_url}/zh/?code={code}"] = fund["navDate"]
+        sitemap_updates[f"{args.site_url}/zh/fund/{code}.html"] = fund["navDate"]
 
     latest_date = max(p["navDate"] for p in profiles)
     sitemap_updates[f"{args.site_url}/zh/"] = latest_date
+    sitemap_updates[f"{args.site_url}/sitemap-zh.xml"] = latest_date
 
     sitemap_writes: dict[str, str] = {}
-    for sm_name in ("sitemap.xml", "sitemap-pages.xml"):
+    for sm_name in ("sitemap-zh.xml", "sitemap.xml", "sitemap-pages.xml"):
         sm_path = os.path.join(args.web_root, sm_name)
         if not os.path.exists(sm_path):
             continue
@@ -1626,7 +1631,7 @@ def main() -> int:
     )
 
     if not args.no_indexnow and (changed_codes or home_changed):
-        urls = [f"{args.site_url}/zh/?code={c}" for c in changed_codes]
+        urls = [f"{args.site_url}/zh/fund/{c}.html" for c in changed_codes]
         if home_changed:
             urls.insert(0, f"{args.site_url}/zh/")
         try:

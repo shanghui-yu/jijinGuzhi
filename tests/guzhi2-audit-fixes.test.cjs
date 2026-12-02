@@ -408,11 +408,11 @@ test('P0-P2 性能与 SEO 回归：favicon、Nginx 缓存/重定向、CLS 锁高
     assert.match(nginxConf, /gzip_static\s+on;/);
     assert.match(nginxConf, /proxy_cache_path\s+\/var\/cache\/nginx\/dayfund[\s\S]*?keys_zone=dayfund_cache:4m/);
     assert.match(nginxConf, /location\s+\/\s*\{[^}]*s-maxage=3600[^}]*X-Content-Type-Options nosniff/);
-    assert.match(nginxConf, /location\s*=\s*\/zh\/\s*\{[^}]*s-maxage=1800[^}]*try_files \$fund_page \/zh\/index\.html =404;/);
+    assert.match(nginxConf, /location\s*=\s*\/zh\/\s*\{[\s\S]*?if \(\$fund_static_redirect != ""\) \{ return 301 \$fund_static_redirect; \}[\s\S]*?s-maxage=1800[\s\S]*?try_files \/zh\/index\.html =404;/);
     assert.match(nginxConf, /location\s*=\s*\/sitemap-pages\.xml[\s\S]*?application\/xml[\s\S]*?Cache-Control "public, max-age=3600, s-maxage=3600"/);
     assert.equal(/location\s*=\s*\/sitemap\.xml\s*\{[^}]*expires\s+/s.test(nginxConf), false, '/sitemap.xml 不应同时输出 expires 与 add_header Cache-Control');
     assert.equal(/location\s*=\s*\/zh\/fund-catalog-snapshot\.json\s*\{[^}]*expires\s+/s.test(nginxConf), false, 'snapshot json 不应重复输出 Cache-Control');
-    assert.match(nginxConf, /location\s*=\s*\/zh\s*\{\s*return 301 https:\/\/113688\.xyz\/zh\/\$is_args\$args;/);
+    assert.match(nginxConf, /location\s*=\s*\/zh\s*\{[\s\S]*?return 301 https:\/\/113688\.xyz\/zh\/\$is_args\$args;/);
     assert.match(nginxConf, /location\s*=\s*\/zh\/fund-catalog-snapshot\.json[\s\S]*?Cache-Control "public, max-age=300, s-maxage=1800/);
     assert.match(nginxConf, /location\s*=\s*\/zh\/fund-name-index\.json[\s\S]*?Cache-Control "public, max-age=86400, s-maxage=86400/);
     assert.match(nginxConf, /zh-app\\\.bundle\\\.\(css\|js\)[\s\S]*?max-age=31536000, immutable/);
@@ -442,14 +442,14 @@ test('P0-P2 性能与 SEO 回归：favicon、Nginx 缓存/重定向、CLS 锁高
     const syncTimeIdx = mountedBody.indexOf('await syncServerTime();');
     assert.ok(snapFetchIdx > 0 && syncTimeIdx > snapFetchIdx, 'snapshot 预取应在 onMounted 的 await syncServerTime() 之前并行启动');
 
-    const fund161725 = fs.readFileSync(path.join(root, 'zh/.fund-pages/161725.html'), 'utf8');
+    const fund161725 = fs.readFileSync(path.join(root, 'zh/fund/161725.html'), 'utf8');
     assert.match(fund161725, /<title id="page-title">161725 招商中证白酒指数\(LOF\)A 盘中实时估值与最新净值（免登录）\| 持仓视界<\/title>/);
     assert.match(fund161725, /免费免登录查今日盘中实时估值/);
 
-    const sitemapXml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+    const sitemapZhXml = fs.readFileSync(path.join(root, 'sitemap-zh.xml'), 'utf8');
     const fundProfiles = JSON.parse(fs.readFileSync(path.join(root, '_src/data/fund-profiles.json'), 'utf8'));
     const expectedLatestNavDate = fundProfiles.reduce((max, f) => (f.navDate > max ? f.navDate : max), '');
-    const zhLastmod = sitemapXml.match(/<loc>https:\/\/113688\.xyz\/zh\/<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    const zhLastmod = sitemapZhXml.match(/<loc>https:\/\/113688\.xyz\/zh\/<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/)?.[1];
     assert.equal(zhLastmod, expectedLatestNavDate, `sitemap /zh/ lastmod 应随最新净值日期刷新，当前为 ${zhLastmod}`);
 
     const pyScript = fs.readFileSync(path.join(root, 'deployment/refresh-fund-pages.py'), 'utf8');

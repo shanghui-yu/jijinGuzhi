@@ -16,8 +16,9 @@ const p1Source = fs.readFileSync(path.join(root, 'fund-p1.js'), 'utf8');
 const featureSource = fs.readFileSync(path.join(root, 'fund-features.js'), 'utf8');
 const zhHtml = fs.readFileSync(path.join(root, 'zh/index.html'), 'utf8');
 const zhAppSrc = fs.readFileSync(path.join(root, 'zh/zh-app.js'), 'utf8');
-const fund005827Html = fs.readFileSync(path.join(root, 'zh/.fund-pages/005827.html'), 'utf8');
+const fund005827Html = fs.readFileSync(path.join(root, 'zh/fund/005827.html'), 'utf8');
 const sitemapXml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemapZhXml = fs.readFileSync(path.join(root, 'sitemap-zh.xml'), 'utf8');
 const sitemapPagesXml = fs.readFileSync(path.join(root, 'sitemap-pages.xml'), 'utf8');
 const snapshotJson = fs.readFileSync(path.join(root, 'zh/fund-catalog-snapshot.json'), 'utf8');
 
@@ -381,8 +382,9 @@ test('主站 /zh/ 入口链接、calmRoomUrl 助手、基金单页、Vue 3 编�
     // 3. 构建生成的基金详情静态页同样包含 /zh/calm.html 入口
     assert.match(fund005827Html, /class="header-calm-link" :href="calmRoomUrl\(\)" href="\/zh\/calm\.html"/);
 
-    // 4. sitemap.xml 与 sitemap-pages.xml 均已收录 https://113688.xyz/zh/calm.html
+    // 4. sitemap-zh.xml、sitemap-pages.xml 均已收录 https://113688.xyz/zh/calm.html，且 sitemap.xml 指向 sitemap-zh.xml
     const expectedEntryRe = /<loc>https:\/\/113688\.xyz\/zh\/calm\.html<\/loc>\s*<lastmod>2026-12-01<\/lastmod>\s*<changefreq>monthly<\/changefreq>\s*<priority>0\.7<\/priority>/;
-    assert.match(sitemapXml, expectedEntryRe, 'sitemap.xml 应包含 /zh/calm.html 条目');
+    assert.match(sitemapXml, /<loc>https:\/\/113688\.xyz\/sitemap-zh\.xml<\/loc>/, 'sitemap.xml 索引应包含 sitemap-zh.xml');
+    assert.match(sitemapZhXml, expectedEntryRe, 'sitemap-zh.xml 应包含 /zh/calm.html 条目');
     assert.match(sitemapPagesXml, expectedEntryRe, 'sitemap-pages.xml 应包含 /zh/calm.html 条目');
 });

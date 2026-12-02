@@ -199,6 +199,6 @@ test('h1 is unique, the page loads the engine and tool kit, and the registry lis
     assert.ok(entry, 'calculators.json entry');
     assert.equal(entry.category, 'loans');
     assert.deepEqual(entry.guides, []);
-    const sitemap = readFileSync(require.resolve('../sitemap.xml'), 'utf8');
+    const sitemap = readFileSync(require.resolve('../sitemap-en.xml'), 'utf8');
     assert.ok(sitemap.includes('<loc>https://113688.xyz/en/tools/rent-affordability.html</loc>'));
 });

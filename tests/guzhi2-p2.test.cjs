@@ -10,7 +10,7 @@ const p1Source = fs.readFileSync(path.join(root, 'fund-p1.js'), 'utf8');
 const p2Source = fs.readFileSync(path.join(root, 'fund-p2.js'), 'utf8');
 const featureSource = fs.readFileSync(path.join(root, 'fund-features.js'), 'utf8');
 const zhHtml = fs.readFileSync(path.join(root, 'zh/index.html'), 'utf8');
-const fund005827Html = fs.readFileSync(path.join(root, 'zh/.fund-pages/005827.html'), 'utf8');
+const fund005827Html = fs.readFileSync(path.join(root, 'zh/fund/005827.html'), 'utf8');
 const inlineScript = fs.readFileSync(path.join(root, 'zh/zh-app.js'), 'utf8');
 
 function createP2Context() {
@@ -254,7 +254,7 @@ test('Nginx、快照 drawdownRecovery、Hero 文案与 Vue 3 编译全面就绪'
         document: { createElement: () => ({ set innerHTML(v) { this.textContent = v; }, textContent: '' }) }
     };
     vm.runInNewContext(vueSrc, vueCtx);
-    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/.fund-pages/005827.html', fund005827Html]]) {
+    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/fund/005827.html', fund005827Html]]) {
         const visible = pageHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
         assert.equal(visible.includes('{{'), false, `${label} 裸 HTML 不应含 {{`);
         const appMatch = pageHtml.match(/<div id="app"[^>]*>([\s\S]*?)<\/div>\s*<script type="text\/x-template" id="zh-workspace-template">/);

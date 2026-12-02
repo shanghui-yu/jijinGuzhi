@@ -58,12 +58,14 @@ test('切换基金时 canonical 指向该基金，关闭详情恢复首页', () 
     const c = { document };
     vm.runInNewContext(script.slice(script.indexOf('        function updatePageSeo'), script.indexOf('        function openFundByCode')), c);
     c.updatePageSeo('005827', '易方达蓝筹精选混合');
-    assert.equal(attributes.get('link[rel="canonical"]:href'), 'https://113688.xyz/zh/?code=005827');
+    assert.equal(attributes.get('link[rel="canonical"]:href'), 'https://113688.xyz/zh/fund/005827.html');
     assert.match(document.title, /005827 易方达蓝筹精选混合 盘中实时估值与最新净值（免登录）\| 持仓视界/);
     assert.match(attributes.get('meta[name="description"]:content'), /最新正式净值、历史净值走势与盘中估值查询/);
     assert.match(attributes.get('meta[name="description"]:content'), /以基金公司公布净值为准/);
     c.updatePageSeo('161725', '招商中证白酒');
-    assert.equal(attributes.get('link[rel="canonical"]:href'), 'https://113688.xyz/zh/?code=161725');
+    assert.equal(attributes.get('link[rel="canonical"]:href'), 'https://113688.xyz/zh/fund/161725.html');
+    c.updatePageSeo('999999', '非精选基金');
+    assert.equal(attributes.get('link[rel="canonical"]:href'), 'https://113688.xyz/zh/?code=999999');
     c.restoreDefaultSeo();
     assert.equal(attributes.get('link[rel="canonical"]:href'), 'https://113688.xyz/zh/');
     assert.equal(document.title, '基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界');

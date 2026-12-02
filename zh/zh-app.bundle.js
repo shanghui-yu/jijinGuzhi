@@ -6501,14 +6501,17 @@ createApp({
         });
 
         function updatePageSeo(code, name) {
+            const ssrRe = /^(005827|012348|000961|002611|018125|161725|001875|320007|001594|011452|003095|008888|012414|017519|000248|001618|110011|001630|025491|001180|001156|014193|013841|161121|018853|029389|110020|005918|160706|000311|161017|110026|004744|011608|011609|022430|007467|270042|006479|050025|017436|017091|164906|006327|012349|013403|000216|000217|004253|001595|007301|019455|018124|014880|012769|012831|003096|161726|012417|163406)$/;
+            const relPath = ssrRe.test(code) ? `/zh/fund/${code}.html` : `/zh/?code=${code}`;
             const canonical = document.querySelector('link[rel="canonical"]');
-            if (canonical) canonical.setAttribute('href', `https://113688.xyz/zh/?code=${code}`);
+            if (canonical) canonical.setAttribute('href', `https://113688.xyz${relPath}`);
             const fundLabel = name ? `${code} ${name}` : `${code} 基金`;
             document.title = `${fundLabel} 盘中实时估值与最新净值（免登录）| 持仓视界`;
             const descEl = document.querySelector('meta[name="description"]');
             if (descEl) {
                 descEl.setAttribute('content', `${fundLabel} 最新正式净值、历史净值走势与盘中估值查询，免费免登录支持前十大重仓股贡献穿透与估值偏差复盘。盘中估值仅供参考，以基金公司公布净值为准。`);
             }
+            return relPath;
         }
 
         function restoreDefaultSeo() {
@@ -6537,10 +6540,10 @@ createApp({
             }
             const hot = HOT_FUNDS_CATALOG.find(h => h.code === cleanCode);
             const fundName = workspace.selectedHolding.value?.name || publicFundNames[cleanCode] || (hot ? hot.name : '');
-            updatePageSeo(cleanCode, fundName);
+            const targetPath = updatePageSeo(cleanCode, fundName);
             if (pushUrl) {
                 try {
-                    window.history.pushState({ code: cleanCode }, '', `/zh/?code=${cleanCode}`);
+                    window.history.pushState({ code: cleanCode }, '', targetPath);
                 } catch (e) {}
             }
             if (!fundName) {
@@ -6555,9 +6558,10 @@ createApp({
 
         function onHotFundLinkClick(event) {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-            const link = event.target?.closest?.('a[href*="code="]');
+            const link = event.target?.closest?.('a[href*="/zh/fund/"], a[href*="code="]');
             if (!link) return;
-            const m = String(link.getAttribute('href') || '').match(/code=(\d{6})/);
+            const href = String(link.getAttribute('href') || '');
+            const m = href.match(/\/zh\/fund\/(\d{6})\.html/) || href.match(/code=(\d{6})/);
             if (m) {
                 event.preventDefault();
                 openFundByCode(m[1]);
@@ -8412,17 +8416,22 @@ createApp({
             await syncServerTime();
             if (!clockTimer) return;
 
-            // 路由直达：如果 URL 携带 ?code=xxxxxx，自动加载对应基金
+            // 路由直达：支持 /zh/fund/xxxxxx.html 静态路径与旧 ?code=xxxxxx 参数
             try {
-                const urlParams = new URLSearchParams(window.location.search);
-                const codeParam = urlParams.get('code');
-                if (codeParam && /^\d{6}$/.test(codeParam)) {
-                    nextTick(() => { openFundByCode(codeParam, false); });
+                const resolveRouteCode = () => {
+                    const pm = String(window.location?.pathname || '').match(/\/zh\/fund\/(\d{6})\.html$/);
+                    if (pm) return pm[1];
+                    const up = new URLSearchParams(window.location?.search || '');
+                    const cp = up.get('code');
+                    return cp && /^\d{6}$/.test(cp) ? cp : '';
+                };
+                const initialCode = resolveRouteCode();
+                if (initialCode) {
+                    nextTick(() => { openFundByCode(initialCode, false); });
                 }
-                window.addEventListener('popstate', (e) => {
-                    const p = new URLSearchParams(window.location.search);
-                    const c = p.get('code');
-                    if (c && /^\d{6}$/.test(c)) {
+                window.addEventListener('popstate', () => {
+                    const c = resolveRouteCode();
+                    if (c) {
                         openFundByCode(c, false);
                     } else if (workspace.detailCode.value) {
                         workspace.closeFundDetails();

@@ -4,7 +4,9 @@ Disallow: /api/
 Disallow: /cdn-cgi/
 Disallow: /en/tools/*?
 Disallow: /tools/*?
+Disallow: /zh/calm.html?*
 
 Sitemap: https://113688.xyz/sitemap.xml
-Sitemap: https://113688.xyz/sitemap-pages.xml
+Sitemap: https://113688.xyz/sitemap-zh.xml
+Sitemap: https://113688.xyz/sitemap-en.xml
 Sitemap: https://113688.xyz/en/feed.xml

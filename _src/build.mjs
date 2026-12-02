@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parseFrontMatter } from './lib/front-matter.mjs';
 import { replaceRegion, marker } from './lib/regions.mjs';
 import { addSocialHead } from './lib/social.mjs';
-import { latestArticles, mergeGuides, sitemapEntries, renderSitemap } from './lib/collections.mjs';
+import { latestArticles, mergeGuides, sitemapEntries, sitemapZhEntries, sitemapEnEntries, renderSitemap, renderSitemapIndex } from './lib/collections.mjs';
 import { renderArticle } from './templates/article.mjs';
 import { learnIndexShell } from './templates/learn-index.mjs';
 import { renderFeed } from './templates/feed.mjs';
@@ -231,7 +231,7 @@ export async function buildInMemory({ drafts = false, warn = console.warn } = {}
 
   const snapshotFunds = fundSnapshot?.funds || {};
   let home = replaceRegion(fundHome, 'fund-links', funds.map(({ code, name }) =>
-    `            <a class="hot-chip-link" href="/zh/?code=${code}">${escapeHtml(name)} <span class="hot-chip-code">${code}</span></a>`).join('\n'));
+    `            <a class="hot-chip-link" href="/zh/fund/${code}.html">${escapeHtml(name)} <span class="hot-chip-code">${code}</span></a>`).join('\n'));
   home = replaceRegion(home, 'zh-jsonld', renderZhHomeJsonLd(site));
   if (home.includes('<!--build:zh-styles-->')) {
     home = replaceRegion(home, 'zh-styles', [
@@ -256,15 +256,22 @@ export async function buildInMemory({ drafts = false, warn = console.warn } = {}
       : entry
   ));
   const fundEntries = funds.map(fund => {
-    const url = `${site.url}/zh/?code=${fund.code}`;
-    outputs.set(`zh/.fund-pages/${fund.code}.html`, renderFundProfile(home, fund, url, site, snapshotFunds[fund.code] || null, funds));
+    const url = `${site.url}/zh/fund/${fund.code}.html`;
+    outputs.set(`zh/fund/${fund.code}.html`, renderFundProfile(home, fund, url, site, snapshotFunds[fund.code] || null, funds));
     return { loc: url, lastmod: fund.navDate, changefreq: 'daily', priority: '0.8' };
   });
-  const sitemap = sitemapEntries(site, [...updatedExtra, ...fundEntries], articles);
-  outputs.set('sitemap.xml', renderSitemap(sitemap));
-  // Same content under a fresh URL: Search Console has never read /sitemap.xml (shows "Couldn't fetch" since Oct 2026).
-  outputs.set('sitemap-pages.xml', renderSitemap(sitemap));
-  outputs.set('en/feed.xml', renderFeed(site, articles, sitemap));
+  const zhSitemap = sitemapZhEntries(updatedExtra, fundEntries);
+  const enSitemap = sitemapEnEntries(site, articles);
+  const allSitemap = [...zhSitemap, ...enSitemap];
+  const maxLastmod = entries => entries.reduce((max, e) => (e.lastmod && e.lastmod > max ? e.lastmod : max), '');
+  outputs.set('sitemap-zh.xml', renderSitemap(zhSitemap));
+  outputs.set('sitemap-en.xml', renderSitemap(enSitemap));
+  outputs.set('sitemap.xml', renderSitemapIndex([
+    { loc: `${site.url}/sitemap-zh.xml`, lastmod: maxLastmod(zhSitemap) },
+    { loc: `${site.url}/sitemap-en.xml`, lastmod: maxLastmod(enSitemap) },
+  ]));
+  outputs.set('sitemap-pages.xml', renderSitemap(allSitemap));
+  outputs.set('en/feed.xml', renderFeed(site, articles, allSitemap));
   await validateLinks(outputs, site, articles);
   return { outputs, articles, site, calculators };
 }
@@ -369,7 +376,7 @@ function renderHomeSsrSnapshot(funds, snapshotFunds = {}) {
     else if (Array.isArray(p.topHoldings) && p.topHoldings.length) {
       focus = p.topHoldings.slice(0, 3).map(h => escapeHtml(h.name)).join('、');
     }
-    return `                        <tr><td><a href="/zh/?code=${p.code}">${escapeHtml(p.name)}</a></td><td><code>${p.code}</code></td><td>${escapeHtml(p.category || '')}</td><td class="right">${escapeHtml(p.nav)}</td><td class="right ${chgCls}">${escapeHtml(chg)}</td><td>${focus}</td><td class="right">${maeText}</td></tr>`;
+    return `                        <tr><td><a href="/zh/fund/${p.code}.html">${escapeHtml(p.name)}</a></td><td><code>${p.code}</code></td><td>${escapeHtml(p.category || '')}</td><td class="right">${escapeHtml(p.nav)}</td><td class="right ${chgCls}">${escapeHtml(chg)}</td><td>${focus}</td><td class="right">${maeText}</td></tr>`;
   }).join('\n');
   return [
     '        <section class="ssr-board-card" id="fund-screener" aria-labelledby="ssr-board-title">',
@@ -388,7 +395,7 @@ function renderHomeSsrSnapshot(funds, snapshotFunds = {}) {
     '        </section>',
     '        <section class="ssr-static-card" id="fund-overlap">',
     '            <h2>多基金重仓股穿透与重叠度对比</h2>',
-    '            <p>支持输入任意 2–6 只公募基金代码（不限热门榜单），自动读取最新季报前十大重仓股并按等权或投入金额加权汇总，计算每只股票的穿透总仓位与两两基金重合度。热门示例：<a href="/zh/?code=005827">易方达蓝筹精选 (005827)</a> · <a href="/zh/?code=161725">招商中证白酒 (161725)</a> · <a href="/zh/?code=320007">诺安成长 (320007)</a>。</p>',
+    '            <p>支持输入任意 2–6 只公募基金代码（不限热门榜单），自动读取最新季报前十大重仓股并按等权或投入金额加权汇总，计算每只股票的穿透总仓位与两两基金重合度。热门示例：<a href="/zh/fund/005827.html">易方达蓝筹精选 (005827)</a> · <a href="/zh/fund/161725.html">招商中证白酒 (161725)</a> · <a href="/zh/fund/320007.html">诺安成长 (320007)</a>。</p>',
     '        </section>',
     '        <section class="ssr-static-card" id="my-holdings">',
     '            <h2>本机持仓账本与估值对账</h2>',
@@ -432,7 +439,7 @@ function renderFundSsrSnapshot(fund, snapshotFund = null, allFunds = []) {
 
   let backtestBlock = '';
   if (bt && Array.isArray(bt.days) && bt.days.length) {
-    const btRows = bt.days.slice(0, 10).map(d =>
+    const btRows = bt.days.slice(0, 30).map(d =>
       `<tr><td>${escapeHtml(d.date)}</td><td class="right">${formatSignedPct(d.estPct, 2)}</td><td class="right">${formatSignedPct(d.officialPct, 2)}</td><td class="right">${formatSignedPct(d.deviation, 3)}</td></tr>`
     ).join('');
     backtestBlock = [
@@ -445,7 +452,7 @@ function renderFundSsrSnapshot(fund, snapshotFund = null, allFunds = []) {
   }
 
   let liveBlock = '';
-  const pairedLive = liveRows.filter(r => r.deviation !== null && r.deviation !== undefined).slice(0, 10);
+  const pairedLive = liveRows.filter(r => r.deviation !== null && r.deviation !== undefined).slice(0, 30);
   if (pairedLive.length) {
     const lrRows = pairedLive.map(r =>
       `<tr><td>${escapeHtml(r.date)}</td><td class="right">${Number(r.estNav).toFixed(4)}</td><td class="right">${Number(r.officialNav).toFixed(4)}</td><td class="right">${formatSignedPct(r.deviation, 3)}</td></tr>`
@@ -461,7 +468,7 @@ function renderFundSsrSnapshot(fund, snapshotFund = null, allFunds = []) {
 
   let peers = allFunds.filter(p => p.code !== code && p.category === fund.category).slice(0, 6);
   if (!peers.length) peers = allFunds.filter(p => p.code !== code).slice(0, 6);
-  const peerLinks = peers.map(p => `<a href="/zh/?code=${p.code}">${escapeHtml(p.name)} (${p.code})</a>`).join(' · ');
+  const peerLinks = peers.map(p => `<a href="/zh/fund/${p.code}.html">${escapeHtml(p.name)} (${p.code})</a>`).join(' · ');
 
   return [
     '        <section class="ssr-board-card" id="fund-screener">',
@@ -556,18 +563,22 @@ function renderFundProfile(home, fund, url, site, snapshotFund = null, allFunds 
     .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, (_, open) => open + title)
     .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, (_, open) => open + escapeHtml(url))
     .replace('</head>', '<style>#app[v-cloak] .fund-profile { visibility: visible; } .fund-profile-meta { font-size: 13px; line-height: 1.65; margin-top: 8px; opacity: .9; } .fund-profile-faq { margin-top: 10px; font-size: 13px; line-height: 1.65; opacity: .88; } .fund-profile-faq summary { cursor: pointer; font-weight: 600; } .fund-profile-faq p { margin: 6px 0 0; }</style>\n</head>')
-    .replace(/<!--fund-hero-->([\s\S]*?)<!--\/fund-hero-->/, (_, fallback) =>
-      `            <div class="fund-profile" v-if="detailCode === '${code}'">
+    .replace(/<!--fund-hero-->([\s\S]*?)<!--\/fund-hero-->/, (_, fallback) => {
+      const cleanFallback = fallback
+        .replace(/<h1\b[^>]*>/, '<div class="toolsite-heading">')
+        .replace(/<\/h1>/, '</div>');
+      return `            <div class="fund-profile" v-if="detailCode === '${code}'">
                 <h1 id="toolsite-title">${escapeHtml(name)}（${code}）</h1>
                 <p>${description}</p>
-                <p><time datetime="${navDate}">${navDate}</time> 单位净值快照 <strong>${nav} 元</strong>${navChangeHtml} · <a href="${escapeHtml(navSource)}" style="color:inherit;text-decoration:underline">净值来源</a></p>${holdingsLine}
+                <p><time datetime="${navDate}">${navDate}</time> 单位净值快照 <strong>${nav} 元</strong>${navChangeHtml} · <a href="${escapeHtml(navSource)}" style="color:inherit;text-decoration:underline">净值来源</a> · <span>估值仅供参考，以官方净值为准</span></p>${holdingsLine}
                 <details class="fund-profile-faq">
                     <summary>${escapeHtml(name)}（${code}）估值偏差与净值更新说明</summary>
                     <p>${escapeHtml(navAnswerText)}</p>
                     <p>${escapeHtml(deviationText)} 延伸阅读：<a href="/learn/valuation-gap.html" style="color:inherit;text-decoration:underline">盘中估值偏差原因</a> · <a href="/learn/top-holdings.html" style="color:inherit;text-decoration:underline">重仓股披露如何影响估值</a></p>
                 </details>
             </div>
-            <template v-else>${fallback}            </template>`);
+            <template v-else>${cleanFallback}            </template>`;
+    });
 }
 
 export async function run(args = process.argv.slice(2)) {

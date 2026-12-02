@@ -4305,7 +4305,8 @@ flex: 1 1 420px;
 min-width: 0;
 max-width: none !important;
 }
-#toolsite-title {
+#toolsite-title,
+.toolsite-heading {
 font-family: var(--font-serif) !important;
 font-size: 34px !important;
 line-height: 1.25 !important;
@@ -4315,7 +4316,8 @@ color: #F5F1E6 !important;
 margin: 0 !important;
 text-wrap: balance;
 }
-#toolsite-title span {
+#toolsite-title span,
+.toolsite-heading span {
 white-space: nowrap;
 background: none !important;
 -webkit-background-clip: border-box !important;
@@ -4478,7 +4480,9 @@ html.zh-has-holdings .tool-hero .hero-copy {
 flex: 1 1 auto;
 }
 .tool-hero.is-compact #toolsite-title,
-html.zh-has-holdings .tool-hero #toolsite-title {
+.tool-hero.is-compact .toolsite-heading,
+html.zh-has-holdings .tool-hero #toolsite-title,
+html.zh-has-holdings .tool-hero .toolsite-heading {
 font-size: 16px !important;
 line-height: 1.2 !important;
 white-space: nowrap;
@@ -4486,11 +4490,15 @@ overflow: hidden;
 text-overflow: ellipsis;
 }
 .tool-hero.is-compact #toolsite-title br,
-html.zh-has-holdings .tool-hero #toolsite-title br {
+.tool-hero.is-compact .toolsite-heading br,
+html.zh-has-holdings .tool-hero #toolsite-title br,
+html.zh-has-holdings .tool-hero .toolsite-heading br {
 display: none !important;
 }
 .tool-hero.is-compact #toolsite-title span,
-html.zh-has-holdings .tool-hero #toolsite-title span {
+.tool-hero.is-compact .toolsite-heading span,
+html.zh-has-holdings .tool-hero #toolsite-title span,
+html.zh-has-holdings .tool-hero .toolsite-heading span {
 border-bottom: none;
 padding-bottom: 0;
 }
@@ -6009,7 +6017,8 @@ padding-top: 16px !important;
 padding-bottom: 14px !important;
 gap: 10px !important;
 }
-#toolsite-title {
+#toolsite-title,
+.toolsite-heading {
 font-size: 22px !important;
 }
 .tool-hero.is-compact,
@@ -6166,7 +6175,9 @@ display: none !important;
 display: none !important;
 }
 .tool-hero.is-compact #toolsite-title,
-html.zh-has-holdings .tool-hero #toolsite-title {
+.tool-hero.is-compact .toolsite-heading,
+html.zh-has-holdings .tool-hero #toolsite-title,
+html.zh-has-holdings .tool-hero .toolsite-heading {
 font-size: clamp(12px, 4vw, 16px) !important;
 }
 .index-vs {

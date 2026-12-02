@@ -298,7 +298,7 @@ test('h1 is unique, the page loads the engine and tool kit, and the registry lis
     assert.equal(calculators.length, 19);
     const site = require('../_src/data/site.json');
     assert.ok(site.englishPages.some(p => p.file === 'en/tools/pay-off-debt-or-invest.html' && p.loc === 'https://113688.xyz/en/tools/pay-off-debt-or-invest.html'));
-    const sitemap = readFileSync(require.resolve('../sitemap.xml'), 'utf8');
+    const sitemap = readFileSync(require.resolve('../sitemap-en.xml'), 'utf8');
     assert.ok(sitemap.includes('<loc>https://113688.xyz/en/tools/pay-off-debt-or-invest.html</loc>'));
 });
 

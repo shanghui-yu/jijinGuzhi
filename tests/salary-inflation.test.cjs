@@ -130,7 +130,7 @@ test('quick answer links, metadata and four FAQ answers survive the build in JSO
 test('build registers the new calculator in saving navigation, index, sitemap and article related tools', () => {
     const calculators = JSON.parse(readFileSync(require.resolve('../_src/data/calculators.json'), 'utf8'));
     assert.equal(calculators.find(c => c.file === 'salary-inflation.html').category, 'saving');
-    for (const file of ['../en/tools/index.html', '../en/tools/inflation.html', '../en/learn/is-200k-the-new-100k.html', '../sitemap.xml']) {
+    for (const file of ['../en/tools/index.html', '../en/tools/inflation.html', '../en/learn/is-200k-the-new-100k.html', '../sitemap-en.xml']) {
         assert.ok(readFileSync(require.resolve(file), 'utf8').includes('/en/tools/salary-inflation.html'), file);
     }
     assert.match(html, /id="result-canvas" width="1080" height="1350"/);

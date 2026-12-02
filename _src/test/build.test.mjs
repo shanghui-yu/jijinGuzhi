@@ -224,29 +224,30 @@ test('Fund profiles have distinct first-response content and are reachable from 
   const home = outputs.get('zh/index.html');
   const config = await readFile(new URL('../../deployment/nginx-site.conf', import.meta.url), 'utf8');
   assert.equal(outputs.get('guzhi2.html'), home);
-  assert.match(config, /location = \/zh\/ \{[^}]*try_files \$fund_page \/zh\/index\.html =404;/);
+  assert.match(config, /location = \/zh\/ \{[\s\S]*?if \(\$fund_static_redirect != ""\) \{ return 301 \$fund_static_redirect; \}[\s\S]*?try_files \/zh\/index\.html =404;/);
   assert.ok(home.includes('<meta property="og:image" content="https://113688.xyz/assets/og-default.png">'));
   const homeJsonLd = JSON.parse(home.match(/<!--build:zh-jsonld-->\n<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>\n<!--\/build:zh-jsonld-->/)[1]);
   assert.ok(homeJsonLd['@graph'].some(node => node['@type'] === 'WebApplication'));
-  const canonMatch = config.match(/map \$arg_code \$fund_canonical \{[\s\S]*?"~\^\(([0-9|]+)\)\$"/);
-  const pageMatch = config.match(/map \$arg_code \$fund_page \{[\s\S]*?"~\^\(([0-9|]+)\)\$"/);
-  assert.ok(canonMatch && pageMatch, 'nginx fund maps must list SSR fund codes');
+  const redirectMatch = config.match(/map \$arg_code \$fund_static_redirect \{[\s\S]*?"~\^\(([0-9|]+)\)\$"\s+https:\/\/113688\.xyz\/zh\/fund\/\$arg_code\.html;/);
+  assert.ok(redirectMatch, 'nginx fund_static_redirect map must list all 60 SSR fund codes');
   const expectedCodes = funds.map(f => f.code).sort();
-  assert.deepEqual(canonMatch[1].split('|').sort(), expectedCodes);
-  assert.deepEqual(pageMatch[1].split('|').sort(), expectedCodes);
+  assert.deepEqual(redirectMatch[1].split('|').sort(), expectedCodes);
+  const indexXml = outputs.get('sitemap.xml');
+  assert.match(indexXml, /<sitemapindex\b[\s\S]*?<loc>https:\/\/113688\.xyz\/sitemap-zh\.xml<\/loc>[\s\S]*?<loc>https:\/\/113688\.xyz\/sitemap-en\.xml<\/loc>/);
   for (const { code, name, navDate, nav, linkedETF, topHoldings } of funds) {
-    const url = `https://113688.xyz/zh/?code=${code}`;
-    const page = outputs.get(`zh/.fund-pages/${code}.html`);
+    const url = `https://113688.xyz/zh/fund/${code}.html`;
+    const page = outputs.get(`zh/fund/${code}.html`);
     assert.ok(page.includes(`<link rel="canonical" href="${url}">`));
     assert.ok(page.includes(`<meta property="og:image" content="https://113688.xyz/assets/og-default.png">`));
-    assert.ok(page.includes(`<h1 id="toolsite-title">${name}（${code}）</h1>`));
+    assert.ok(page.includes(`<h1 id="toolsite-title" class="toolsite-heading">${name}（${code}）</h1>`));
     assert.ok(page.includes(`<time datetime="${navDate}">${navDate}</time> 单位净值快照 <strong>${nav} 元</strong>`));
+    assert.ok(page.includes('估值仅供参考，以官方净值为准'));
     if (linkedETF) assert.ok(page.includes(linkedETF), `${code}: linkedETF rendered`);
     else if (topHoldings?.length) assert.ok(page.includes(topHoldings[0].name), `${code}: top holding rendered`);
     const schema = JSON.parse(page.match(/<!--build:zh-jsonld-->\n<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>\n<!--\/build:zh-jsonld-->/)[1]);
     assert.deepEqual(schema['@graph'].map(n => n['@type']), ['WebPage', 'BreadcrumbList', 'FAQPage']);
-    assert.ok(home.includes(`href="/zh/?code=${code}">${name}`));
-    for (const sitemap of ['sitemap.xml', 'sitemap-pages.xml']) {
+    assert.ok(home.includes(`href="/zh/fund/${code}.html">${name}`));
+    for (const sitemap of ['sitemap-zh.xml', 'sitemap-pages.xml']) {
       const xml = outputs.get(sitemap);
       assert.equal(xml.split(`<loc>${url}</loc>`).length, 2);
       assert.ok(xml.includes(`<loc>${url}</loc>\n    <lastmod>${navDate}</lastmod>`), `${sitemap}: ${code} has lastmod`);
@@ -257,7 +258,7 @@ test('Fund profiles have distinct first-response content and are reachable from 
 test('Every English sitemap HTML page has unique social tags, canonical URLs, and a local share image', async t => {
   const { outputs, articles } = await buildInMemory({ warn: () => {} });
   const byFile = new Map(articles.filter(a => !a.draft).map(a => [`en/learn/${a.slug}.html`, a]));
-  const urls = [...outputs.get('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
+  const urls = [...outputs.get('sitemap-en.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => decodeHtml(match[1])).filter(url => new URL(url).pathname.startsWith('/en/'));
   let checked = 0;
   for (const url of urls) {
@@ -342,7 +343,7 @@ test('Atom feed is well-formed, sitemap-only, capped at 30, newest first, and li
   const entries = [...feed.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(match => match[1]);
   assert.equal(entries.length, Math.min(articles.filter(a => !a.draft).length, 30));
   assert.deepEqual(entries.map(entry => entry.match(/<id>([^<]+)<\/id>/)[1]), published.map(a => `${site.url}/en/learn/${a.slug}.html`));
-  const inSitemap = new Set([...outputs.get('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
+  const inSitemap = new Set([...outputs.get('sitemap-en.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
   for (const [i, entry] of entries.entries()) {
     const article = published[i], url = `${site.url}/en/learn/${article.slug}.html`;
     assert.ok(inSitemap.has(url));

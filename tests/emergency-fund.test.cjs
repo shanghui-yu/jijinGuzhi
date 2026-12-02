@@ -215,7 +215,7 @@ test('h1 is unique, the page loads the engine and tool kit, and the registry lis
     assert.equal(entry.category, 'saving');
     assert.deepEqual(entry.guides, ['emergency-fund-how-much', 'emergency-fund-months-of-expenses']);
     assert.equal(calculators.length, 19);
-    const sitemap = readFileSync(require.resolve('../sitemap.xml'), 'utf8');
+    const sitemap = readFileSync(require.resolve('../sitemap-en.xml'), 'utf8');
     assert.ok(sitemap.includes('<loc>https://113688.xyz/en/tools/emergency-fund.html</loc>'));
 });
 

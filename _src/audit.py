@@ -49,9 +49,10 @@ for p in pages:
     if r == 'guzhi2.html':
         continue  # served as 301 to / on production; identical to index.html
     s = open(p, encoding='utf-8').read()
+    head_s = s.split('</head>')[0] if '</head>' in s else s
     d = {}
     d['lang'] = (re.search(r'<html lang="([^"]+)"', s) or [None, None])[1]
-    d['title'] = (re.search(r'<title>(.*?)</title>', s, re.S) or [None, ''])[1].strip()
+    d['title'] = (re.search(r'<title\b[^>]*>(.*?)</title>', head_s, re.S) or [None, ''])[1].strip()
     d['desc'] = (re.search(r'<meta name="description" content="([^"]*)"', s) or [None, ''])[1]
     d['canonical'] = (re.search(r'<link rel="canonical" href="([^"]+)"', s) or [None, ''])[1]
     d['alts'] = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', s))
@@ -108,9 +109,19 @@ for key in ('title', 'desc'):
     c = collections.Counter(d[key] for d in info.values() if d[key])
     for v, n in c.items():
         if n > 1: problems[f'duplicate {key}'].append(f'{n}x "{v[:60]}" in ' + ', '.join(r for r, d in info.items() if d[key] == v))
-# sitemap
+# sitemap (supports both <sitemapindex> and <urlset>)
 sm = open(f'{root}/sitemap.xml', encoding='utf-8').read()
-locs = re.findall(r'<loc>([^<]+)</loc>', sm)
+if '<sitemapindex' in sm:
+    child_locs = re.findall(r'<loc>([^<]+)</loc>', sm)
+    locs = []
+    for cl in child_locs:
+        cf = file_for(urlparse(H.unescape(cl)).path)
+        if not os.path.exists(cf):
+            problems['sitemap index missing child'].append(cl)
+        else:
+            locs.extend(re.findall(r'<loc>([^<]+)</loc>', open(cf, encoding='utf-8').read()))
+else:
+    locs = re.findall(r'<loc>([^<]+)</loc>', sm)
 if len(locs) != len(set(locs)): problems['sitemap duplicates'].append(str(len(locs) - len(set(locs))))
 for l in locs:
     path = urlparse(H.unescape(l)).path

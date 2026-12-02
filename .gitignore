@@ -7,3 +7,5 @@ diagnostics/
 _src/node_modules/
 *.backup*.html
 zh/.fund-pages/
+__pycache__/
+*.pyc

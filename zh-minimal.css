@@ -487,7 +487,8 @@ table.holdings-table td {
   max-width: none !important;
 }
 
-#toolsite-title {
+#toolsite-title,
+.toolsite-heading {
   font-family: var(--font-serif) !important;
   font-size: 34px !important;
   line-height: 1.25 !important;
@@ -498,7 +499,8 @@ table.holdings-table td {
   text-wrap: balance;
 }
 
-#toolsite-title span {
+#toolsite-title span,
+.toolsite-heading span {
   white-space: nowrap;
   background: none !important;
   -webkit-background-clip: border-box !important;
@@ -686,7 +688,9 @@ html.zh-has-holdings .tool-hero .hero-copy {
 }
 
 .tool-hero.is-compact #toolsite-title,
-html.zh-has-holdings .tool-hero #toolsite-title {
+.tool-hero.is-compact .toolsite-heading,
+html.zh-has-holdings .tool-hero #toolsite-title,
+html.zh-has-holdings .tool-hero .toolsite-heading {
   font-size: 16px !important;
   line-height: 1.2 !important;
   white-space: nowrap;
@@ -695,12 +699,16 @@ html.zh-has-holdings .tool-hero #toolsite-title {
 }
 
 .tool-hero.is-compact #toolsite-title br,
-html.zh-has-holdings .tool-hero #toolsite-title br {
+.tool-hero.is-compact .toolsite-heading br,
+html.zh-has-holdings .tool-hero #toolsite-title br,
+html.zh-has-holdings .tool-hero .toolsite-heading br {
   display: none !important;
 }
 
 .tool-hero.is-compact #toolsite-title span,
-html.zh-has-holdings .tool-hero #toolsite-title span {
+.tool-hero.is-compact .toolsite-heading span,
+html.zh-has-holdings .tool-hero #toolsite-title span,
+html.zh-has-holdings .tool-hero .toolsite-heading span {
   border-bottom: none;
   padding-bottom: 0;
 }
@@ -2488,7 +2496,8 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
     gap: 10px !important;
   }
 
-  #toolsite-title {
+  #toolsite-title,
+  .toolsite-heading {
     font-size: 22px !important;
   }
 
@@ -2680,7 +2689,9 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
 
   /* 瘦 Hero 标题随屏宽缩小，整句放下，不出现省略号 */
   .tool-hero.is-compact #toolsite-title,
-  html.zh-has-holdings .tool-hero #toolsite-title {
+  .tool-hero.is-compact .toolsite-heading,
+  html.zh-has-holdings .tool-hero #toolsite-title,
+  html.zh-has-holdings .tool-hero .toolsite-heading {
     font-size: clamp(12px, 4vw, 16px) !important;
   }
 

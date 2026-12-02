@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const zhHtml = fs.readFileSync(path.join(root, 'zh/index.html'), 'utf8');
-const fund005827Html = fs.readFileSync(path.join(root, 'zh/.fund-pages/005827.html'), 'utf8');
+const fund005827Html = fs.readFileSync(path.join(root, 'zh/fund/005827.html'), 'utf8');
 const featureSource = fs.readFileSync(path.join(root, 'fund-features.js'), 'utf8');
 const inlineScript = fs.readFileSync(path.join(root, 'zh/zh-app.js'), 'utf8');
 
@@ -60,7 +60,7 @@ function createAppHarness() {
 
 test('静态 HTML 壳层不含裸 {{ }} 模板，且包含全部 60 只精选基金 SSR 快照', () => {
     const stripScripts = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-    for (const [label, html] of [['zh/index.html', zhHtml], ['zh/.fund-pages/005827.html', fund005827Html]]) {
+    for (const [label, html] of [['zh/index.html', zhHtml], ['zh/fund/005827.html', fund005827Html]]) {
         const visible = stripScripts(html);
         assert.equal(visible.includes('{{'), false, `${label} 裸 HTML 不应包含 {{`);
         assert.equal(visible.includes('}}'), false, `${label} 裸 HTML 不应包含 }}`);
@@ -194,7 +194,7 @@ test('Vue 3 运行时模板编译器能无错编译替换后的 zh/index.html �
     vm.runInNewContext(vueSrc, vueCtx);
     assert.equal(typeof vueCtx.Vue.compile, 'function');
 
-    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/.fund-pages/005827.html', fund005827Html]]) {
+    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/fund/005827.html', fund005827Html]]) {
         const appMatch = pageHtml.match(/<div id="app"[^>]*>([\s\S]*?)<\/div>\s*<script type="text\/x-template" id="zh-workspace-template">/);
         const tplMatch = pageHtml.match(/<script type="text\/x-template" id="zh-workspace-template">([\s\S]*?)<\/script>/);
         assert.ok(appMatch && tplMatch, `${label} 应包含 #app 与 #zh-workspace-template`);
