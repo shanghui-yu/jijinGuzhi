@@ -6165,6 +6165,7 @@ createApp({
         const ocrRows = ref([]);
         const ocrImporting = ref(false);
         const ocrFileInput = ref(null);
+        const ocrPostImportBanner = ref(null);
         const fundNameIndexPairs = ref([]);
         let fundNameIndexPromise = null;
 
@@ -8742,6 +8743,7 @@ createApp({
                     saveHoldings(holdings.value);
                     ocrImportOpen.value = false;
                     ocrRows.value = [];
+                    ocrPostImportBanner.value = { added, updated, skipped };
                     refreshAll(true, true);
                     showToast(`导入完成：新增 ${added} 只，更新 ${updated} 只${skipped ? `，跳过 ${skipped} 只` : ''}`, 'success');
                 } else {
@@ -8752,6 +8754,33 @@ createApp({
                 showToast(err?.message || '批量导入失败，请稍后重试', 'error');
             } finally {
                 ocrImporting.value = false;
+            }
+        }
+
+        function exportHoldingsJsonDirect() {
+            if (typeof workspace.downloadBackup === 'function') {
+                workspace.downloadBackup();
+                return;
+            }
+            try {
+                const payload = {
+                    version: 1,
+                    exportedAt: new Date(fundNow()).toISOString(),
+                    holdings: holdings.value,
+                    groups: workspace.groups ? workspace.groups.value : []
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `持仓视界-本机备份-${formatDate(currentTime.value)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast('已导出本机持仓 JSON 备份', 'success');
+            } catch {
+                workspace.openWorkspaceDialog('backup');
             }
         }
 
@@ -9293,7 +9322,7 @@ createApp({
             applyOverlapPreset, importHoldingsToOverlap, compareFilteredTop, refreshOverlapData,
             openFundByCode, closeFundDetailsAndUrl, doQuickSearch, addCurrentToWatchlist, onHotFundLinkClick,
             ocrImportOpen, ocrInputTab, ocrDragOver, ocrBusy, ocrProgress, ocrProgressLabel, ocrError, ocrPasteText,
-            ocrAmountMode, ocrOverwriteExisting, ocrRows, ocrImporting, ocrFileInput, ocrSelectedValidCount,
+            ocrAmountMode, ocrOverwriteExisting, ocrRows, ocrImporting, ocrFileInput, ocrSelectedValidCount, ocrPostImportBanner, exportHoldingsJsonDirect,
             openOcrImport, closeOcrImport, switchFormToOcrImport, triggerOcrFilePicker, onOcrFilesChange, onOcrDrop,
             parsePastedHoldingsText, clearOcrRows, addBlankOcrRow, removeOcrRow, onOcrCodeInput, applyOcrCandidate,
             isHoldingDuplicate, previewOcrRowStatus, confirmOcrImport,

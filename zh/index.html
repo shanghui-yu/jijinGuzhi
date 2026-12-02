@@ -83,7 +83,7 @@
 <!--/build:zh-jsonld-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e7b24c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
 <!--build:zh-styles-->
-<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=0c59226d58" fetchpriority="high">
+<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=e5d8a81c4c" fetchpriority="high">
 <!--/build:zh-styles-->
 <script id="zh-prepaint-init">try{var d=document.documentElement;d.classList.add('js-enhanced');var raw=localStorage.getItem('fund_estimate_holdings_v1');if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length>0)d.classList.add('zh-has-holdings');}}catch(e){}</script>
 </head>
@@ -154,8 +154,12 @@
                 <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                 <span>一键体验示例组合（15 只各 ¥10）</span>
             </button>
+            <button type="button" class="hero-secondary-cta" id="hero-ocr-cta" @click="openOcrImport">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
+                <span>截图导入持仓</span>
+            </button>
             <button type="button" class="hero-secondary-cta" @click="openCreateForm">+ 录入我的持仓</button>
-            <span class="hero-demo-note">点 1 次即看今日估盈亏、重仓穿透与晚间对账 · 仅内存预览，不写本机数据</span>
+            <span class="hero-demo-note">支付宝/天天基金截图本机识别不上传 · 或 1 键体验示例组合秒看穿透与对账</span>
         </div>
         <details class="hot-chips-drawer">
             <summary>常用 60 只热门基金直达 ▾</summary>
@@ -838,6 +842,17 @@
                             <button v-for="group in groups" :key="group" class="group-tab" :class="{active: activeGroup === group}" :aria-pressed="activeGroup === group" @click="activeGroup = group">{{ group }}</button>
                         </nav>
                         <span class="fund-toolbar-note" v-if="activeGroup !== '*'">列表已筛选 · 收益概览仍为全部持仓</span>
+                    </div>
+                    <div class="ocr-post-import-banner" id="ocr-post-import-banner" v-if="ocrPostImportBanner && !demoMode">
+                        <div class="demo-banner-copy">
+                            <strong>截图导入完成：新增 {{ ocrPostImportBanner.added }} 只{{ ocrPostImportBanner.updated ? (' · 更新 ' + ocrPostImportBanner.updated + ' 只') : '' }}，已保存在本机浏览器</strong>
+                            <span>为防止清理缓存导致账本丢失，建议顺手导出一份本地 JSON 备份，或生成可选加密同步码供换机恢复。</span>
+                        </div>
+                        <div class="demo-banner-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="post-ocr-export-json" @click="exportHoldingsJsonDirect">导出 JSON 备份</button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="post-ocr-sync-code" @click="openSyncModal(); ocrPostImportBanner = null">生成加密同步码</button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="ocrPostImportBanner = null">稍后再说</button>
+                        </div>
                     </div>
                     <div class="demo-holdings-banner" v-if="demoMode && holdings.length > 0">
                         <div class="demo-banner-copy">
@@ -1775,7 +1790,7 @@
 
 <!--build:zh-scripts-->
 <script src="/assets/vendor/vue-3.4.21.global.prod.js" defer></script>
-<script src="/zh/zh-app.bundle.js?v=e3dca67d73" defer></script>
+<script src="/zh/zh-app.bundle.js?v=c5778924b7" defer></script>
 <!--/build:zh-scripts-->
 </body>
 </html>
