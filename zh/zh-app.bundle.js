@@ -6040,6 +6040,104 @@ createApp({
         function recordPushSubscribe(code = '') {
             return trackEvent('push_subscribe', { code });
         }
+
+        // ===== P1-1 Web Push 双触点订阅（交易日 14:30 / 20:45 · 仅传代码不传金额） =====
+        const pushSupported = ref(typeof window !== 'undefined' && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window);
+        const pushSubscribed = ref(false);
+        const pushBusy = ref(false);
+        let swRegistrationPromise = null;
+
+        function urlBase64ToUint8Array(base64String) {
+            const pad = '='.repeat((4 - (base64String.length % 4)) % 4);
+            const b64 = (base64String + pad).replace(/-/g, '+').replace(/_/g, '/');
+            const raw = atob(b64);
+            const out = new Uint8Array(raw.length);
+            for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+            return out;
+        }
+
+        async function ensureServiceWorkerRegistered() {
+            if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return null;
+            if (!swRegistrationPromise) {
+                swRegistrationPromise = navigator.serviceWorker.register('/zh/sw.js', { scope: '/zh/' }).catch(() => null);
+            }
+            return swRegistrationPromise;
+        }
+
+        async function syncPushSubscriptionCodes() {
+            if (!pushSubscribed.value || demoMode.value) return;
+            try {
+                const reg = await ensureServiceWorkerRegistered();
+                const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+                if (!sub) { pushSubscribed.value = false; return; }
+                const codes = holdings.value.map(h => h.code).filter(c => /^\d{6}$/.test(c));
+                await fetch('/api/push/subscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ subscription: sub.toJSON(), hasHoldings: codes.length > 0, codes })
+                }).catch(() => {});
+            } catch {}
+        }
+
+        async function togglePushSubscription() {
+            if (pushBusy.value) return;
+            if (!pushSupported.value) {
+                showToast('当前浏览器暂不支持 Web Push，可先添加到桌面主屏幕后再试', 'info');
+                return;
+            }
+            if (demoMode.value || holdings.value.length === 0) {
+                showToast('请先录入真实持仓后再开启交易日提醒', 'info');
+                return;
+            }
+            pushBusy.value = true;
+            try {
+                const reg = await ensureServiceWorkerRegistered();
+                if (!reg || !reg.pushManager) throw new Error('Service Worker 未就绪');
+                const existing = await reg.pushManager.getSubscription();
+                if (pushSubscribed.value && existing) {
+                    const ep = existing.endpoint;
+                    await existing.unsubscribe();
+                    await fetch('/api/push/unsubscribe', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ endpoint: ep })
+                    }).catch(() => {});
+                    pushSubscribed.value = false;
+                    showToast('已关闭交易日 14:30 / 20:45 提醒', 'info');
+                    return;
+                }
+                if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+                    showToast('浏览器已拦截通知权限，请在地址栏站点设置中允许通知', 'error');
+                    return;
+                }
+                const perm = typeof Notification !== 'undefined' ? await Notification.requestPermission() : 'granted';
+                if (perm !== 'granted') {
+                    showToast('未授予通知权限，已取消开启', 'info');
+                    return;
+                }
+                const keyRes = await fetch('/api/push/vapid-public-key', { cache: 'no-store' });
+                const keyData = await keyRes.json();
+                if (!keyRes.ok || !keyData?.publicKey) throw new Error('暂无法获取推送公钥');
+                const sub = existing || await reg.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: urlBase64ToUint8Array(keyData.publicKey)
+                });
+                const codes = holdings.value.map(h => h.code).filter(c => /^\d{6}$/.test(c));
+                const subRes = await fetch('/api/push/subscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ subscription: sub.toJSON(), hasHoldings: codes.length > 0, codes })
+                });
+                if (!subRes.ok) throw new Error('订阅保存失败');
+                pushSubscribed.value = true;
+                recordPushSubscribe(codes[0] || '');
+                showToast('已开启交易日 14:30 与 20:45 提醒（仅含涨跌/偏差%，不含金额）', 'success');
+            } catch (err) {
+                showToast(err?.message || '开启提醒失败，请稍后重试', 'error');
+            } finally {
+                pushBusy.value = false;
+            }
+        }
         const TABLE_DENSITY_KEY = 'jijin_table_density_v1';
         let initTableDensity = 'compact';
         try {
@@ -8566,6 +8664,9 @@ createApp({
         watch([reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, closingReportData, eveningReveal, meditationPresence, calmThreeLines, dca108Stats], () => {
             if (reportCardOpen.value) nextTick(redrawReportCanvas);
         });
+        watch(holdings, () => {
+            if (pushSubscribed.value && !demoMode.value) syncPushSubscriptionCodes();
+        }, { deep: true });
         watch(summaryMode, (mode) => {
             if (mode === 'reconcile') trackEvent('reconcile_view');
         });
@@ -8644,6 +8745,14 @@ createApp({
             if (!clockTimer) return;
             fetchMeditationStatus();
             if (holdings.value.length > 0) refreshAll();
+            if (pushSupported.value) {
+                ensureServiceWorkerRegistered().then(async reg => {
+                    try {
+                        const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+                        if (sub) pushSubscribed.value = true;
+                    } catch {}
+                });
+            }
             // P0-4: 首屏先完成搜索框与汇总骨架渲染，60 只大表与大盘行情异步补齐
             const scheduleBoardHydration = () => {
                 if (!clockTimer) return;
@@ -8722,7 +8831,8 @@ createApp({
             dca108State, dca108Expanded, dca108Form, dca108MoodOptions, dca108BeadCoords, dca108Stats, dca108FundOptions,
             dca108BackfillCount, dca108BackfillAmount, submitDca108Checkin, toggleDca108Sound,
             applyDca108Backfill, deleteDca108Record,
-            trackEvent, recordPushSubscribe, recentTrackedEvents
+            trackEvent, recordPushSubscribe, recentTrackedEvents,
+            pushSupported, pushSubscribed, pushBusy, togglePushSubscription, ensureServiceWorkerRegistered
         };
     }
 }).mount('#app');

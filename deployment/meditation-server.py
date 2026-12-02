@@ -21,7 +21,7 @@ import urllib.request
 BJ_TZ = timezone(timedelta(hours=8))
 SID_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 ROOM_RE = re.compile(r"^\d{6}$")
-MAX_BODY_BYTES = 2048
+MAX_BODY_BYTES = 8192
 SESSION_TTL_SECONDS = 75.0
 MAX_ACTIVE_SESSIONS = 2000
 MAX_VISIBLE_SITTERS = 36
@@ -601,13 +601,103 @@ class MarketUlistCache:
             return 204, None, {"X-Market-Upstream": "error", "X-Market-Circuit": circuit}
 
 
+class PushStore:
+    """Privacy-safe Web Push subscription registry (P1-1).
+
+    Strictly stores ONLY endpoint, push encryption keys, boolean hasHoldings,
+    and 6-digit fund codes — NEVER holding amounts, shares, or cost.
+    """
+
+    def __init__(self, subs_file: str | None = None, vapid_file: str | None = None, now_fn=time.time) -> None:
+        self.subs_file = subs_file
+        self.vapid_file = vapid_file
+        self.now_fn = now_fn
+        self._lock = threading.Lock()
+        self.subscriptions: dict[str, dict] = {}
+        self.vapid_keys: dict | None = None
+        self._load()
+
+    def _load(self) -> None:
+        if self.subs_file and os.path.exists(self.subs_file):
+            try:
+                with open(self.subs_file, encoding="utf-8") as fh:
+                    loaded = json.load(fh)
+                items = loaded.get("subscriptions") if isinstance(loaded, dict) else []
+                if isinstance(items, list):
+                    for item in items:
+                        ep = str((item or {}).get("endpoint") or "").strip()
+                        if ep.startswith("https://"):
+                            self.subscriptions[ep] = item
+            except Exception:
+                pass
+
+    def _save_locked(self) -> None:
+        if not self.subs_file:
+            return
+        try:
+            atomic_write_json(self.subs_file, {"subscriptions": list(self.subscriptions.values())})
+        except Exception:
+            pass
+
+    def get_public_key(self) -> tuple[int, dict]:
+        with self._lock:
+            if self.vapid_keys is None:
+                import importlib.util
+                crypto_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "webpush_crypto.py")
+                spec = importlib.util.spec_from_file_location("webpush_crypto", crypto_path)
+                mod = importlib.util.module_from_spec(spec)
+                assert spec and spec.loader
+                spec.loader.exec_module(mod)
+                if self.vapid_file:
+                    self.vapid_keys = mod.load_or_create_vapid_keys(self.vapid_file)
+                else:
+                    priv, pub = mod.generate_p256_keypair()
+                    self.vapid_keys = {"privateKey": mod.b64url_encode(priv), "publicKey": mod.b64url_encode(pub)}
+            return 200, {"ok": True, "publicKey": self.vapid_keys["publicKey"]}
+
+    def subscribe(self, payload: dict) -> tuple[int, dict]:
+        sub = payload.get("subscription") if isinstance(payload.get("subscription"), dict) else payload
+        endpoint = str(sub.get("endpoint") or "").strip()
+        keys = sub.get("keys") if isinstance(sub.get("keys"), dict) else {}
+        p256dh = str(keys.get("p256dh") or "").strip()
+        auth = str(keys.get("auth") or "").strip()
+        if not endpoint.startswith("https://") or len(endpoint) > 600 or not p256dh or not auth:
+            return 400, {"ok": False, "error": "invalid push subscription"}
+        raw_codes = payload.get("codes") if isinstance(payload.get("codes"), list) else []
+        clean_codes = sorted({str(c).strip() for c in raw_codes if ROOM_RE.fullmatch(str(c).strip())})[:30]
+        has_holdings = bool(payload.get("hasHoldings")) and len(clean_codes) > 0
+        record = {
+            "endpoint": endpoint,
+            "keys": {"p256dh": p256dh[:200], "auth": auth[:120]},
+            "hasHoldings": has_holdings,
+            "codes": clean_codes,
+            "updatedAt": beijing_iso_str(self.now_fn()),
+        }
+        with self._lock:
+            self.subscriptions[endpoint] = record
+            self._save_locked()
+            count = len(self.subscriptions)
+        return 200, {"ok": True, "hasHoldings": has_holdings, "codeCount": len(clean_codes), "totalSubscribers": count}
+
+    def unsubscribe(self, payload: dict) -> tuple[int, dict]:
+        endpoint = str(payload.get("endpoint") or "").strip()
+        if not endpoint:
+            return 400, {"ok": False, "error": "missing endpoint"}
+        with self._lock:
+            existed = self.subscriptions.pop(endpoint, None) is not None
+            self._save_locked()
+        return 200, {"ok": True, "removed": existed}
+
+
 def make_handler(
     store: MeditationStore,
     event_store: EventStore | None = None,
     market_cache: MarketUlistCache | None = None,
+    push_store: PushStore | None = None,
 ):
     active_events = event_store or EventStore(events_dir=None)
     active_market = market_cache or MarketUlistCache(cache_file=None)
+    active_push = push_store or PushStore(subs_file=None, vapid_file=None)
 
     class MeditationHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -659,6 +749,10 @@ def make_handler(
                     days = 7
                 self._send_json(200, active_events.summary(days))
                 return
+            if parsed.path == "/api/push/vapid-public-key":
+                sc, body = active_push.get_public_key()
+                self._send_json(sc, body)
+                return
             m = re.fullmatch(r"/api/(market|market-delay)/(ulist|clist)", parsed.path)
             if m:
                 sc, body, hdrs = active_market.get(m.group(1), m.group(2), parsed.query)
@@ -680,6 +774,10 @@ def make_handler(
                 sc, res = store.leave(payload)
             elif parsed.path == "/api/event":
                 sc, res = active_events.record(payload)
+            elif parsed.path == "/api/push/subscribe":
+                sc, res = active_push.subscribe(payload)
+            elif parsed.path == "/api/push/unsubscribe":
+                sc, res = active_push.unsubscribe(payload)
             else:
                 sc, res = 404, {"ok": False, "error": "not found"}
             self._send_json(sc, res)
@@ -704,6 +802,8 @@ def main() -> int:
     base_dir = os.path.dirname(os.path.abspath(args.stats_file))
     events_dir = args.events_dir or os.path.join(base_dir, "events")
     market_cache_file = args.market_cache_file or os.path.join(base_dir, "market-cache.json")
+    push_subs_file = os.path.join(base_dir, "push-subscriptions.json")
+    push_vapid_file = os.path.join(base_dir, "vapid-keys.json")
     store = MeditationStore(stats_file=args.stats_file)
     event_store = EventStore(events_dir=events_dir)
     market_cache = MarketUlistCache(
@@ -714,7 +814,8 @@ def main() -> int:
         timeout_seconds=args.market_timeout,
         breaker_cooldown_seconds=args.market_breaker_cooldown,
     )
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(store, event_store, market_cache))
+    push_store = PushStore(subs_file=push_subs_file, vapid_file=push_vapid_file)
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(store, event_store, market_cache, push_store))
     server.daemon_threads = True
 
     def _stop(signum, frame):  # noqa: ANN001
