@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>盘中估值为什么和晚上公布的净值对不上 - 持仓视界</title>
+<meta name="description" content="盘中估值是用已披露持仓和实时行情做的估算，晚间净值才是基金公司公布的正式结果。本文说明两者为什么会偏离、偏差率怎么算，以及查看估值时应注意什么。">
+<link rel="canonical" href="https://113688.xyz/learn/valuation-gap.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"盘中估值为什么和晚上公布的净值对不上","datePublished":"2026-10-02","dateModified":"2026-11-23","inLanguage":"zh-CN","author":{"@type":"Organization","name":"持仓视界"},"publisher":{"@type":"Organization","name":"持仓视界"},"mainEntityOfPage":"https://113688.xyz/learn/valuation-gap.html"}
+</script>
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">跳至正文</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a href="/tools/">理财工具</a><a class="active" href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/learn/">全部文章 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/zh/">首页</a> / <a href="/learn/">理财知识</a> / 估值</p>
+    <h1 id="article-title">盘中估值为什么和晚上公布的净值<span>对不上</span></h1>
+    <div class="article-meta"><span>更新于 2026-11-23</span><span>阅读约 5 分钟</span><span>配套工具：首页基金查询、估值偏差说明</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+            <p class="article-lead">很多人白天看基金盘中估值，晚上再看基金公司公布的单位净值，会发现两者经常对不上。这不是简单的对错问题：盘中估值是估算，官方净值才是交易日晚间公布的正式结果。</p>
+
+            <h2 id="what">先分清估值和净值</h2>
+            <p>盘中估值通常根据基金定期报告披露的持仓和实时行情估算。它的作用是让你在交易时间大致了解基金可能的涨跌方向，而不是提前知道最终净值。官方净值由基金公司在交易日晚间公布，经过基金资产、负债、费用和份额等项目的核算后形成，是申购赎回确认、收益展示和历史净值曲线使用的正式数据。</p>
+            <p>所以，盘中估值适合观察趋势，不能当成成交价或最终收益。尤其是波动较大的交易日，白天估值看起来很接近，晚间净值仍可能出现明显差别。</p>
+            <p>如果把估值当成临时温度计，使用方式会更合理：它能提示当天可能偏强还是偏弱，但不能替代晚间的正式结算。基金的资产并不只是一组实时价格，里面还可能有现金、未完整披露的持仓、暂停交易的资产和跨市场结算差异，这些都会在正式净值里统一处理。</p>
+
+            <h2 id="formula">偏差率怎么算</h2>
+            <p>复盘估值时，可以用偏差率描述两者相差多少。公式很直接：</p>
+            <div class="formula">偏差率 = (盘中预估净值 − 官方当晚公布净值) ÷ 官方当晚公布净值 × 100%</div>
+            <p>假设某天盘中预估净值是 1.0250，官方当晚公布净值是 1.0000，则偏差率是 2.50%。正数表示估值高于正式净值，负数表示估值低于正式净值。</p>
+            <p>这里要注意配对口径。比较时应当用同一净值日期的盘中预估和官方净值，不应拿今天白天的估值去对比其他日期的净值。若当天官方净值尚未公布，偏差只能等待配对，不能先用缺失值或旧净值凑出结论。</p>
+            <div class="callout"><p>本站基金详情里的"估值复盘"按同一口径自动配对估值和净值，计算方法详见 <a href="/method.html#formula">估值偏差计算方法</a>。</p></div>
+
+            <h2 id="reasons">偏差从哪里来</h2>
+            <p>偏差的第一类来源是持仓信息不完整。基金披露的持仓有时间差，基金经理在披露后可能调仓，前十大以外的未披露持仓也会影响净值。盘中估值只能基于可见信息推算，无法还原完整组合。</p>
+            <p>第二类来源是基金资产本身的处理。现金仓位会让组合波动与股票行情不同；成分股停牌、分红除权等事件也可能让模型估算与最终净值出现差异。第三类来源是跨境品种。港股、美股或跨境 ETF 可能涉及交易时差和人民币汇率折算，盘中估值与晚间净值的时间口径并不完全一致。</p>
+            <p>这些原因往往会叠加出现。比如某只基金披露持仓已经过了一段时间，同时又持有跨境资产，白天看到的估值就更像是基于公开信息的近似结果。偏差不是某个单点造成的，也不能只靠观察一天就判断模型一定好或一定差。</p>
+            <div class="callout"><p>相比之下，场内交易的 ETF（包括 2026 年 11 月上市的首批 18 只主动管理 ETF）每个交易日开市前会公布申赎清单（PCF）并实时计算参考净值（IOPV），透明度机制与场外基金不同。详见 <a href="/learn/active-etf-vs-otc.html">主动 ETF 与传统场外主动基金对比</a>。</p></div>
+
+            <h2 id="howto">怎么使用盘中估值</h2>
+            <p>看盘中估值时，可以把重点放在方向和幅度区间上，而不是纠结小数点后的精确值。估值持续高估或低估，可以提示模型和实际组合有差异；如果只是某一天偏离，不一定说明数据失效。</p>
+            <p>更实用的做法是把估值和晚间净值放在一起复盘：看偏差是否经常同向、是否在特殊市场环境下放大、是否与跨境交易日或停牌事件有关。这样比单独盯着当天估值更接近问题本身。</p>
+            <p>如果你是用估值辅助定投或调仓，可以先给自己设定规则：只在偏差可接受的前提下参考估值，不因为盘中一个临时数字就改变长期计划。估值越不稳定，越应该降低它在决策里的权重。</p>
+
+            <h2 id="limits">不要把估值当作承诺</h2>
+            <p>盘中估值的价值在于提供参考，不在于保证准确。它可能帮助你避免完全凭感觉操作，但不能替代基金合同、招募说明书和基金公司披露的正式净值。做申购赎回决定时，要预留估值误差空间，也要考虑费用、持有期和自身现金安排。</p>
+            <p>最稳妥的理解是：估值回答“现在可能怎样”，净值回答“最后确认怎样”。两者用途不同，要求也不同。把它们混在一起，容易对当天收益产生过高期待；分开使用，反而能让你更清楚每个数字能说明什么。</p>
+
+            <div class="article-cta">
+                <div><strong>查看基金估值与偏差说明</strong><span>在首页查询基金，再到使用指南了解估值偏差的计算口径。</span></div>
+                <a class="cta-btn" href="/zh/#fund-search">打开基金查询 →</a>
+            </div>
+            <p class="article-note">本文使用假设净值演示偏差率计算，仅用于说明方法。盘中估值不等于官方净值，内容不构成投资建议。</p>
+        </article>
+
+        <aside class="article-aside" aria-label="本文目录与相关内容">
+            <nav class="aside-card" aria-label="本文目录"><h2>本文目录</h2><ol>
+                <li><a href="#what">先分清估值和净值</a></li>
+                <li><a href="#formula">偏差率怎么算</a></li>
+                <li><a href="#reasons">偏差从哪里来</a></li>
+                <li><a href="#howto">怎么使用盘中估值</a></li>
+                <li><a href="#limits">不要把估值当作承诺</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2>相关工具</h2><ul>
+                <li><a href="/zh/">基金估值查询</a></li>
+                <li><a href="/zh/calm.html">回撤静坐室（60 秒冷静期）</a></li>
+                <li><a href="/method.html">估值偏差计算方法</a></li>
+                <li><a href="/tools/return.html">收益率计算器</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">内容仅供学习参考，不构成投资建议。</p>
+</footer>
+<script type="module" src="/hero-3d.js?v=20261201-1"></script>
+</body></html>

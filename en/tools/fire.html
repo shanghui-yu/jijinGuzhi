@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>FIRE Calculator - Holdings Vista</title>
+<meta name="description" content="Estimate your financial independence number, years to FI, FI age, and current progress using annual savings and an assumed real return. All values in today’s dollars.">
+<link rel="canonical" href="https://113688.xyz/en/tools/fire.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/fire.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/fire.html#app","name":"FIRE Calculator","url":"https://113688.xyz/en/tools/fire.html","description":"Estimate your financial independence number, years to FI, FI age, and current progress using annual savings and an assumed real return. All values in today’s dollars.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"FIRE Calculator","item":"https://113688.xyz/en/tools/fire.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/fire.html#faq","mainEntity":[{"@type":"Question","name":"Where does the 4% withdrawal-rate figure come from?","acceptedAnswer":{"@type":"Answer","text":"It comes from historical US retirement studies, including Bengen’s 1994 research and the Trinity study. It is a planning assumption, not a guarantee; future returns, retirement length, taxes, fees, and spending patterns can change outcomes."}},{"@type":"Question","name":"Why use a real return after inflation?","acceptedAnswer":{"@type":"Answer","text":"Using a real return lets the portfolio, spending, savings, and target share the same purchasing-power basis. Do not subtract inflation a second time."}},{"@type":"Question","name":"What if I already have enough assets?","acceptedAnswer":{"@type":"Answer","text":"Years to FI is 0, FI age is your current age, and portfolio at FI is your current invested assets. Progress can exceed 100%."}},{"@type":"Question","name":"What happens if I never reach the target?","acceptedAnswer":{"@type":"Answer","text":"The model searches up to 100 years and displays “Not reached within 100 years” if no year qualifies. Try different assumptions to understand the math; the calculator does not recommend a return or savings rate."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="FIRE Calculator">
+<meta property="og:description" content="Estimate your financial independence number, years to FI, FI age, and current progress using annual savings and an assumed real return. All values in today’s dollars.">
+<meta property="og:url" content="https://113688.xyz/en/tools/fire.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FIRE Calculator">
+<meta name="twitter:description" content="Estimate your financial independence number, years to FI, FI age, and current progress using annual savings and an assumed real return. All values in today’s dollars.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">FIRE Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">FIRE <span>Calculator</span></h1>
+    <p class="guide-lead">Estimate a financial independence target and the years needed to reach it. All amounts are in today’s dollars.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="FIRE Calculator inputs">
+            <h2>FIRE inputs</h2>
+            <label class="field"><span>Current age</span><div class="input-unit"><input name="age" type="number" inputmode="numeric" min="18" max="80" step="1" value="30" required><em>years</em></div></label>
+            <label class="field"><span>Annual spending<small>Today’s dollars</small></span><div class="input-unit"><input name="spending" type="number" inputmode="decimal" min="0" step="any" value="40000" required><em>$</em></div></label>
+            <label class="field"><span>Withdrawal rate</span><div class="input-unit"><input name="withdrawal" type="number" inputmode="decimal" min="1" max="10" step="any" value="4" required><em>%</em></div></label>
+            <label class="field"><span>Current invested assets</span><div class="input-unit"><input name="assets" type="number" inputmode="decimal" min="0" step="any" value="100000" required><em>$</em></div></label>
+            <label class="field"><span>Annual savings<small>Added at year end</small></span><div class="input-unit"><input name="savings" type="number" inputmode="decimal" min="0" step="any" value="25000" required><em>$</em></div></label>
+            <label class="field"><span>Expected real return<small>After inflation</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="-10" max="15" step="any" value="5" required><em>%</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Spending and savings stay constant in today’s dollars. The real return is after inflation; taxes, fees, and market volatility are excluded. Returns and rates are assumptions, not forecasts. Results are educational estimates, not investment advice.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>FIRE number</small><b id="k-target">—</b><em id="k-target-note">Annual spending ÷ withdrawal rate</em></div>
+                <div class="kpi"><small>Years to FI</small><b id="k-years" class="kpi-text">—</b><em id="k-years-note"></em></div>
+                <div class="kpi"><small>Progress today</small><b id="k-progress">—</b><em id="k-progress-note"></em></div>
+                <div class="kpi"><small>Portfolio at FI</small><b id="k-portfolio">—</b><em id="k-portfolio-note">Today’s dollars</em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Portfolio and financial independence target</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Portfolio</span><span><i style="background:#d19a4f"></i>FIRE number</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly details</summary>
+                <div class="table-wrap"><table><thead><tr><th>Age</th><th>Portfolio at year end</th><th>Progress</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>The formulas use rates as decimals and the contribution timing stated below.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Financial independence target and annual saving</p><code>T = annual spending ÷ w<br>V_0 = current invested assets<br>V_y = V_(y−1) × (1 + r) + S<br>Years to FI = first y with V_y ≥ T (0 if V_0 ≥ T)<br>FI age = current age + years to FI<br>Progress today = (V_0 ÷ T) × 100%</code></div>
+        <ul><li>w is the withdrawal rate as a decimal, r the expected real return after inflation, and S annual savings added at year end.</li><li>The search stops at 100 years. If the target has not been reached, the result is “Not reached within 100 years” and there is no FI portfolio or FI age.</li><li>The chart runs through FI year + 5, with a minimum of 10 and a maximum of 100 years. If FI is not reached, it shows all 100 years.</li><li>All values are in today’s dollars. Annual savings continue through the chart horizon, including after FI; no retirement withdrawals are simulated. For the withdrawal phase, try the <a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a>.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>Understand the assumptions before using the results.</p></div></div>
+        <details><summary>Where does the 4% withdrawal-rate figure come from?</summary><p>It comes from historical US retirement studies, including Bengen’s 1994 research and the Trinity study. It is a planning assumption, not a guarantee; future returns, retirement length, taxes, fees, and spending patterns can change outcomes.</p></details>
+        <details><summary>Why use a real return after inflation?</summary><p>Using a real return lets the portfolio, spending, savings, and target share the same purchasing-power basis. Do not subtract inflation a second time.</p></details>
+        <details><summary>What if I already have enough assets?</summary><p>Years to FI is 0, FI age is your current age, and portfolio at FI is your current invested assets. Progress can exceed 100%.</p></details>
+        <details><summary>What happens if I never reach the target?</summary><p>The model searches up to 100 years and displays “Not reached within 100 years” if no year qualifies. Try different assumptions to understand the math; the calculator does not recommend a return or savings rate.</p></details>
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/fire-number.html">How to Calculate Your FIRE Number</a></li><li><a href="/en/learn/coast-fire-number.html">What Is Coast FIRE? How to Calculate Your Number</a></li><li><a href="/en/learn/how-long-500k-lasts.html">How Long Will $500,000 Last in Retirement?</a></li><li><a href="/en/learn/how-much-to-retire-at-60.html">How Much Do You Need to Retire at 55, 60, or 65?</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html" aria-current="page">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    K.bind($('calc'), ({ age, spending, withdrawal, assets, savings, rate }) => {
+        const error = ![age, spending, withdrawal, assets, savings, rate].every(Number.isFinite) ? 'Enter a finite number in every field.'
+            : !(Number.isInteger(age) && age >= 18 && age <= 80) ? 'Current age must be a whole number from 18 to 80.'
+            : !(spending > 0) ? 'Annual spending must be greater than 0.'
+            : !(withdrawal >= 1 && withdrawal <= 10) ? 'Withdrawal rate must be between 1% and 10%.'
+            : assets < 0 ? 'Current invested assets cannot be negative.'
+            : savings < 0 ? 'Annual savings cannot be negative.'
+            : !(rate >= -10 && rate <= 15) ? 'Real return must be between -10% and 15%.' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        const target = spending / (withdrawal / 100), values = [assets];
+        let fi = assets >= target ? 0 : null;
+        for (let y = 1; y <= 100 && fi === null; y++) {
+            values.push(values[y - 1] * (1 + rate / 100) + savings);
+            if (values[y] >= target) fi = y;
+        }
+        const horizon = fi === null ? 100 : Math.min(100, Math.max(10, fi + 5));
+        for (let y = values.length; y <= horizon; y++) values.push(values[y - 1] * (1 + rate / 100) + savings);
+        if (![target, assets / target, ...values].every(Number.isFinite)) { $('form-error').textContent = 'These amounts are too large to calculate. Enter smaller amounts.'; return; }
+        K.countTo($('k-target'), target, K.money);
+        $('k-years').textContent = fi === null ? 'Not reached within 100 years' : fi + (fi === 1 ? ' year' : ' years');
+        $('k-years-note').textContent = fi === null ? 'No FI age within the model’s limit' : 'FI age: ' + (age + fi);
+        $('k-progress').textContent = K.pct(assets / target * 100);
+        K.countTo($('k-portfolio'), fi === null ? NaN : values[fi], K.money);
+        const labels = ['Age ' + age], targets = [target], rows = [];
+        for (let y = 1; y <= horizon; y++) {
+            labels.push('Age ' + (age + y)); targets.push(target);
+            rows.push([age + y, K.money(values[y]), K.pct(values[y] / target * 100)]);
+        }
+        K.chart($('chart'), { labels, series: [
+            { name: 'Portfolio', values, color: '#17664b' },
+            { name: 'FIRE number', values: targets, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

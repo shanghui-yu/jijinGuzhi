@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /cdn-cgi/
+Disallow: /en/tools/*?
+Disallow: /tools/*?
+
+Sitemap: https://113688.xyz/sitemap.xml
+Sitemap: https://113688.xyz/sitemap-pages.xml
+Sitemap: https://113688.xyz/en/feed.xml

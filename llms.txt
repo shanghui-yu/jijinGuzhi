@@ -1,0 +1,19 @@
+# 113688.xyz — 持仓视界 / Holdings Vista
+
+> Free browser-local utilities, personal finance calculators, and fund valuation tools. Everything runs 100% client-side in your browser with zero uploads and no sign-up required.
+
+## Online File Converter (100% Client-Side, Zero Upload)
+
+- [Online File Converter (English)](https://113688.xyz/en/tools/file-converter.html): Drag-and-drop browser-local file converter with smart magic-byte format detection and a radial target wheel. Supports PNG/JPG/WEBP/GIF/BMP/AVIF/ICO/SVG conversions, single and multi-image merged PDF creation, Excel `.xlsx` reading/writing, CSV (UTF-8 BOM & GB18030/GBK decoding), TSV, JSON, JSONL, YAML, XML, INI, HTML tables, Markdown tables, SQL `INSERT`, Markdown/HTML/TXT, SRT/WebVTT/LRC subtitles, 16-bit PCM WAV audio extraction/resampling, video frame capture, and in-browser ZIP unpacking/creation + GZIP compression.
+- [在线文件格式转换器 (中文)](https://113688.xyz/tools/file-converter.html): 纯本地浏览器文件格式转换器，所有图片转码、多图合并 PDF、真 Excel `.xlsx` 与 CSV/JSON/YAML/XML/SQL 互转、Markdown/SRT/VTT/LRC 字幕文档、WAV 音轨提取与 ZIP 在线解压均在用户设备内存完成，绝不上传服务器。
+
+## Personal Finance Calculators (English)
+
+- [All 19 Free Finance Calculators](https://113688.xyz/en/tools/): Formula-transparent retirement, mortgage, debt payoff, compound interest, DCA, savings goal, emergency fund, CPI inflation, and salary inflation calculators.
+- [Holdings Vista Home](https://113688.xyz/en/): Interactive savings preview, calculator categories, and worked financial guides.
+- [Personal Finance Guides](https://113688.xyz/en/learn/): Worked examples with full tables and linked calculator scenarios.
+
+## 中文基金估值与理财工具
+
+- [持仓视界 · 基金盘中实时估值查询](https://113688.xyz/zh/): 场外基金盘中实时估值、A/C 份额与主题筛选、多基金前十大重仓股穿透与重叠度对比、净值历史复盘（本地 localStorage 保存，无需登录）。
+- [免费理财计算器与文件工具合集](https://113688.xyz/tools/): 定投收益、复利、房贷、收益率及在线文件格式转换器。

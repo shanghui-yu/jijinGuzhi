@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Savings Goal Calculator - Holdings Vista</title>
+<meta name="description" content="Find the monthly deposit needed to reach a savings goal by a target date with an assumed annual return. See total deposits, growth, and yearly balances.">
+<link rel="canonical" href="https://113688.xyz/en/tools/savings-goal.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/savings-goal.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/savings-goal.html#app","name":"Savings Goal Calculator","url":"https://113688.xyz/en/tools/savings-goal.html","description":"Find the monthly deposit needed to reach a savings goal by a target date with an assumed annual return. See total deposits, growth, and yearly balances.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Savings Goal Calculator","item":"https://113688.xyz/en/tools/savings-goal.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/savings-goal.html#faq","mainEntity":[{"@type":"Question","name":"What if my current savings are already enough?","acceptedAnswer":{"@type":"Answer","text":"If their projected ending balance reaches the goal, the required deposit is zero. A message confirms this. The chart still shows the modeled balance, while the growth KPIs use the target amount."}},{"@type":"Question","name":"Why are total deposits different from money put in?","acceptedAnswer":{"@type":"Answer","text":"Total deposits includes only new monthly payments. Cumulative money put in also includes your current savings."}},{"@type":"Question","name":"Can growth be negative?","acceptedAnswer":{"@type":"Answer","text":"Yes. With a negative assumed return, investment losses can make the required deposits exceed the target minus current savings. Growth and its share can be negative."}},{"@type":"Question","name":"Are deposits made at the start or end of the month?","acceptedAnswer":{"@type":"Answer","text":"At the end. Each month’s existing balance grows first, and the deposit is then added. Start-of-month deposits would require a different formula."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Savings Goal Calculator">
+<meta property="og:description" content="Find the monthly deposit needed to reach a savings goal by a target date with an assumed annual return. See total deposits, growth, and yearly balances.">
+<meta property="og:url" content="https://113688.xyz/en/tools/savings-goal.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Savings Goal Calculator">
+<meta name="twitter:description" content="Find the monthly deposit needed to reach a savings goal by a target date with an assumed annual return. See total deposits, growth, and yearly balances.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Savings Goal Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Savings Goal <span>Calculator</span></h1>
+    <p class="guide-lead">Choose a target and deadline to estimate the end-of-month deposit needed under a constant return assumption.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Savings Goal Calculator inputs">
+            <h2>Savings Goal inputs</h2>
+            <label class="field"><span>Goal amount</span><div class="input-unit"><input name="goal" type="number" inputmode="decimal" min="0" step="any" value="50000" required><em>$</em></div></label>
+            <label class="field"><span>Current savings</span><div class="input-unit"><input name="savings" type="number" inputmode="decimal" min="0" step="any" value="5000" required><em>$</em></div></label>
+            <label class="field"><span>Years to goal</span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="50" step="1" value="5" required><em>years</em></div></label>
+            <label class="field"><span>Expected annual return<small>Effective annual rate</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="-20" max="20" step="any" value="4" required><em>%</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Deposits are added at month end. Taxes, fees, and variable returns are excluded. Returns and rates are assumptions, not forecasts. Results are educational estimates, not investment advice.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Required monthly deposit</small><b id="k-deposit">—</b><em id="k-deposit-note"></em></div>
+                <div class="kpi"><small>Total deposits</small><b id="k-deposits">—</b><em id="k-deposits-note">New monthly deposits only</em></div>
+                <div class="kpi"><small>Growth earned toward goal</small><b id="k-growth">—</b><em id="k-growth-note">Goal − current savings − deposits</em></div>
+                <div class="kpi"><small>Share of goal from growth</small><b id="k-share">—</b><em id="k-share-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Savings toward your goal</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Balance</span><span><i style="background:#d19a4f"></i>Cumulative money put in</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly details</summary>
+                <div class="table-wrap"><table><thead><tr><th>Year</th><th>Deposits that year</th><th>Cumulative money put in</th><th>Year-end balance</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>The formulas use rates as decimals and the contribution timing stated below.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Required monthly deposit</p><code>n = years × 12; i = (1 + R)^(1/12) − 1<br>P = [G − S × (1 + i)^n] × i ÷ [(1 + i)^n − 1]<br>If i = 0: P = (G − S) ÷ n<br>If S × (1 + i)^n ≥ G: P = 0<br>V_m = V_(m−1) × (1 + i) + P; V_0 = S<br>Total deposits = P × n; growth = G − S − P × n<br>Share from growth = (growth ÷ G) × 100%</code></div>
+        <ul><li>G is the goal, S current savings, R the effective annual return, and P the deposit at each month end.</li><li>The monthly rate compounds to the stated effective annual return. A zero return uses simple division; a negative return can require deposits greater than the goal minus current savings.</li><li>If current savings alone are projected to reach the goal, the chart shows their modeled balance, which can exceed the goal. The growth KPIs remain based on G, so they describe the amount attributed to growth toward the target.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>Understand the assumptions before using the results.</p></div></div>
+        <details><summary>What if my current savings are already enough?</summary><p>If their projected ending balance reaches the goal, the required deposit is zero. A message confirms this. The chart still shows the modeled balance, while the growth KPIs use the target amount.</p></details>
+        <details><summary>Why are total deposits different from money put in?</summary><p>Total deposits includes only new monthly payments. Cumulative money put in also includes your current savings.</p></details>
+        <details><summary>Can growth be negative?</summary><p>Yes. With a negative assumed return, investment losses can make the required deposits exceed the target minus current savings. Growth and its share can be negative.</p></details>
+        <details><summary>Are deposits made at the start or end of the month?</summary><p>At the end. Each month’s existing balance grows first, and the deposit is then added. Start-of-month deposits would require a different formula.</p></details>
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/save-for-down-payment.html">How Much to Save per Month for a Down Payment</a></li><li><a href="/en/learn/emergency-fund-months-of-expenses.html">How Many Months Does a $56,000 Emergency Fund Cover?</a></li><li><a href="/en/learn/emergency-fund-how-much.html">Emergency Fund: How Much to Save and How Fast</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html" aria-current="page">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    K.bind($('calc'), ({ goal, savings, years, rate }) => {
+        const error = ![goal, savings, years, rate].every(Number.isFinite) ? 'Enter a finite number in every field.'
+            : !(goal > 0) ? 'Goal amount must be greater than 0.'
+            : savings < 0 ? 'Current savings cannot be negative.'
+            : !(Number.isInteger(years) && years >= 1 && years <= 50) ? 'Years to goal must be a whole number from 1 to 50.'
+            : !(rate >= -20 && rate <= 20) ? 'Annual return must be between -20% and 20%.' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        const n = years * 12, i = Math.expm1(Math.log1p(rate / 100) / 12);
+        const factor = Math.exp(n * Math.log1p(i)), enough = savings * factor >= goal;
+        const deposit = enough ? 0 : i === 0 ? (goal - savings) / n : (goal - savings * factor) * i / Math.expm1(n * Math.log1p(i));
+        const deposits = deposit * n, growth = goal - savings - deposits;
+        const labels = ['Start'], balances = [savings], paid = [savings], rows = [];
+        let balance = savings;
+        for (let y = 1; y <= years; y++) {
+            for (let m = 0; m < 12; m++) balance = balance * (1 + i) + deposit;
+            labels.push('Year ' + y); balances.push(balance); paid.push(savings + deposit * y * 12);
+            rows.push([y, K.money(deposit * 12), K.money(paid[y]), K.money(balance)]);
+        }
+        if (![deposit, deposits, growth, balance, growth / goal].every(Number.isFinite)) { $('form-error').textContent = 'These amounts are too large to calculate. Enter smaller amounts.'; return; }
+        K.countTo($('k-deposit'), deposit, K.money);
+        $('k-deposit-note').textContent = enough ? 'Current savings alone are projected to reach the goal.' : 'Added at the end of each month';
+        K.countTo($('k-deposits'), deposits, K.money);
+        K.countTo($('k-growth'), growth, K.signedMoney);
+        $('k-growth').className = K.profitClass(growth);
+        $('k-share').textContent = K.pct(growth / goal * 100);
+        K.chart($('chart'), { labels, series: [
+            { name: 'Balance', values: balances, color: '#17664b' },
+            { name: 'Cumulative money put in', values: paid, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

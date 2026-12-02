@@ -1,0 +1,19 @@
+[Unit]
+Description=持仓视界 回撤静坐室匿名在场服务 (jijin-meditation)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+ExecStart=/usr/bin/python3 /usr/local/bin/meditation-server.py --host 127.0.0.1 --port 8788 --stats-file /var/lib/jijinGuzhi/meditation/stats.json
+Restart=always
+RestartSec=3
+MemoryMax=64M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/jijinGuzhi/meditation
+
+[Install]
+WantedBy=multi-user.target

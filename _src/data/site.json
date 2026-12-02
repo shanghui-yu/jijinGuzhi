@@ -1,0 +1,315 @@
+{
+  "url": "https://113688.xyz",
+  "indexNowKey": "1152e64f2c9f6076f568e9dfe349bc24",
+  "pinterestDomainVerify": "ea2f5d692b91e4135af0c5d46721b63b",
+  "name": "Holdings Vista",
+  "author": {
+    "name": "Xiaohui",
+    "url": "/en/about.html"
+  },
+  "categories": [
+    {
+      "id": "retirement",
+      "label": "Retirement",
+      "blurb": "How much to save, how long it lasts, and when you could stop working."
+    },
+    {
+      "id": "loans",
+      "label": "Loans &amp; Debt",
+      "blurb": "Payments, payoff dates, and the interest that extra payments save."
+    },
+    {
+      "id": "saving",
+      "label": "Saving &amp; Investing",
+      "blurb": "Growth, goals, returns, and what inflation does to them."
+    }
+  ],
+  "assets": {
+    "/assets/fonts.css": "20261002-1",
+    "/toolsite.css": "20260930-4",
+    "/ui-refresh.css": "20261004-1",
+    "/guide.css": "20261004-4",
+    "/learn/learn.css": "20261004-6",
+    "/tools/tools.css": "20261004-7",
+    "/tools/tool-kit.js": "20261004-1",
+    "/hero-3d.js": "20261201-1",
+    "/learn/article.js": "20261004-1"
+  },
+  "favicon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E",
+  "footerLinks": [
+    {
+      "href": "/en/",
+      "label": "Home"
+    },
+    {
+      "href": "/en/tools/",
+      "label": "Calculators"
+    },
+    {
+      "href": "/en/learn/",
+      "label": "Learn"
+    },
+    {
+      "href": "/en/about.html",
+      "label": "About"
+    },
+    {
+      "href": "/en/contact.html",
+      "label": "Contact"
+    },
+    {
+      "href": "/en/privacy.html",
+      "label": "Privacy"
+    }
+  ],
+  "footerLegal": {
+    "learn": "For educational purposes only. Not investment advice.",
+    "default": "Results are estimates for reference only and are not investment advice.",
+    "creditCard": "Results are estimates for reference only and are not financial advice."
+  },
+  "articleOrder": [
+    "cost-of-1-percent-fee",
+    "sequence-of-returns-risk",
+    "401k-800k-in-20-years",
+    "inflation-since-2008",
+    "is-200k-the-new-100k",
+    "how-long-300k-lasts-with-social-security",
+    "subscriptions-cost-per-year",
+    "pay-off-10000-credit-card-2500-month",
+    "student-loan-refinance-8-to-5-1",
+    "emergency-fund-months-of-expenses",
+    "pay-off-car-loan-early",
+    "are-mortgage-points-worth-it",
+    "invest-10-years-then-stop",
+    "refinance-6-87-to-5-break-even",
+    "retire-at-40-with-2-7-million",
+    "biweekly-mortgage-payments",
+    "pay-off-mortgage-or-invest",
+    "how-much-to-retire-at-60",
+    "how-much-will-10000-grow",
+    "emergency-fund-how-much",
+    "extra-mortgage-payment",
+    "credit-card-minimum-payment",
+    "fire-number",
+    "coast-fire-number",
+    "save-500-a-month",
+    "inflation-by-year",
+    "save-for-down-payment",
+    "15-vs-30-year-mortgage",
+    "how-long-500k-lasts",
+    "dca-frequency",
+    "rule-of-72",
+    "loss-recovery"
+  ],
+  "englishPages": [
+    {
+      "file": "en/about.html",
+      "zh": "/about.html",
+      "loc": "https://113688.xyz/en/about.html",
+      "lastmod": "2026-10-04",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/contact.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/contact.html",
+      "lastmod": "2026-10-04",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "zhSwitch": "/about.html#contact"
+    },
+    {
+      "file": "en/index.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/",
+      "lastmod": "2026-11-13",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/privacy.html",
+      "zh": "/privacy.html",
+      "loc": "https://113688.xyz/en/privacy.html",
+      "lastmod": "2026-10-22",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    {
+      "file": "en/tools/coast-fire.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/coast-fire.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/compound.html",
+      "zh": "/tools/compound.html",
+      "loc": "https://113688.xyz/en/tools/compound.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/credit-card-payoff.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/credit-card-payoff.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/debt-snowball-avalanche.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/debt-snowball-avalanche.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/dca.html",
+      "zh": "/tools/dca.html",
+      "loc": "https://113688.xyz/en/tools/dca.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/fire.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/fire.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/tools/home-affordability.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/home-affordability.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/rent-affordability.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/rent-affordability.html",
+      "lastmod": "2026-10-22",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/emergency-fund.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/emergency-fund.html",
+      "lastmod": "2026-10-22",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/file-converter.html",
+      "zh": "/tools/file-converter.html",
+      "loc": "https://113688.xyz/en/tools/file-converter.html",
+      "lastmod": "2026-11-23",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/tools/index.html",
+      "zh": "/tools/",
+      "loc": "https://113688.xyz/en/tools/",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/tools/inflation.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/inflation.html",
+      "lastmod": "2026-11-12",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/tools/salary-inflation.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/salary-inflation.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/tools/loan-payoff.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/loan-payoff.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/tools/pay-off-debt-or-invest.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/pay-off-debt-or-invest.html",
+      "lastmod": "2026-10-22",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/refinance.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/refinance.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/money-last.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/money-last.html",
+      "lastmod": "2026-11-13",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/mortgage.html",
+      "zh": "/tools/mortgage.html",
+      "loc": "https://113688.xyz/en/tools/mortgage.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/retirement.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/retirement.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/tools/return.html",
+      "zh": "/tools/return.html",
+      "loc": "https://113688.xyz/en/tools/return.html",
+      "lastmod": "2026-10-23",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "file": "en/tools/savings-goal.html",
+      "zh": null,
+      "loc": "https://113688.xyz/en/tools/savings-goal.html",
+      "lastmod": "2026-10-21",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "file": "en/learn/index.html",
+      "zh": "/learn/",
+      "loc": "https://113688.xyz/en/learn/",
+      "lastmod": "2026-11-13",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>房贷计算器 · 等额本息与等额本金月供对比 - 持仓视界</title>
+<meta name="description" content="免费房贷计算器：输入贷款金额、年限和年利率，对比等额本息与等额本金的月供、总利息和逐年剩余本金。本地计算，无需注册。">
+<link rel="canonical" href="https://113688.xyz/tools/mortgage.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/mortgage.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/mortgage.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/mortgage.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-1">
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">跳至计算器</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a class="active" href="/tools/">理财工具</a><a href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/tools/mortgage.html" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/tools/">全部工具 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="guide-eyebrow">CALCULATOR / 理财工具</p>
+    <h1 id="tool-title">房贷<span>计算器</span></h1>
+    <p class="guide-lead">输入贷款金额、年限和年利率，对比等额本息与等额本金的月供、总利息和剩余本金变化。</p>
+    <div class="tool-badges"><span>本地计算</span><span>无需注册</span><span>链接可分享当前参数</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="房贷参数">
+            <h2>贷款参数</h2>
+            <label class="field"><span>贷款金额</span><div class="input-unit"><input name="loan" type="number" inputmode="decimal" min="0" step="10000" value="1000000" required><em>元</em></div></label>
+            <label class="field"><span>贷款年限<small>1–30 年</small></span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="30" required><em>年</em></div>
+                <input type="range" min="1" max="30" step="1" data-sync="years" aria-label="拖动调整贷款年限"></label>
+            <label class="field"><span>年利率<small>按借款合同利率填写</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.5" required><em>%</em></div></label>
+            <fieldset class="seg"><legend>还款方式</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="method" value="equal" checked><span>等额本息</span></label>
+                    <label><input type="radio" name="method" value="principal"><span>等额本金</span></label>
+                </div>
+            </fieldset>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">按月还款、按月计息。利率请以借款合同为准，本工具不提供任何银行的利率信息。</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>首月月供</small><b id="k-first">—</b><em id="k-first-note"></em></div>
+                <div class="kpi"><small>总利息</small><b id="k-interest">—</b></div>
+                <div class="kpi"><small>还款总额</small><b id="k-total">—</b><em id="k-months"></em></div>
+                <div class="kpi"><small>利息对比</small><b id="k-diff">—</b><em id="k-diff-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>剩余本金曲线</h2><div class="chart-legend"><span><i style="background:#17664b"></i>等额本息</span><span><i style="background:#d19a4f"></i>等额本金</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>逐年明细</summary>
+                <div class="table-wrap"><table><thead><tr><th>年份</th><th>当年还款</th><th>其中利息</th><th>其中本金</th><th>年末剩余本金</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">计算方法</h2><p>两种方式都按月计息，区别在于每月还款额与本金、利息的分配。</p></div></div>
+        <div class="formula-card light">
+            <p class="formula-label">等额本息：每月还款额固定</p>
+            <code>M = P × i × (1 + i)ⁿ ÷ [(1 + i)ⁿ − 1]</code>
+        </div>
+        <div class="formula-card light">
+            <p class="formula-label">等额本金：每月还本金固定，利息按剩余本金计算</p>
+            <code>第 k 月还款 = P ÷ n + [P − P ÷ n × (k − 1)] × i</code>
+        </div>
+        <ul>
+            <li><strong>P</strong>：贷款金额；<strong>n</strong>：还款期数 = 贷款年限 × 12；<strong>i</strong>：月利率 = 年利率 ÷ 12。</li>
+            <li><strong>M</strong>：等额本息的固定月供；<strong>k</strong>：还款月序，从 1 开始。</li>
+            <li>年利率为 0 时，两种方式每月都还 P ÷ n，总利息为 0。</li>
+            <li>总利息 = 还款总额 − 贷款金额。</li>
+        </ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">常见问题</h2><p>关于房贷测算的几个要点。</p></div></div>
+        <details><summary>等额本息和等额本金怎么选？</summary><p>等额本息每月还款额固定，便于安排收支；等额本金前期每月还款更多，之后逐月递减，前期压力较大，但因为本金下降更快，总利息更少。可以按自己收入的稳定程度和前期可承受的月供来选择。</p></details>
+        <details><summary>公积金组合贷怎么算？</summary><p>把商业贷款和公积金贷款视为两笔独立的贷款，按各自的金额、年限和利率分别计算，再把每月还款额与总利息相加即可。</p></details>
+        <details><summary>可以计算提前还款吗？</summary><p>本工具不含提前还款。可以近似处理：把提前还款后的剩余本金作为新的贷款金额，填入新的剩余年限和利率重新计算。</p></details>
+        <details><summary>为什么结果和银行的还款计划有几分钱差异？</summary><p>银行在每期金额的舍入方式、尾期调整和计息天数处理上可能与本工具不同，因此逐期金额或总额可能相差几分钱。实际还款以银行出具的还款计划为准。</p></details>
+    </section>
+
+    <nav class="related-tools" aria-label="其他理财工具">
+        <a href="/tools/dca.html"><strong>定投收益计算器</strong><small>每期投入的复利增长</small></a>
+        <a href="/tools/compound.html"><strong>复利计算器</strong><small>本金与每年追加的增长</small></a>
+        <a href="/tools/mortgage.html" aria-current="page"><strong>房贷计算器</strong><small>等额本息与等额本金</small></a>
+        <a href="/tools/return.html"><strong>收益率计算器</strong><small>年化收益与回本涨幅</small></a>
+    </nav>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">计算结果仅供参考，不构成投资建议。</p>
+</footer>
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    // 返回逐月还款额、剩余本金，以及逐年汇总
+    function schedule(loan, years, annualRate, method) {
+        const n = years * 12, i = annualRate / 100 / 12;
+        const pay = [], bal = [loan];
+        let b = loan, interest = 0;
+        const fixed = i === 0 ? loan / n : loan * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1);
+        for (let k = 1; k <= n; k++) {
+            const int = b * i;
+            const p = method === 'equal' ? fixed : loan / n + int;
+            const princ = p - int;
+            b = k === n ? 0 : Math.max(0, b - princ);
+            interest += int;
+            pay.push(p); bal.push(b);
+        }
+        const total = pay.reduce((a, c) => a + c, 0);
+        return { pay, bal, interest, total, n };
+    }
+
+    K.bind($('calc'), ({ loan, years, rate, method }) => {
+        const error = !(loan > 0) ? '请输入大于 0 的贷款金额。'
+            : !(years >= 1 && years <= 30) ? '贷款年限需在 1 到 30 年之间。'
+            : !(rate >= 0 && rate <= 20) ? '年利率需在 0% 到 20% 之间。' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        years = Math.round(years);
+        const isEqual = method !== 'principal';
+        const eq = schedule(loan, years, rate, 'equal');
+        const pr = schedule(loan, years, rate, 'principal');
+        const cur = isEqual ? eq : pr, other = isEqual ? pr : eq;
+        const otherName = isEqual ? '等额本金' : '等额本息';
+
+        K.countTo($('k-first'), cur.pay[0], K.money);
+        $('k-first-note').textContent = isEqual ? '每月固定'
+            : `末月 ${K.money(cur.pay[cur.n - 1])}，每月递减 ${K.money(cur.n > 1 ? cur.pay[0] - cur.pay[1] : 0)}`;
+        K.countTo($('k-interest'), cur.interest, K.money);
+        K.countTo($('k-total'), cur.total, K.money);
+        $('k-months').textContent = `共 ${cur.n} 期`;
+        const diff = cur.interest - other.interest;
+        K.countTo($('k-diff'), diff, K.signedMoney);
+        $('k-diff').className = K.profitClass(Math.round(diff * 100) / 100);
+        $('k-diff-note').textContent = Math.abs(diff) < 0.005 ? `与${otherName}利息相同`
+            : `比${otherName}${diff > 0 ? '多' : '少'}付利息 ${K.money(Math.abs(diff))}`;
+
+        const labels = ['开始'], a = [loan], b = [loan];
+        for (let y = 1; y <= years; y++) { labels.push('第' + y + '年'); a.push(eq.bal[y * 12]); b.push(pr.bal[y * 12]); }
+        K.chart($('chart'), { labels, series: [
+            { name: '等额本息', values: a, color: '#17664b' },
+            { name: '等额本金', values: b, color: '#d19a4f', area: false }
+        ] });
+
+        const rows = [];
+        for (let y = 1; y <= years; y++) {
+            const from = (y - 1) * 12, to = y * 12;
+            const paid = cur.pay.slice(from, to).reduce((s, v) => s + v, 0);
+            const princ = cur.bal[from] - cur.bal[to];
+            rows.push([`第 ${y} 年`, K.money(paid), K.money(paid - princ), K.money(princ), K.money(cur.bal[to])]);
+        }
+        K.table($('rows'), rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

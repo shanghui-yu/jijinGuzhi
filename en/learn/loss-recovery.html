@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Why a 50% Loss Needs a 100% Gain to Break Even - Holdings Vista</title>
+<meta name="description" content="Understand the changing base behind loss recovery, compare hypothetical losses from 10% to 80%, and calculate recovery time under explicitly assumed annual returns.">
+<link rel="canonical" href="https://113688.xyz/en/learn/loss-recovery.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/learn/recover-loss.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/learn/loss-recovery.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/learn/loss-recovery.html">
+<link rel="alternate" type="application/atom+xml" title="Holdings Vista Learn" href="https://113688.xyz/en/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Why a 50% loss needs a 100% gain to break even","datePublished":"2026-10-02","dateModified":"2026-10-02","inLanguage":"en","author":{"@type":"Person","name":"Xiaohui","url":"https://113688.xyz/en/about.html"},"publisher":{"@type":"Organization","name":"Holdings Vista"},"mainEntityOfPage":"https://113688.xyz/en/learn/loss-recovery.html"}
+</script>
+<!--build:social-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why a 50% Loss Needs a 100% Gain to Break Even">
+<meta property="og:description" content="Understand the changing base behind loss recovery, compare hypothetical losses from 10% to 80%, and calculate recovery time under explicitly assumed annual returns.">
+<meta property="og:url" content="https://113688.xyz/en/learn/loss-recovery.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-10-02T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-10-02T00:00:00.000Z">
+<meta property="article:author" content="Xiaohui">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why a 50% Loss Needs a 100% Gain to Break Even">
+<meta name="twitter:description" content="Understand the changing base behind loss recovery, compare hypothetical losses from 10% to 80%, and calculate recovery time under explicitly assumed annual returns.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">Skip to article</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a class="active" aria-current="page" href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/learn/recover-loss.html" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/learn/">All articles ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/en/tools/">Calculators</a> / <a href="/en/learn/">Learn</a> / Returns</p>
+    <h1 id="article-title">Why a 50% loss needs <span>a 100% gain to break even</span></h1>
+    <div class="article-meta"><span>By <a href="/en/about.html" rel="author">Xiaohui</a></span><span>Updated 2026-10-02</span><span>5 min read</span><span>Related tool: Return Calculator</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+            <p class="article-lead">A percentage loss and an equal percentage gain do not cancel out. The loss is measured against the starting balance, while the later gain is measured against the smaller balance that remains. This change in base makes the required recovery gain larger than the original loss percentage. The relationship is arithmetic, not a prediction about whether recovery will happen. It helps distinguish a balance target from an assumption about future returns.</p>
+
+            <h2 id="base">The percentage base changes after a loss</h2>
+            <p>Start with a hypothetical $10,000 balance and assume a 50% loss. The remaining balance is $5,000. If that smaller balance then earns an assumed 50% gain, it rises to $7,500. It is still $2,500 below the original amount. The gain percentage looks equal to the loss percentage, but it was applied to less money.</p>
+            <p>To return from $5,000 to $10,000, the remaining balance has to double. That requires a 100% gain on the remaining $5,000. There is no missing money in the calculation: the required cash increase is measured against the balance available to earn it.</p>
+            <p>The same reasoning applies to a single investment or an entire account, provided you define the starting balance and current balance consistently. If deposits or withdrawals occurred between those dates, the simple balance ratio no longer isolates investment performance. Cash entering or leaving the account needs to be accounted for separately.</p>
+            <p>Break even here means restoring the original nominal balance, with no intervening cash flows. It does not include transaction costs, taxes, or a target for purchasing power. Those would change the target amount and need additional inputs beyond this example.</p>
+
+            <h2 id="required-gain">Calculate the required gain</h2>
+            <div class="formula">Required recovery gain = 1 / (1 − L) − 1</div>
+            <p>L is the loss expressed as a decimal. After that loss, the account holds the fraction (1 − L) of its original balance. Dividing the original balance by the remaining balance gives the required growth multiplier. Subtracting the starting multiplier gives the gain, which can then be expressed as a percentage.</p>
+            <p>The table uses hypothetical losses and assumes no further deposits or withdrawals. The remaining balance is shown as a percentage of the original amount. Recovery gains are calculated from the remaining amount, not from the original amount. The time columns assume constant positive annual returns, with all returns reinvested.</p>
+            <div class="table-scroll-x"><table>
+                <thead><tr><th scope="col">Hypothetical loss</th><th scope="col">Remaining</th><th scope="col">Required gain</th><th scope="col">Years: assumed 4%</th><th scope="col">Years: assumed 8%</th></tr></thead>
+                <tbody>
+                    <tr><td>10%</td><td>90%</td><td>11.11%</td><td>2.69</td><td>1.37</td></tr>
+                    <tr><td>20%</td><td>80%</td><td>25.00%</td><td>5.69</td><td>2.90</td></tr>
+                    <tr><td>30%</td><td>70%</td><td>42.86%</td><td>9.09</td><td>4.63</td></tr>
+                    <tr><td>40%</td><td>60%</td><td>66.67%</td><td>13.02</td><td>6.64</td></tr>
+                    <tr><td>50%</td><td>50%</td><td>100.00%</td><td>17.67</td><td>9.01</td></tr>
+                    <tr><td>60%</td><td>40%</td><td>150.00%</td><td>23.36</td><td>11.91</td></tr>
+                    <tr><td>70%</td><td>30%</td><td>233.33%</td><td>30.70</td><td>15.64</td></tr>
+                    <tr><td>80%</td><td>20%</td><td>400.00%</td><td>41.04</td><td>20.91</td></tr>
+                </tbody>
+            </table></div>
+            <p>The relationship is nonlinear. A hypothetical 10% loss needs an 11.11% recovery gain, while a hypothetical 80% loss needs a 400.00% gain. As the remaining balance gets smaller, the original target becomes a larger multiple of what remains. Gains and years are rounded to two decimal places after calculation.</p>
+
+            <h2 id="recovery-time">Translate the target into an assumed recovery time</h2>
+            <div class="formula">Years to recover = ln(1 / (1 − L)) / ln(1 + g)</div>
+            <p>Here g is the assumed effective annual return as a decimal. The numerator describes the growth multiplier needed to recover. The denominator describes the assumed annual compound growth factor. Their ratio gives a mathematical time estimate under steady growth, without additional contributions.</p>
+            <p>For a hypothetical 50% loss, recovery takes 9.01 years at an assumed 8% annual return, or 17.67 years at an assumed 4% annual return. Both calculations target the same balance. The difference comes entirely from the future return assumption. It does not tell you which assumption, if either, an actual investment will achieve.</p>
+            <p>A zero assumed future return cannot repair a positive loss without new money. A negative assumed return reduces the balance further. A total loss leaves no balance to compound, so this formula cannot produce a finite recovery gain. Its useful domain is a loss smaller than the entire starting balance and, for recovery time, a positive assumed return.</p>
+            <p>Actual returns can fluctuate, and an investment may never recover. The model contains no changing price path, recovery probability, or guarantee that the original balance will be reached. Its output is conditional on continued compound growth at the stated assumed rate.</p>
+
+            <h2 id="cash-flows">Keep new contributions separate from recovery</h2>
+            <p>Adding cash can bring the displayed account balance back to its old level without repairing the investment loss. You have restored the balance partly through saving, rather than entirely through returns. That distinction matters when evaluating what happened and when comparing an account with the no-contribution recovery table.</p>
+            <p>Buying more units after a price decline can also change the average purchase price. It does not erase the loss already experienced, and it increases the cash committed to the position. Any later recovery calculation needs to include the new money and distinguish the original target from a target based on total contributions.</p>
+            <p>The break-even formula cannot decide whether holding, adding money, or selling is appropriate. It reports the gain required from the present balance. A decision involves additional questions, such as the role of the investment in the account, the time the money is needed, and the uncertainty of future outcomes. The original purchase amount alone does not answer those questions.</p>
+
+            <h2 id="calculator">Read the calculator's sections separately</h2>
+            <div class="callout"><p>Open the <a href="/en/tools/return.html?buy=10000&amp;sell=5000&amp;days=365&amp;loss=50&amp;expect=8" rel="nofollow">Return Calculator with a $10,000 purchase amount, $5,000 current amount, 365 holding days, a hypothetical 50% loss, and an assumed 8% future annual return</a>. All inputs are included so the balance example and recovery scenario are visible together.</p></div>
+            <p>The holding-period section measures the change between purchase and current or sale amounts. Its annualized result rescales that past interval; it is not a forecast of the recovery rate. The recovery section uses its own loss input and assumed future annual return. Changing the current amount does not automatically update the separate loss assumption, so keep the inputs consistent when reproducing an example.</p>
+            <p>Change the assumed future return to test the recovery time while holding the loss fixed. Then change the hypothetical loss to see how the required gain changes. This separates the size of the target from the speed assumed to reach it, and makes the limitations of each scenario easier to explain.</p>
+
+            <div class="article-cta">
+                <div><strong>Check the gain needed to recover</strong><span>Compare a hypothetical loss with different assumed future returns.</span></div>
+                <a class="cta-btn" href="/en/tools/return.html?buy=10000&amp;sell=5000&amp;days=365&amp;loss=50&amp;expect=8" rel="nofollow">Open Return Calculator →</a>
+            </div>
+            <p class="article-note">Losses and returns are hypothetical assumptions for mathematical illustration. Recovery times exclude costs, taxes, and cash flows and do not represent actual or future investment performance. For educational purposes only. Not investment advice.</p>
+        </article>
+
+        <aside class="article-aside" aria-label="Article contents and related calculators">
+            <nav class="aside-card" aria-label="On this page"><h2 id="on-this-page">On this page</h2><ol>
+                <li><a href="#base">Understand the changing base</a></li>
+                <li><a href="#required-gain">Calculate the required gain</a></li>
+                <li><a href="#recovery-time">Estimate recovery time</a></li>
+                <li><a href="#cash-flows">Separate new contributions</a></li>
+                <li><a href="#calculator">Read the calculator</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2 id="related-calculators">Related calculators</h2><ul>
+                <li><a href="/en/tools/return.html?buy=10000&amp;sell=5000&amp;days=365&amp;loss=50&amp;expect=8" rel="nofollow">Return Calculator</a></li>
+                <li><a href="/en/tools/compound.html?principal=10000&amp;yearly=0&amp;rate=8&amp;freq=1&amp;years=10" rel="nofollow">Compound Interest Calculator</a></li>
+                <li><a href="/en/tools/dca.html?amount=1000&amp;freq=12&amp;rate=8&amp;years=10" rel="nofollow">DCA Calculator</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">For educational purposes only. Not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/learn/article.js?v=20261004-1" defer></script>
+<script type="module" src="/hero-3d.js?v=20261201-1"></script>
+</body></html>

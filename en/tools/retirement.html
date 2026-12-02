@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Retirement Savings Calculator - Holdings Vista</title>
+<meta name="description" content="Estimate your retirement balance from monthly savings with growing contributions, see it in today&#39;s dollars, and estimate first-year retirement income.">
+<link rel="canonical" href="https://113688.xyz/en/tools/retirement.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/retirement.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/retirement.html#app","name":"Retirement Savings Calculator","url":"https://113688.xyz/en/tools/retirement.html","description":"Estimate your retirement balance from monthly savings with growing contributions, see it in today's dollars, and estimate first-year retirement income.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Retirement Savings Calculator","item":"https://113688.xyz/en/tools/retirement.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/retirement.html#faq","mainEntity":[{"@type":"Question","name":"Why show both nominal and today’s-dollar balances?","acceptedAnswer":{"@type":"Answer","text":"The nominal balance is the modeled future amount. Dividing by cumulative inflation expresses it in today’s purchasing power."}},{"@type":"Question","name":"When does my contribution increase?","acceptedAnswer":{"@type":"Answer","text":"It increases at the start of each new saving year. Contributions are then added at the end of each month."}},{"@type":"Question","name":"Is the withdrawal income guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Multiplying by a withdrawal-rate assumption does not account for future market sequences, taxes, fees, or how long retirement lasts."}},{"@type":"Question","name":"Can I model a negative return?","acceptedAnswer":{"@type":"Answer","text":"Yes. An effective annual return from −20% to 20% is supported. The same assumed rate applies throughout; actual returns vary."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Retirement Savings Calculator">
+<meta property="og:description" content="Estimate your retirement balance from monthly savings with growing contributions, see it in today's dollars, and estimate first-year retirement income.">
+<meta property="og:url" content="https://113688.xyz/en/tools/retirement.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Retirement Savings Calculator">
+<meta name="twitter:description" content="Estimate your retirement balance from monthly savings with growing contributions, see it in today's dollars, and estimate first-year retirement income.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Retirement Savings Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Retirement Savings <span>Calculator</span></h1>
+    <p class="guide-lead">Model monthly saving until retirement, then compare the balance and an assumed withdrawal amount in today’s dollars.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Retirement Savings Calculator inputs">
+            <h2>Retirement Savings inputs</h2>
+            <label class="field"><span>Current age</span><div class="input-unit"><input name="age" type="number" inputmode="numeric" min="18" max="80" step="1" value="30" required><em>years</em></div></label>
+            <label class="field"><span>Retirement age</span><div class="input-unit"><input name="retire" type="number" inputmode="numeric" min="19" max="90" step="1" value="65" required><em>years</em></div></label>
+            <label class="field"><span>Current savings</span><div class="input-unit"><input name="savings" type="number" inputmode="decimal" min="0" step="any" value="50000" required><em>$</em></div></label>
+            <label class="field"><span>Monthly contribution<small>At month end</small></span><div class="input-unit"><input name="monthly" type="number" inputmode="decimal" min="0" step="any" value="500" required><em>$</em></div></label>
+            <label class="field"><span>Yearly contribution increase</span><div class="input-unit"><input name="increase" type="number" inputmode="decimal" min="0" max="20" step="any" value="2" required><em>%</em></div></label>
+            <label class="field"><span>Expected annual return<small>Effective annual rate</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="-20" max="20" step="any" value="7" required><em>%</em></div></label>
+            <label class="field"><span>Annual inflation</span><div class="input-unit"><input name="inflation" type="number" inputmode="decimal" min="0" max="15" step="any" value="2.5" required><em>%</em></div></label>
+            <label class="field"><span>Withdrawal rate</span><div class="input-unit"><input name="withdrawal" type="number" inputmode="decimal" min="1" max="10" step="any" value="4" required><em>%</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Monthly contributions grow once per year. Taxes, fees, and changes in market returns are excluded. Returns and rates are assumptions, not forecasts. Results are educational estimates, not investment advice.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Balance at retirement</small><b id="k-balance">—</b><em id="k-balance-note">Nominal dollars</em></div>
+                <div class="kpi"><small>Balance in today’s dollars</small><b id="k-today">—</b><em id="k-today-note"></em></div>
+                <div class="kpi"><small>Total contributions</small><b id="k-paid">—</b><em id="k-paid-note">Includes current savings</em></div>
+                <div class="kpi"><small>First-year income in today’s dollars</small><b id="k-income">—</b><em id="k-income-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Retirement savings by age</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Year-end balance</span><span><i style="background:#d19a4f"></i>Cumulative contributions</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly details</summary>
+                <div class="table-wrap"><table><thead><tr><th>Age</th><th>Contributions that year</th><th>Year-end balance</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>The formulas use rates as decimals and the contribution timing stated below.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Monthly saving and purchasing power</p><code>n = retirement age − current age; i = (1 + R)^(1/12) − 1<br>c_k = C × (1 + g)^(k − 1), k = 1…n<br>V_m = V_(m−1) × (1 + i) + c_k; V_0 = current savings<br>Today’s-dollar balance = V_(12n) ÷ (1 + π)^n<br>Total contributions = current savings + Σ_(k=1)^n (12 × c_k)<br>First-year income = today’s-dollar balance × w; monthly income = first-year income ÷ 12</code></div>
+        <ul><li>R is the effective annual return, C the initial monthly contribution, g the yearly increase, π inflation, and w the withdrawal rate.</li><li>Each contribution is added after that month’s growth. The first year uses C; the second uses C × (1 + g).</li><li>The income figure is an assumed first-year withdrawal, not a simulation of retirement withdrawals or a sustainable-income guarantee. For the withdrawal phase, use the <a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a> to estimate how long savings last.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>Understand the assumptions before using the results.</p></div></div>
+        <details><summary>Why show both nominal and today’s-dollar balances?</summary><p>The nominal balance is the modeled future amount. Dividing by cumulative inflation expresses it in today’s purchasing power.</p></details>
+        <details><summary>When does my contribution increase?</summary><p>It increases at the start of each new saving year. Contributions are then added at the end of each month.</p></details>
+        <details><summary>Is the withdrawal income guaranteed?</summary><p>No. Multiplying by a withdrawal-rate assumption does not account for future market sequences, taxes, fees, or how long retirement lasts.</p></details>
+        <details><summary>Can I model a negative return?</summary><p>Yes. An effective annual return from −20% to 20% is supported. The same assumed rate applies throughout; actual returns vary.</p></details>
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/save-500-a-month.html">How Much Will I Have If I Save $500 a Month Until 65?</a></li><li><a href="/en/learn/how-long-500k-lasts.html">How Long Will $500,000 Last in Retirement?</a></li><li><a href="/en/learn/how-much-to-retire-at-60.html">How Much Do You Need to Retire at 55, 60, or 65?</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html" aria-current="page">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    K.bind($('calc'), ({ age, retire, savings, monthly, increase, rate, inflation, withdrawal }) => {
+        const error = ![age, retire, savings, monthly, increase, rate, inflation, withdrawal].every(Number.isFinite) ? 'Enter a finite number in every field.'
+            : !(Number.isInteger(age) && age >= 18 && age <= 80) ? 'Current age must be a whole number from 18 to 80.'
+            : !(Number.isInteger(retire) && retire > age && retire <= 90) ? 'Retirement age must be a whole number greater than current age and no more than 90.'
+            : savings < 0 ? 'Current savings cannot be negative.'
+            : monthly < 0 ? 'Monthly contribution cannot be negative.'
+            : !(increase >= 0 && increase <= 20) ? 'Yearly contribution increase must be between 0% and 20%.'
+            : !(rate >= -20 && rate <= 20) ? 'Annual return must be between -20% and 20%.'
+            : !(inflation >= 0 && inflation <= 15) ? 'Inflation must be between 0% and 15%.'
+            : !(withdrawal >= 1 && withdrawal <= 10) ? 'Withdrawal rate must be between 1% and 10%.' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        const years = retire - age, i = Math.pow(1 + rate / 100, 1 / 12) - 1;
+        const labels = ['Age ' + age], balances = [savings], contributions = [savings], rows = [];
+        let balance = savings, paid = savings;
+        for (let y = 1; y <= years; y++) {
+            const c = monthly * Math.pow(1 + increase / 100, y - 1);
+            for (let m = 0; m < 12; m++) { balance = balance * (1 + i) + c; paid += c; }
+            labels.push('Age ' + (age + y)); balances.push(balance); contributions.push(paid);
+            rows.push([age + y, K.money(c * 12), K.money(balance)]);
+        }
+        const today = balance / Math.pow(1 + inflation / 100, years), income = today * withdrawal / 100;
+        if (![balance, paid, today, income].every(Number.isFinite)) { $('form-error').textContent = 'These amounts are too large to calculate. Enter smaller amounts.'; return; }
+        K.countTo($('k-balance'), balance, K.money);
+        K.countTo($('k-today'), today, K.money);
+        K.countTo($('k-paid'), paid, K.money);
+        K.countTo($('k-income'), income, K.money);
+        $('k-income-note').textContent = K.money(income / 12) + ' per month';
+        K.chart($('chart'), { labels, series: [
+            { name: 'Year-end balance', values: balances, color: '#17664b' },
+            { name: 'Cumulative contributions', values: contributions, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

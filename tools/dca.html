@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>基金定投收益计算器 · 每周/每月定投复利测算 - 持仓视界</title>
+<meta name="description" content="免费基金定投计算器：输入每期定投金额、定投频率、预期年化收益率和定投年限，计算期末资产、累计投入与收益，并查看逐年增长曲线。本地计算，无需注册。">
+<link rel="canonical" href="https://113688.xyz/tools/dca.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/dca.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/dca.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/dca.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-1">
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">跳至计算器</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a class="active" href="/tools/">理财工具</a><a href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/tools/dca.html" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/tools/">全部工具 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="guide-eyebrow">CALCULATOR / 理财工具</p>
+    <h1 id="tool-title">基金<span>定投收益计算器</span></h1>
+    <p class="guide-lead">设定每期金额、频率与预期年化收益，看看坚持定投若干年后能积累多少。</p>
+    <div class="tool-badges"><span>本地计算</span><span>无需注册</span><span>链接可分享当前参数</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="定投参数">
+            <h2>定投参数</h2>
+            <label class="field"><span>每期定投金额</span><div class="input-unit"><input name="amount" type="number" inputmode="decimal" min="0" step="100" value="1000" required><em>元</em></div></label>
+            <fieldset class="seg"><legend>定投频率</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="freq" value="52"><span>每周</span></label>
+                    <label><input type="radio" name="freq" value="26"><span>每两周</span></label>
+                    <label><input type="radio" name="freq" value="12" checked><span>每月</span></label>
+                </div>
+            </fieldset>
+            <label class="field"><span>预期年化收益率<small>可填负数</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="8" required><em>%</em></div></label>
+            <label class="field"><span>定投年限<small>1–50 年</small></span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="50" step="1" value="10" required><em>年</em></div>
+                <input type="range" min="1" max="50" step="1" data-sync="years" aria-label="拖动调整定投年限"></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">按每期期初扣款、收益再投资计算。年化收益率是假设值，不代表任何基金的实际或未来收益。</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>期末资产</small><b id="k-final">—</b><em id="k-periods"></em></div>
+                <div class="kpi"><small>累计投入</small><b id="k-invested">—</b></div>
+                <div class="kpi"><small>累计收益</small><b id="k-profit">—</b></div>
+                <div class="kpi"><small>收益率</small><b id="k-return">—</b><em>收益 ÷ 累计投入</em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>资产增长曲线</h2><div class="chart-legend"><span><i style="background:#17664b"></i>期末资产</span><span><i style="background:#d19a4f"></i>累计投入</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>逐年明细</summary>
+                <div class="table-wrap"><table><thead><tr><th>年份</th><th>累计投入</th><th>年末资产</th><th>累计收益</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">计算方法</h2><p>定投相当于一笔期初年金，每期投入的钱各自复利增长。</p></div></div>
+        <div class="formula-card light">
+            <p class="formula-label">期末资产</p>
+            <code>FV = A × [(1 + r)ⁿ − 1] ÷ r × (1 + r)</code>
+        </div>
+        <ul>
+            <li><strong>A</strong>：每期定投金额；<strong>n</strong>：总期数 = 年限 × 每年期数（每周 52、每两周 26、每月 12）。</li>
+            <li><strong>r</strong>：每期收益率，由年化收益率 R 按复利折算：r = (1 + R)^(1 ÷ 每年期数) − 1。</li>
+            <li>年化收益率为 0 时，期末资产等于累计投入。</li>
+        </ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">常见问题</h2><p>关于定投测算的几个要点。</p></div></div>
+        <details><summary>预期年化收益率应该填多少？</summary><p>计算器只做数学推演。可以分别填入保守、中性、乐观三个数值对比结果，不要把任何一个值当成确定收益。基金过往业绩不代表未来表现。</p></details>
+        <details><summary>每周定投和每月定投差别大吗？</summary><p>在相同年化收益率和相同年度投入总额下，两者的期末资产差别很小。频率更高的定投能把买入时点分散得更细，但对长期结果的影响有限。</p></details>
+        <details><summary>这里算出的收益率和年化收益率是一回事吗？</summary><p>不是。这里的收益率是累计收益除以累计投入。由于每笔钱投入的时间不同，它不能直接当作年化收益率。持有期年化可以用「收益率计算器」换算。</p></details>
+        <details><summary>计算包含申购费和管理费吗？</summary><p>不包含。实际定投还有申购费、管理费和托管费等，这些费用会降低实际收益，可以把年化收益率适当调低来近似考虑。</p></details>
+    </section>
+
+    <nav class="related-tools" aria-label="其他理财工具">
+        <a href="/tools/dca.html" aria-current="page"><strong>定投收益计算器</strong><small>每期投入的复利增长</small></a>
+        <a href="/tools/compound.html"><strong>复利计算器</strong><small>本金与每年追加的增长</small></a>
+        <a href="/tools/mortgage.html"><strong>房贷计算器</strong><small>等额本息与等额本金</small></a>
+        <a href="/tools/return.html"><strong>收益率计算器</strong><small>年化收益与回本涨幅</small></a>
+    </nav>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">计算结果仅供参考，不构成投资建议。</p>
+</footer>
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    function simulate(amount, perYear, annualRate, years) {
+        const r = Math.pow(1 + annualRate / 100, 1 / perYear) - 1;
+        const labels = ['开始'], invested = [0], value = [0], rows = [];
+        let v = 0, paid = 0;
+        for (let y = 1; y <= years; y++) {
+            for (let k = 0; k < perYear; k++) { v = (v + amount) * (1 + r); paid += amount; }
+            labels.push('第' + y + '年'); invested.push(paid); value.push(v);
+            rows.push([`第 ${y} 年`, K.money(paid), K.money(v), `<span class="${K.profitClass(v - paid)}">${K.signedMoney(v - paid)}</span>`]);
+        }
+        return { labels, invested, value, rows, final: v, paid };
+    }
+
+    K.bind($('calc'), ({ amount, freq, rate, years }) => {
+        const perYear = parseInt(freq, 10) || 12;
+        const error = !(amount > 0) ? '请输入大于 0 的定投金额。'
+            : !(rate > -100 && rate <= 100) ? '年化收益率需在 -100% 到 100% 之间。'
+            : !(years >= 1 && years <= 50) ? '定投年限需在 1 到 50 年之间。' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        years = Math.round(years);
+        const s = simulate(amount, perYear, rate, years);
+        const profit = s.final - s.paid;
+        K.countTo($('k-final'), s.final, K.money);
+        K.countTo($('k-invested'), s.paid, K.money);
+        K.countTo($('k-profit'), profit, K.signedMoney);
+        $('k-profit').className = K.profitClass(profit);
+        $('k-return').textContent = K.pct(profit / s.paid * 100, 2, true);
+        $('k-return').className = K.profitClass(profit);
+        $('k-periods').textContent = `共 ${perYear * years} 期`;
+        K.chart($('chart'), { labels: s.labels, series: [
+            { name: '期末资产', values: s.value, color: '#17664b' },
+            { name: '累计投入', values: s.invested, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), s.rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

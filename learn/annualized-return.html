@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>复利年化和单利年化：同一笔收益为什么能算出两个年化 - 持仓视界</title>
+<meta name="description" content="同一笔假设收益，持有时间不同，换算出的复利年化和单利年化也会不同。本文对照两种公式与不同持有天数的计算结果，说明收益再投入假设、短期外推限制和金额口径，帮助你读懂年化指标并核对自己的计算。">
+<link rel="canonical" href="https://113688.xyz/learn/annualized-return.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"复利年化和单利年化：同一笔收益为什么能算出两个年化","datePublished":"2026-10-02","dateModified":"2026-10-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"持仓视界"},"publisher":{"@type":"Organization","name":"持仓视界"},"mainEntityOfPage":"https://113688.xyz/learn/annualized-return.html"}
+</script>
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">跳至正文</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a href="/tools/">理财工具</a><a class="active" href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/learn/">全部文章 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/zh/">首页</a> / <a href="/learn/">理财知识</a> / 收益</p>
+    <h1 id="article-title">复利年化和单利年化：<span>同一笔收益为什么能算出两个年化</span></h1>
+    <div class="article-meta"><span>更新于 2026-10-02</span><span>阅读约 6 分钟</span><span>配套工具：收益率计算器</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+            <p class="article-lead">同样一笔钱赚了同样的金额，页面却给出两个年化收益率，原因通常是折算方式不同。复利年化把收益继续参与增长计入假设，单利年化只按时间比例放大或缩小。先看实际持有期收益，再看持有天数和公式，才能理解这些数字回答的是什么问题。</p>
+
+            <h2 id="holding">先确认真正赚了多少</h2>
+            <p>假设期初投入 10,000 元，期末总价值为 11,000 元，期间没有追加、取出或分红，也暂不计费用。收益金额是 1,000 元，持有期收益率是 10.00%。这两个结果描述已发生的金额变化，还没有把时间换成年度单位。</p>
+            <p>年化是在这笔收益之外增加一个时间口径：用多长时间取得它。如果只写收益率，没有注明期间，就很难拿来比较。本文统一按 365 天折算一年，期初和期末使用同一金额口径，持有天数也采用同一计算规则。</p>
+            <p>输入前还要核对金额有没有漏项。例如分红已经取出，期末持有份额的价值就不是全部结果。若期间多次投入，不能把各次投入简单相加，再统一套用最早买入日的天数；那样会把较晚投入的钱也当作全程参与。</p>
+
+            <h2 id="formulas">两种年化各自假设了什么</h2>
+            <div class="formula">持有期收益率 = 期末 ÷ 期初 − 1<br>复利年化 = (期末 ÷ 期初)^(365 ÷ 持有天数) − 1<br>单利年化 = 持有期收益率 × 365 ÷ 持有天数</div>
+            <p>复利年化回答的是：假设用一个恒定的年度增长率滚动增长，什么增长率能连接期初与期末金额。公式中的幂次把时间纳入增长因子，不要求实际投资每天都以同样速度上涨，也不说明期间没有回撤。</p>
+            <p>单利年化回答的是：把已经获得的收益按时间长短线性折算，一年对应多少。它没有把前面取得的收益继续参与后面的增长计入模型。两者的假设不同，因此同一笔收益可以得到不同答案，不必先判定其中一个算错。</p>
+            <p>在本文的正收益示例里，持有时间恰为 365 天时，两种算法一致。时间短于这个口径，复利外推计入了收益继续增长；时间长于这个口径，复利公式反过来寻找匹配总增长的年度比率。理解方向比只记结果更有用。</p>
+
+            <h2 id="comparison">同样赚一笔钱，换三个持有期限</h2>
+            <p>下表是彼此独立的假设情形：每种情形都从 10,000 元变成 11,000 元，持有期收益率同为假设的 10.00%，只是达到期末金额所用的天数不同。百分数按公式计算后保留两位小数。</p>
+            <div class="table-scroll-x"><table>
+                <thead><tr><th>假设持有天数</th><th>持有期收益率</th><th>复利年化</th><th>单利年化</th></tr></thead>
+                <tbody>
+                    <tr><td>90 天</td><td>10.00%</td><td>47.19%</td><td>40.56%</td></tr>
+                    <tr><td>365 天</td><td>10.00%</td><td>10.00%</td><td>10.00%</td></tr>
+                    <tr><td>730 天</td><td>10.00%</td><td>4.88%</td><td>5.00%</td></tr>
+                </tbody>
+            </table></div>
+            <p>表中并没有任何一笔收益被兑现成更大的金额。尤其是 90 天的高年化，只是把短期表现换成年度尺度；它不等于已经赚了那样多，更不表示后面的时间还能重复这段收益。</p>
+            <div class="callout"><p>在 <a href="/tools/return.html?buy=10000&amp;sell=11000&amp;days=90">收益率计算器</a> 中复核假设的 90 天示例，再把天数改为 365 或 730；保持金额不变，就能观察时间口径怎样改变两个年化结果。</p></div>
+
+            <h2 id="limits">年化能比较什么，不能说明什么</h2>
+            <p>比较时应先确认双方使用相同算法、相同金额口径和清楚的起止期间。复利年化与单利年化混放在一列，会把算法差异当成表现差异。只挑某一小段时间换算，也不能代替完整持有期的结果。</p>
+            <p>短期年化对天数很敏感。它压缩了时间信息，也省略了增长路径：同样的期初、期末和天数，可以经历不同的中间波动。因此年化适合描述增长速度，不能单独承担判断风险、资金安排或未来回报的任务。</p>
+            <p>如果实际金额包含费用，输入时要保持一致。不要用未扣费用的期末金额描述到手收益，也不要重复扣除已经体现在净值中的费用。费用的分类可另读 <a href="/learn/fund-fees.html">基金费用说明</a>，这里不把计算口径扩展成费率比较。</p>
+
+            <h2 id="workflow">用计算器前后的核对顺序</h2>
+            <p>先列出期初、期末、持有天数，以及期间有没有额外现金流；再算收益金额和持有期收益率，最后查看两种年化。保存结果时一起记录算法与期间，避免下次只剩一个百分数，却忘了它怎样得出。</p>
+            <p>如果目的是安排未来资金，应另设明确的假设收益率和期限做情景测算。历史年化描述过去，计划中的收益率是假设，两者需要分别标注。想继续了解收益再投入的计算，可阅读 <a href="/learn/compound-72.html">复利与翻倍时间</a>。</p>
+            <p>期初金额和持有天数须大于零，期末金额须非负，公式才有本文讨论的含义。结果为负时，照实保留负号；比较精度时使用未四舍五入的中间值，展示时再统一小数位。计算越透明，越容易发现输入问题。</p>
+
+            <div class="article-cta">
+                <div><strong>同时核对两种年化</strong><span>输入同一笔投资的金额与天数，先看持有期结果，再看年度折算。</span></div>
+                <a class="cta-btn" href="/tools/return.html">打开收益率计算器 →</a>
+            </div>
+            <p class="article-note">本文金额、收益率和持有期间均为假设示例，仅用于说明年化计算方法。年化结果不代表实际可重复的未来收益，也不构成投资建议。</p>
+        </article>
+
+        <aside class="article-aside" aria-label="本文目录与相关内容">
+            <nav class="aside-card" aria-label="本文目录"><h2 id="toc-title">本文目录</h2><ol>
+                <li><a href="#holding">先确认真正赚了多少</a></li>
+                <li><a href="#formulas">两种年化各自假设了什么</a></li>
+                <li><a href="#comparison">同样赚一笔钱，换三个持有期限</a></li>
+                <li><a href="#limits">年化能比较什么，不能说明什么</a></li>
+                <li><a href="#workflow">用计算器前后的核对顺序</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2 id="related-tools-title">相关工具</h2><ul>
+                <li><a href="/tools/return.html">收益率计算器</a></li>
+                <li><a href="/tools/compound.html">复利计算器</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">内容仅供学习参考，不构成投资建议。</p>
+</footer>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

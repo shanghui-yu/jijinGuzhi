@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Debt Snowball vs Avalanche Calculator with Payoff Order - Holdings Vista</title>
+<meta name="description" content="Compare debt snowball and avalanche payoff orders with the same monthly budget. See debt-free time, total interest, and the payoff month for each debt.">
+<link rel="canonical" href="https://113688.xyz/en/tools/debt-snowball-avalanche.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/debt-snowball-avalanche.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/debt-snowball-avalanche.html#app","name":"Debt Snowball vs Avalanche Calculator","url":"https://113688.xyz/en/tools/debt-snowball-avalanche.html","description":"Compare debt snowball and avalanche payoff orders with the same monthly budget. See debt-free time, total interest, and the payoff month for each debt.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Debt Snowball vs Avalanche Calculator","item":"https://113688.xyz/en/tools/debt-snowball-avalanche.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/debt-snowball-avalanche.html#faq","mainEntity":[{"@type":"Question","name":"Which method costs less interest?","acceptedAnswer":{"@type":"Answer","text":"Under this model, avalanche costs the same or less interest than snowball by directing extra payments to the highest APR first. This comparison assumes the same fixed monthly budget, fixed APRs, and no new charges or fees. It does not establish which method will cost less in every real situation."}},{"@type":"Question","name":"Why might someone still choose snowball?","acceptedAnswer":{"@type":"Answer","text":"Snowball targets the smallest starting balance first and can close a first debt sooner. The payoff lists show whether that happens for your inputs. Someone who values that earlier closing date may prefer its order; this calculator does not measure motivation or predict payment behavior."}},{"@type":"Question","name":"What happens if the budget does not cover interest?","acceptedAnswer":{"@type":"Answer","text":"If the avalanche or snowball budget is equal to or below total first-month interest, the calculator shows an error. Increase a payment to model a declining total balance. In the minimum-only plan, a debt whose payment is at or below its monthly interest never pays off; the plan shows “100+ years” if any debt remains after 1,200 months."}},{"@type":"Question","name":"Can I include a 0% APR debt?","acceptedAnswer":{"@type":"Answer","text":"Yes. A 0% debt accrues no interest. Snowball still sorts it by starting balance, while avalanche targets debts with higher APRs first. The 0% rate stays fixed for the whole schedule; a promotional rate that later changes is not modeled."}},{"@type":"Question","name":"How is this different from the Credit Card Payoff Calculator?","acceptedAnswer":{"@type":"Answer","text":"This calculator compares several debts using fixed minimum dollar payments and a shared rollover budget. The Credit Card Payoff Calculator models one card, compares a monthly payment with a minimum-payment rule based on balance and interest, and calculates the payment for a target payoff time."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Debt Snowball vs Avalanche Calculator with Payoff Order">
+<meta property="og:description" content="Compare debt snowball and avalanche payoff orders with the same monthly budget. See debt-free time, total interest, and the payoff month for each debt.">
+<meta property="og:url" content="https://113688.xyz/en/tools/debt-snowball-avalanche.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Snowball vs Avalanche Calculator with Payoff Order">
+<meta name="twitter:description" content="Compare debt snowball and avalanche payoff orders with the same monthly budget. See debt-free time, total interest, and the payoff month for each debt.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page debt-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Debt Snowball vs Avalanche Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Debt Snowball vs Avalanche <span>Calculator</span></h1>
+    <p class="guide-lead">Compare snowball and avalanche payoff orders for several debts with the same monthly budget.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Debt Snowball vs Avalanche Calculator inputs">
+            <div class="debt-form-head"><h2>Your debts</h2><span id="debt-count" aria-live="polite">4 of 8</span></div>
+            <p class="debt-intro">Enter each balance, APR, and fixed monthly minimum.</p>
+            <input type="hidden" name="n" value="4">
+            <div class="debt-rows" id="debt-rows"></div>
+            <button class="debt-add" id="add-debt" type="button"><span aria-hidden="true">+</span> Add debt</button>
+            <label class="field"><span>Extra monthly payment<small>Above all minimums</small></span><div class="input-unit"><input name="extra" type="number" inputmode="decimal" min="0" step="any" value="250" required><em>$</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Avalanche and snowball keep the same monthly budget as debts close. Minimum payments only excludes extra payments and rollover. Results are educational estimates, not financial advice.</p>
+            <noscript><p class="form-tip">Enable JavaScript to enter debts and calculate the comparison. Calculations run locally in your browser.</p></noscript>
+        </form>
+
+        <div class="tool-output" id="debt-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Avalanche</small><b id="k-avalanche" class="kpi-text">—</b><em id="k-avalanche-note"></em></div>
+                <div class="kpi"><small>Snowball</small><b id="k-snowball" class="kpi-text">—</b><em id="k-snowball-note"></em></div>
+                <div class="kpi"><small>Interest saved with avalanche</small><b id="k-saved">—</b><em id="k-saved-note"></em></div>
+                <div class="kpi"><small>Minimum payments only (no rollover)</small><b id="k-minimum" class="kpi-text">—</b><em id="k-minimum-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Total remaining balance by month</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Avalanche</span><span><i style="background:#d19a4f"></i>Snowball</span></div></div>
+                <p class="debt-budget" id="budget-note"></p>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <div class="payoff-card" aria-labelledby="payoff-title">
+                <div class="chart-head"><h2 id="payoff-title">Payoff order</h2></div>
+                <p class="debt-first-note" id="first-note"></p>
+                <div class="payoff-columns">
+                    <section class="payoff-method" id="order-avalanche" aria-labelledby="avalanche-title"><h3 id="avalanche-title"><i aria-hidden="true"></i>Avalanche <span>Highest APR first</span></h3><p class="payoff-first" id="first-avalanche"></p><ol id="avalanche-order"></ol></section>
+                    <section class="payoff-method snowball" id="order-snowball" aria-labelledby="snowball-title"><h3 id="snowball-title"><i aria-hidden="true"></i>Snowball <span>Smallest balance first</span></h3><p class="payoff-first" id="first-snowball"></p><ol id="snowball-order"></ol></section>
+                </div>
+            </div>
+            <details class="table-card"><summary>Yearly details — avalanche</summary>
+                <div class="table-wrap"><table><caption class="debt-table-caption">Avalanche payment schedule</caption><thead><tr><th scope="col">Year</th><th scope="col">Paid</th><th scope="col">Interest</th><th scope="col">End balance</th></tr></thead><tbody id="avalanche-rows"></tbody></table></div>
+            </details>
+            <details class="table-card"><summary>Yearly details — snowball</summary>
+                <div class="table-wrap"><table><caption class="debt-table-caption">Snowball payment schedule</caption><thead><tr><th scope="col">Year</th><th scope="col">Paid</th><th scope="col">Interest</th><th scope="col">End balance</th></tr></thead><tbody id="snowball-rows"></tbody></table></div>
+            </details>
+            <p class="form-tip" id="schedule-note"></p>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>The budget stays the same. The order of extra payments changes.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Monthly interest, minimums, and rollover</p><code>Participating debts = debts with starting balance &gt; 0<br>Monthly rate r = APR ÷ 100 ÷ 12<br>Fixed budget = sum of participating minimum payments + extra<br>1. Each open debt: interest = balance × r; balance += interest<br>2. In input order: minimum paid = min(fixed minimum, balance); subtract from balance and remaining budget<br>3. Avalanche / snowball: pay min(remaining budget, target balance); move any leftover to the next open target in the same month<br>Minimum only: skip step 3; no extra payments or rollover<br>4. Close a debt when balance ≤ 0.000000001; record that month<br>Avalanche targets: APR descending → starting balance ascending → input order<br>Snowball targets: starting balance ascending → APR descending → input order<br>Target order is fixed at the start; stop at payoff or 1,200 months</code></div>
+        <ul><li>APR and minimum dollar payments stay fixed. Interest compounds monthly before payments. There are no new charges, fees, or missed payments; real lenders may use daily interest.</li><li>Avalanche and snowball must have a budget greater than total first-month interest. Paid-off minimums and unused portions of minimum payments go to the next open target.</li><li>The minimum-only plan pays each debt’s own fixed minimum. If that minimum is at or below its monthly interest, that debt never pays off under these assumptions.</li><li>Calculations retain full precision; displayed amounts are rounded to cents. “100+ years” means debt remains after 1,200 months; the reported interest covers only those modeled months.</li><li>The payoff lists show actual closing months, which can differ from the target order when a debt closes through minimum payments. Yearly details include any partial final year.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>Two payoff orders, with the same stated assumptions.</p></div></div>
+        <details><summary>Which method costs less interest?</summary><p>Under this model, avalanche costs the same or less interest than snowball by directing extra payments to the highest APR first. This comparison assumes the same fixed monthly budget, fixed APRs, and no new charges or fees. It does not establish which method will cost less in every real situation.</p></details>
+        <details><summary>Why might someone still choose snowball?</summary><p>Snowball targets the smallest starting balance first and can close a first debt sooner. The payoff lists show whether that happens for your inputs. Someone who values that earlier closing date may prefer its order; this calculator does not measure motivation or predict payment behavior.</p></details>
+        <details><summary>What happens if the budget does not cover interest?</summary><p>If the avalanche or snowball budget is equal to or below total first-month interest, the calculator shows an error. Increase a payment to model a declining total balance. In the minimum-only plan, a debt whose payment is at or below its monthly interest never pays off; the plan shows “100+ years” if any debt remains after 1,200 months.</p></details>
+        <details><summary>Can I include a 0% APR debt?</summary><p>Yes. A 0% debt accrues no interest. Snowball still sorts it by starting balance, while avalanche targets debts with higher APRs first. The 0% rate stays fixed for the whole schedule; a promotional rate that later changes is not modeled.</p></details>
+        <details><summary>How is this different from the Credit Card Payoff Calculator?</summary><p>This calculator compares several debts using fixed minimum dollar payments and a shared rollover budget. The <a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a> models one card, compares a monthly payment with a minimum-payment rule based on balance and interest, and calculates the payment for a target payoff time.</p></details>
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/credit-card-minimum-payment.html">How Long to Pay Off a Credit Card with Minimum Payments?</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html" aria-current="page">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not financial advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script src="/en/tools/debt-payoff-engine.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+    const form = $('calc'), rows = $('debt-rows'), addButton = $('add-debt');
+    const duration = months => `${Math.floor(months / 12)} yr ${months % 12} mo`;
+    const defaults = [
+        { name: 'Credit card A', balance: 6200, apr: 24.9, minPayment: 186 },
+        { name: 'Credit card B', balance: 1800, apr: 19.9, minPayment: 54 },
+        { name: 'Personal loan', balance: 9500, apr: 11.5, minPayment: 250 },
+        { name: 'Medical bill', balance: 900, apr: 0, minPayment: 50 }
+    ];
+
+    function createRow(debt) {
+        const row = document.createElement('div');
+        row.className = 'debt-row';
+        row.innerHTML = '<label class="field debt-name"><span>Debt name</span><div class="input-unit"><input data-key="name" type="text" maxlength="80" placeholder="Debt name"></div></label>'
+            + '<button class="debt-remove" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>'
+            + '<div class="debt-numbers"><label class="field"><span>Balance</span><div class="input-unit"><input data-key="balance" type="number" inputmode="decimal" min="0" step="any" required><em>$</em></div></label>'
+            + '<label class="field"><span>APR</span><div class="input-unit"><input data-key="apr" type="number" inputmode="decimal" min="0" max="100" step="any" required><em>%</em></div></label>'
+            + '<label class="field"><span>Minimum / mo</span><div class="input-unit"><input data-key="minPayment" type="number" inputmode="decimal" min="0" step="any" required><em>$</em></div></label></div>';
+        row.querySelectorAll('[data-key]').forEach(input => { input.value = debt[input.dataset.key]; });
+        rows.appendChild(row);
+        return row;
+    }
+
+    function numberRows() {
+        const count = rows.children.length;
+        form.elements.n.value = count;
+        $('debt-count').textContent = count + ' of 8';
+        addButton.disabled = count >= 8;
+        Array.from(rows.children).forEach((row, index) => {
+            row.querySelectorAll('[data-key]').forEach(input => {
+                input.name = `d${index}_${input.dataset.key}`;
+                const label = input.dataset.key === 'minPayment' ? 'minimum payment' : input.dataset.key;
+                input.setAttribute('aria-label', `Debt ${index + 1} ${label}`);
+            });
+            const remove = row.querySelector('button');
+            remove.disabled = count === 1;
+            remove.setAttribute('aria-label', `Remove debt ${index + 1}`);
+        });
+    }
+
+    function syncRows() {
+        numberRows();
+        const params = new URLSearchParams(location.search);
+        Array.from(params.keys()).forEach(key => {
+            if (/^d\d+_(name|balance|apr|minPayment)$/.test(key)) params.delete(key);
+        });
+        params.set('n', rows.children.length);
+        history.replaceState(null, '', location.pathname + '?' + params.toString());
+        form.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    const params = new URLSearchParams(location.search);
+    const countParam = params.get('n');
+    const count = countParam !== null && Number.isInteger(Number(countParam)) && Number(countParam) >= 1 && Number(countParam) <= 8 ? Number(countParam) : 4;
+    for (let index = 0; index < count; index++) {
+        const debt = { ...(defaults[index] || { name: '', balance: 0, apr: 0, minPayment: 50 }) };
+        if (countParam !== null) debt.name = params.get(`d${index}_name`) || '';
+        createRow(debt);
+    }
+    numberRows();
+    params.set('n', count);
+    Array.from(params.keys()).forEach(key => {
+        const match = key.match(/^d(\d+)_(name|balance|apr|minPayment)$/);
+        if (match && Number(match[1]) >= count) params.delete(key);
+    });
+    history.replaceState(null, '', location.pathname + '?' + params.toString());
+
+    addButton.addEventListener('click', () => {
+        if (rows.children.length >= 8) return;
+        const row = createRow({ name: '', balance: 0, apr: 0, minPayment: 50 });
+        syncRows();
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) row.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
+        row.querySelector('input').focus();
+    });
+
+    rows.addEventListener('click', async event => {
+        const button = event.target.closest('.debt-remove');
+        if (!button || rows.children.length <= 1 || button.disabled) return;
+        const row = button.closest('.debt-row');
+        rows.querySelectorAll('.debt-remove').forEach(remove => { remove.disabled = true; });
+        addButton.disabled = true;
+        // 后台标签页里动画时间线会暂停，超时兜底，保证行一定被删除
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await Promise.race([row.animate([{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(6px)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished, new Promise(resolve => setTimeout(resolve, 220))]);
+        const focusRow = row.previousElementSibling || row.nextElementSibling;
+        row.remove();
+        syncRows();
+        focusRow.querySelector('input').focus();
+    });
+
+    function renderOrder(method, plan) {
+        const list = $(method + '-order');
+        list.replaceChildren();
+        const debts = plan.payoffMonths.slice().sort((a, b) => (a.month ?? Infinity) - (b.month ?? Infinity) || plan.order.indexOf(a.index) - plan.order.indexOf(b.index));
+        debts.forEach(debt => {
+            const item = document.createElement('li'), name = document.createElement('span'), month = document.createElement('em');
+            name.textContent = debt.name;
+            month.textContent = debt.month === null ? '100+ years' : 'Month ' + debt.month;
+            item.append(name, month);
+            list.appendChild(item);
+        });
+        const first = Math.min(...plan.payoffMonths.map(debt => debt.month ?? Infinity));
+        $('first-' + method).textContent = first === Infinity ? 'No debt closes within 100 years' : 'First debt closes in month ' + first;
+        return first;
+    }
+
+    K.bind(form, values => {
+        const debts = Array.from(rows.children, (_, index) => ({
+            name: (values[`d${index}_name`] || '').trim() || 'Debt ' + (index + 1),
+            balance: values[`d${index}_balance`], apr: values[`d${index}_apr`], minPayment: values[`d${index}_minPayment`]
+        }));
+        let result;
+        try {
+            result = window.DebtPayoff.compare(debts, values.extra);
+            for (const method of ['avalanche', 'snowball', 'minimum']) {
+                const plan = result[method];
+                if (![plan.totalInterest, plan.totalPaid, ...plan.monthly].every(Number.isFinite)) throw new Error('These amounts are too large to calculate. Enter smaller amounts.');
+            }
+        } catch (error) {
+            $('form-error').textContent = error.message;
+            $('debt-output').hidden = true;
+            return;
+        }
+        $('form-error').textContent = '';
+        $('debt-output').hidden = false;
+        for (const method of ['avalanche', 'snowball', 'minimum']) {
+            const plan = result[method];
+            $('k-' + method).textContent = plan.paidOff ? duration(plan.months) : '100+ years';
+            $('k-' + method + '-note').textContent = (plan.paidOff ? 'Total interest: ' : 'Interest over 100 years: ') + K.money(plan.totalInterest);
+        }
+        K.countTo($('k-saved'), Math.max(0, result.interestSaved), K.money);
+        $('k-saved-note').textContent = Math.abs(result.interestSaved) < 0.005 ? 'Snowball costs the same interest (rounded to cents).' : 'Less interest than snowball with the same budget.';
+        const budget = debts.filter(debt => debt.balance > 0).reduce((sum, debt) => sum + debt.minPayment, 0) + values.extra;
+        $('budget-note').textContent = 'Same monthly budget: ' + K.money(budget) + ' · Minimums + ' + K.money(values.extra) + ' extra';
+        const horizon = Math.max(result.avalanche.months, result.snowball.months);
+        const initial = debts.reduce((sum, debt) => sum + debt.balance, 0);
+        K.chart($('chart'), {
+            labels: Array.from({ length: horizon + 1 }, (_, month) => month === 0 ? 'Start' : duration(month)),
+            series: [
+                { name: 'Avalanche', values: [initial, ...Array.from({ length: horizon }, (_, month) => result.avalanche.monthly[month] ?? 0)], color: '#17664b' },
+                { name: 'Snowball', values: [initial, ...Array.from({ length: horizon }, (_, month) => result.snowball.monthly[month] ?? 0)], color: '#d19a4f', area: false }
+            ]
+        });
+        const firstAvalanche = renderOrder('avalanche', result.avalanche), firstSnowball = renderOrder('snowball', result.snowball);
+        $('order-avalanche').classList.toggle('first-sooner', firstAvalanche < firstSnowball);
+        $('order-snowball').classList.toggle('first-sooner', firstSnowball < firstAvalanche);
+        $('first-note').textContent = firstAvalanche === Infinity && firstSnowball === Infinity ? 'Neither method closes a debt within 100 years.'
+            : firstAvalanche === firstSnowball ? 'Both methods close their first debt in month ' + firstAvalanche + '.'
+            : (firstAvalanche < firstSnowball ? 'Avalanche' : 'Snowball') + ' closes its first debt sooner: month ' + Math.min(firstAvalanche, firstSnowball) + (Math.max(firstAvalanche, firstSnowball) === Infinity ? '; the other has no payoff within 100 years.' : ' vs month ' + Math.max(firstAvalanche, firstSnowball) + '.');
+        for (const method of ['avalanche', 'snowball']) K.table($(method + '-rows'), result[method].yearly.map(year => [year.year, K.money(year.paid), K.money(year.interest), K.money(year.endBalance)]));
+        $('schedule-note').textContent = !result.avalanche.paidOff || !result.snowball.paidOff || !result.minimum.paidOff
+            ? 'Any “100+ years” result still has debt at the 1,200-month cap. Its interest covers only those 100 years. Chart and tables use the same cap.'
+            : 'Yearly details include the final partial year. Balances stay at zero after payoff; the final payment may be smaller than the monthly budget.';
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

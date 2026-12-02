@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>收益率计算器 · 持有期年化收益与亏损回本涨幅 - 持仓视界</title>
+<meta name="description" content="免费收益率计算器：输入买入与当前金额、持有天数，换算复利与单利年化收益；输入亏损比例，计算回本需要上涨多少。本地计算，无需注册。">
+<link rel="canonical" href="https://113688.xyz/tools/return.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/return.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/return.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/return.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-1">
+<style>.tool-note{margin:0;padding:12px 18px 16px;font-size:12.5px;color:var(--text-dim)}</style>
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc-annual">跳至计算器</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a class="active" href="/tools/">理财工具</a><a href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/tools/return.html" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/tools/">全部工具 ↗</a>
+</header>
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="guide-eyebrow">CALCULATOR / 理财工具</p>
+    <h1 id="tool-title">收益率<span>计算器</span></h1>
+    <p class="guide-lead">把持有期收益换算成年化收益，也能算出亏损之后需要涨多少才能回本。</p>
+    <div class="tool-badges"><span>本地计算</span><span>无需注册</span><span>链接可分享当前参数</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="section-head"><span class="section-no">01</span><div><h2>持有期年化收益</h2><p>输入买入金额、当前金额和持有天数，换算成年化收益率。</p></div></div>
+    <section class="tool-shell">
+        <form class="tool-form" id="calc-annual" aria-label="持有期收益参数">
+            <h2>持有期参数</h2>
+            <label class="field"><span>买入金额</span><div class="input-unit"><input name="buy" type="number" inputmode="decimal" min="0" step="100" value="10000" required><em>元</em></div></label>
+            <label class="field"><span>当前/卖出金额</span><div class="input-unit"><input name="sell" type="number" inputmode="decimal" min="0" step="100" value="11500" required><em>元</em></div></label>
+            <label class="field"><span>持有天数<small>1–36500 天</small></span><div class="input-unit"><input name="days" type="number" inputmode="numeric" min="1" max="36500" step="1" value="400" required><em>天</em></div></label>
+            <p class="form-error" id="err-annual" role="alert"></p>
+            <p class="form-tip">金额包含本金和收益，不含手续费与分红再投资。年化数字是按持有期折算的结果，不代表未来收益。</p>
+        </form>
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi"><small>收益金额</small><b id="k-profit">—</b></div>
+                <div class="kpi"><small>持有期收益率</small><b id="k-total">—</b><em>卖出 ÷ 买入 − 1</em></div>
+                <div class="kpi main"><small>复利年化</small><b id="k-cagr">—</b><em>按 365 天折算</em></div>
+                <div class="kpi"><small>单利年化</small><b id="k-simple">—</b><em>收益率 × 365 ÷ 天数</em></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-head" style="margin-top:36px"><span class="section-no">02</span><div><h2>亏损回本需要涨多少</h2><p>亏损之后，需要上涨更大的幅度才能回到原来的本金。</p></div></div>
+    <section class="tool-shell">
+        <form class="tool-form" id="calc-recover" aria-label="亏损回本参数">
+            <h2>回本参数</h2>
+            <label class="field"><span>当前亏损比例<small>0–99%</small></span><div class="input-unit"><input name="loss" type="number" inputmode="decimal" min="0" max="99" step="1" value="30" required><em>%</em></div></label>
+            <label class="field"><span>预期年化收益率<small>用于估算回本年数，0–100%</small></span><div class="input-unit"><input name="expect" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="8" required><em>%</em></div></label>
+            <p class="form-error" id="err-recover" role="alert"></p>
+            <p class="form-tip">预期年化收益率是假设值，回本年数只是数学推算，不代表任何基金的实际表现。</p>
+        </form>
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>回本需要上涨</small><b id="k-rec">—</b><em>1 ÷ (1 − 亏损) − 1</em></div>
+                <div class="kpi"><small>按预期年化回本需要</small><b id="k-years">—</b><em id="k-years-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>回本所需涨幅曲线</h2><div class="chart-legend"><span><i style="background:#bc3945"></i>回本所需涨幅</span></div></div>
+                <div class="chart-host" id="chart"></div>
+                <p class="tool-note">亏损越深，回本所需涨幅增长越快。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">03</span><div><h2 id="how-title">计算方法</h2><p>四个指标都由简单的比例关系得出。</p></div></div>
+        <div class="formula-card light">
+            <p class="formula-label">持有期收益率与年化</p>
+            <code>收益率 = 卖出 ÷ 买入 − 1<br>复利年化 = (卖出 ÷ 买入)^(365 ÷ 天数) − 1<br>单利年化 = 收益率 × 365 ÷ 天数</code>
+        </div>
+        <div class="formula-card light">
+            <p class="formula-label">亏损回本</p>
+            <code>回本涨幅 = 1 ÷ (1 − 亏损比例) − 1<br>回本年数 = ln(1 ÷ (1 − 亏损比例)) ÷ ln(1 + 预期年化)</code>
+        </div>
+        <ul>
+            <li><strong>复利年化</strong>：假设收益按年滚动再投资，是把整个持有期的增长摊到每一天后的等效年增长率。卖出金额为 0 时为 -100%。</li>
+            <li><strong>单利年化</strong>：把持有期收益率按天数线性放大到一年，不考虑收益再投资。</li>
+            <li><strong>回本涨幅</strong>：亏损后剩余本金为原来的 (1 − 亏损比例)，要回到 1 需要乘以 1 ÷ (1 − 亏损比例)。</li>
+            <li><strong>回本年数</strong>：按恒定的预期年化收益率复利增长，需要多少年才能让剩余本金涨回原值。预期年化为 0 时无法回本，显示"—"。</li>
+        </ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">04</span><div><h2 id="faq-title">常见问题</h2><p>关于收益率换算的几个要点。</p></div></div>
+        <details><summary>复利年化和单利年化有什么区别？</summary><p>单利年化把持有期收益率按天数直接放大到一年，不考虑收益再投资；复利年化假设收益继续滚动增长，是等效的年增长率。持有期超过一年时，单利年化通常比复利年化高；持有期不足一年时，复利年化更高。比较不同产品时，建议统一用复利年化。</p></details>
+        <details><summary>持有时间很短，年化数字为什么会很夸张？</summary><p>年化是把短期结果按比例外推到一年。持有几天就有一点涨幅，外推后数字会被放大很多倍。这个数字只描述这一小段时间，不能用来推断长期收益，持有期越短，参考价值越低。</p></details>
+        <details><summary>为什么亏 50% 要涨 100% 才回本？</summary><p>亏损和上涨的基数不同。10000 元亏 50% 剩 5000 元，之后的上涨是以 5000 元为基数，要涨 5000 元才能回到 10000 元，即上涨 100%。亏损越深，回本所需涨幅增长越快。</p></details>
+        <details><summary>定投或加仓时的收益率怎么算？</summary><p>本工具按单笔资金计算。定投或多次加仓的资金投入时间不同，不能直接用总收益除以总投入。多笔资金的年化收益可以用 XIRR 的思路，把每笔投入和最终价值按各自日期折算，求出使净现值为零的年化率。</p></details>
+    </section>
+
+    <nav class="related-tools" aria-label="其他理财工具">
+        <a href="/tools/dca.html"><strong>定投收益计算器</strong><small>每期投入的复利增长</small></a>
+        <a href="/tools/compound.html"><strong>复利计算器</strong><small>本金与每年追加的增长</small></a>
+        <a href="/tools/mortgage.html"><strong>房贷计算器</strong><small>等额本息与等额本金</small></a>
+        <a href="/tools/return.html" aria-current="page"><strong>收益率计算器</strong><small>年化收益与回本涨幅</small></a>
+    </nav>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">计算结果仅供参考，不构成投资建议。</p>
+</footer>
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    K.bind($('calc-annual'), ({ buy, sell, days }) => {
+        const error = !(buy > 0) ? '请输入大于 0 的买入金额。'
+            : !(sell >= 0) ? '当前金额不能小于 0。'
+            : !(days >= 1 && days <= 36500) ? '持有天数需在 1 到 36500 之间。' : '';
+        $('err-annual').textContent = error;
+        if (error) return;
+        const ratio = sell / buy;
+        const profit = sell - buy;
+        const total = (ratio - 1) * 100;
+        const cagr = (Math.pow(ratio, 365 / days) - 1) * 100;
+        const simple = total * 365 / days;
+        K.countTo($('k-profit'), profit, K.signedMoney);
+        $('k-profit').className = K.profitClass(profit);
+        $('k-total').textContent = K.pct(total, 2, true);
+        $('k-total').className = K.profitClass(total);
+        $('k-cagr').textContent = K.pct(cagr, 2, true);
+        $('k-cagr').className = K.profitClass(cagr);
+        $('k-simple').textContent = K.pct(simple, 2, true);
+        $('k-simple').className = K.profitClass(simple);
+    });
+
+    const need = loss => (1 / (1 - loss / 100) - 1) * 100;
+    const labels = [], values = [];
+    for (let l = 0; l <= 90; l += 5) { labels.push(l + '%'); values.push(need(l)); }
+
+    K.bind($('calc-recover'), ({ loss, expect }) => {
+        const error = !(loss >= 0 && loss <= 99) ? '亏损比例需在 0% 到 99% 之间。'
+            : !(expect >= 0 && expect <= 100) ? '预期年化收益率需在 0% 到 100% 之间。' : '';
+        $('err-recover').textContent = error;
+        if (error) return;
+        $('k-rec').textContent = K.pct(need(loss), 2);
+        let years = '—', note = '';
+        if (loss === 0) { years = '0.0 年'; note = '当前没有亏损'; }
+        else if (expect > 0) {
+            const y = Math.log(1 / (1 - loss / 100)) / Math.log(1 + expect / 100);
+            years = y.toFixed(1) + ' 年';
+            note = '年化 ' + expect + '% 复利推算';
+        } else note = '预期年化为 0 时无法回本';
+        $('k-years').textContent = years;
+        $('k-years-note').textContent = note;
+        if (!$('chart').firstChild) {
+            K.chart($('chart'), { labels, series: [{ name: '回本所需涨幅', values, color: '#bc3945' }],
+                format: v => v.toFixed(0) + '%', tipFormat: v => v.toFixed(2) + '%' });
+        }
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

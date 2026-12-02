@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>亏损 50% 为什么要涨 100% 才能回本 - 持仓视界</title>
+<meta name="description" content="亏损和上涨不是对称关系，因为后续涨幅是在缩水后的本金上计算。本文用公式和表格说明亏损 50% 需要上涨 100% 才能回本，以及补仓和止损时要注意什么。">
+<link rel="canonical" href="https://113688.xyz/learn/recover-loss.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/learn/recover-loss.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/learn/loss-recovery.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/learn/loss-recovery.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"亏损 50% 为什么要涨 100% 才能回本","datePublished":"2026-10-02","dateModified":"2026-10-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"持仓视界"},"publisher":{"@type":"Organization","name":"持仓视界"},"mainEntityOfPage":"https://113688.xyz/learn/recover-loss.html"}
+</script>
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">跳至正文</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a href="/tools/">理财工具</a><a class="active" href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/learn/loss-recovery.html" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/learn/">全部文章 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/zh/">首页</a> / <a href="/learn/">理财知识</a> / 收益</p>
+    <h1 id="article-title">亏损 50% 为什么要涨 100%<span>才能回本</span></h1>
+    <div class="article-meta"><span>更新于 2026-10-02</span><span>阅读约 5 分钟</span><span>配套工具：收益率计算器</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+            <p class="article-lead">“跌 50%，再涨 50% 不就回来了？”这是很常见的误解。亏损和上涨看似用同一个百分号，基数却已经变了：亏损按原本金算，回升按亏损后的剩余资产算。</p>
+
+            <h2 id="base">关键在于计算基数变小了</h2>
+            <p>假设本金 10,000.00 元，下跌 50.00% 后只剩 5,000.00 元。接下来即使上涨 50.00%，涨幅也是按 5,000.00 元计算，只能增加 2,500.00 元，资产变成 7,500.00 元，还没有回到本金。</p>
+            <p>要从 5,000.00 元回到 10,000.00 元，需要增加 5,000.00 元，相当于在剩余本金上上涨 100.00%。这就是“亏 50% 要涨 100% 才回本”的来源。</p>
+            <p>这个现象不是投资市场特有，而是百分比计算的基本规则。每一次涨跌都在当时的资产余额上发生，余额变小后，同样的百分比对应的金额也变小。只要基数变化了，上涨和下跌就不会天然对称。</p>
+            <p>理解这一点后，再看账户浮亏会更清楚：亏损幅度不仅代表已经少了多少钱，也代表未来需要更高的涨幅才能回到原点。亏损越深，后续修复越依赖更大的波动或更长的时间。</p>
+
+            <h2 id="formula">回本涨幅公式</h2>
+            <div class="formula">回本所需涨幅 = 1 ÷ (1 − 亏损比例) − 1</div>
+            <p>亏损比例越大，分母越小，回本需要的涨幅会非线性上升。亏损 10.00% 时，需要涨 11.11%；亏损 30.00% 时，需要涨 42.86%；亏损 70.00% 时，需要涨 233.33%。</p>
+            <div class="table-scroll-x"><table>
+                <thead><tr><th>亏损比例</th><th>剩余资产占本金</th><th>回本所需涨幅</th></tr></thead>
+                <tbody>
+                    <tr><td>10.00%</td><td>90.00%</td><td>11.11%</td></tr>
+                    <tr><td>20.00%</td><td>80.00%</td><td>25.00%</td></tr>
+                    <tr><td>30.00%</td><td>70.00%</td><td>42.86%</td></tr>
+                    <tr><td>50.00%</td><td>50.00%</td><td>100.00%</td></tr>
+                    <tr><td>70.00%</td><td>30.00%</td><td>233.33%</td></tr>
+                </tbody>
+            </table></div>
+            <div class="callout"><p>想快速换算自己的亏损幅度，可以打开 <a href="/tools/return.html?buy=10000&amp;sell=5000&amp;days=365&amp;loss=50&amp;expect=8">收益率计算器</a>，把买入金额、当前金额或亏损比例换成自己的数字。</p></div>
+            <p>表格也说明了一个实际问题：小亏时，回本涨幅只比亏损幅度略高；深亏时，两者差距会迅速拉开。因此风险控制的重点往往不在于预测每次涨跌，而在于避免单一仓位把组合拖入很难修复的区间。</p>
+
+            <h2 id="position">这对仓位有什么提醒</h2>
+            <p>回本难度不是为了吓人，而是提醒你控制单笔风险。亏损较小时，回到原点需要的涨幅还比较接近；亏损扩大后，需要的涨幅会越来越陡。满仓承受大跌，会让后续修复变得更被动。</p>
+            <p>补仓也要注意这个基数问题。补仓可以降低持仓成本，但不是免费消除亏损。新投入资金会改变总成本和仓位风险，如果只是因为“跌多了总会涨回来”而不断加仓，可能让组合集中到一个自己无法承受的方向。</p>
+            <p>更合理的补仓前提，是你仍然认可资产本身，并且新增仓位不会影响生活现金流。如果只是为了把成本价拉低，可能会忽略另一个问题：仓位越补越重后，下一次波动对账户的影响也会更大。</p>
+
+            <h2 id="actions">亏损后先做三件事</h2>
+            <p>第一，确认亏损来自市场整体波动，还是标的本身发生变化。第二，重新估算还愿不愿意继续持有，如果现在没有持仓，是否还会愿意买入。第三，按自己的现金流和风险承受能力决定是否分批调整，而不是只盯着回本点。</p>
+            <p>回本点有心理意义，但不一定是最佳决策点。有些资产回到成本后仍不值得继续持有；有些资产没有回本，但如果逻辑仍成立，也不必因为浮亏就机械卖出。</p>
+            <p>亏损后最容易出现的错误，是把所有判断都压缩成“卖了就真亏，不卖就还有机会”。实际决策应该更具体：未来预期是否改变，持有期限是否还能接受，组合里是否还有更需要保留的资金用途。</p>
+
+            <h2 id="mindset">不要让成本价绑架判断</h2>
+            <p>成本价只说明过去发生了什么，未来收益取决于后续资产表现和你的仓位安排。理解亏损后的回本涨幅，可以帮助你更冷静地看待风险，也能避免把“等回本”当成唯一计划。</p>
+            <p>如果一项投资需要非常高的涨幅才能回本，就要诚实评估这种涨幅是否只是愿望。把亏损写成公式，不是为了机械止损，而是让你看到继续持有、补仓或退出分别需要承担什么代价。</p>
+
+            <div class="article-cta">
+                <div><strong>算一下自己的回本涨幅</strong><span>输入买入金额和当前金额，快速看到亏损比例和目标涨幅。</span></div>
+                <a class="cta-btn" href="/tools/return.html">打开收益率计算器 →</a>
+            </div>
+            <p class="article-note">本文数字均为假设示例，仅用于说明亏损与回本涨幅的数学关系，不代表任何投资品种表现，也不构成投资建议。</p>
+        </article>
+
+        <aside class="article-aside" aria-label="本文目录与相关内容">
+            <nav class="aside-card" aria-label="本文目录"><h2>本文目录</h2><ol>
+                <li><a href="#base">关键在于计算基数变小了</a></li>
+                <li><a href="#formula">回本涨幅公式</a></li>
+                <li><a href="#position">这对仓位有什么提醒</a></li>
+                <li><a href="#actions">亏损后先做三件事</a></li>
+                <li><a href="#mindset">不要让成本价绑架判断</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2>相关工具</h2><ul>
+                <li><a href="/tools/return.html">收益率计算器</a></li>
+                <li><a href="/tools/dca.html">定投收益计算器</a></li>
+                <li><a href="/learn/fund-fees.html">基金费用怎么算</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">内容仅供学习参考，不构成投资建议。</p>
+</footer>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

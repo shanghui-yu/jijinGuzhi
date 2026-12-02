@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#071E17">
+<title>回撤静坐室 - 3D 东方水镜 60 秒冷静呼吸引导 | 持仓视界</title>
+<meta name="description" content="大跌想割肉或冲动加仓前，先来 3D 东方水镜回撤静坐室安静坐满 60 秒：跟随金钵 4-4-6 节奏呼吸，查看基金近两年真实历史回撤回本天数与重仓事实，禁言无喊单，持仓仅存本机浏览器。">
+<meta name="keywords" content="回撤静坐室,基金大跌冷静期,60秒呼吸引导,基金回撤回本统计,持仓视界,3D颂钵冥想">
+<link rel="canonical" href="https://113688.xyz/zh/calm.html">
+<meta property="og:title" content="回撤静坐室 - 3D 东方水镜 60 秒冷静呼吸引导 | 持仓视界">
+<meta property="og:description" content="大跌想割肉或冲动加仓前，先来 3D 东方水镜回撤静坐室安静坐满 60 秒：跟随金钵 4-4-6 节奏呼吸，查看基金真实历史回撤回本天数，禁言无喊单。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://113688.xyz/zh/calm.html">
+<meta property="og:site_name" content="持仓视界">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="持仓视界 · 3D 东方水镜回撤静坐室">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="回撤静坐室 - 3D 东方水镜 60 秒冷静呼吸引导 | 持仓视界">
+<meta name="twitter:description" content="大跌想割肉或冲动加仓前，先来 3D 东方水镜回撤静坐室安静坐满 60 秒：跟随金钵 4-4-6 节奏呼吸，查看真实历史回撤回本天数。">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://113688.xyz/zh/calm.html#app",
+  "name": "持仓视界 · 3D 东方水镜回撤静坐室",
+  "url": "https://113688.xyz/zh/calm.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "description": "面向基金投资者的免费无广告 3D 东方水镜 60 秒冷静呼吸引导空间：禁言无喊单，提供 4-4-6 呼吸节律、基金历史回撤回本天数与匿名同坐静室。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E3B2E'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23C9A227' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' fill='%23F7F5EF' font-family='serif'%3E%E9%9D%99%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/zh/calm.css">
+</head>
+<body data-render-mode="webgl" data-breath-phase="idle">
+<a class="skip-link" href="#calm-controls">跳至呼吸引导控制</a>
+
+<!-- Full-Viewport 3D / 2D Sanctuary Stage -->
+<div class="calm-stage" id="calm-stage" aria-label="东方水镜与金钵静坐场景">
+    <div id="calm-canvas-host" class="calm-canvas-host"></div>
+
+    <!-- 2D Breathing Water-Mirror & Golden Bowl Fallback -->
+    <div id="calm-fallback-stage" class="calm-fallback-stage" aria-hidden="true">
+        <div class="fallback-mist"></div>
+        <div class="fallback-lantern-ring" id="calm-fallback-lanterns" aria-hidden="true"></div>
+        <div class="fallback-ripples" id="calm-fallback-ripples" aria-hidden="true"></div>
+        <button type="button" class="fallback-bowl-btn" id="calm-fallback-bowl" aria-label="轻触金钵闻一声清响">
+            <span class="fallback-aura fallback-aura-outer"></span>
+            <span class="fallback-aura fallback-aura-inner"></span>
+            <svg class="fallback-bowl-svg" viewBox="0 0 220 220" aria-hidden="true">
+                <defs>
+                    <radialGradient id="bowlGlow" cx="50%" cy="44%" r="52%">
+                        <stop offset="0%" stop-color="#F7E4A6" stop-opacity="0.92"/>
+                        <stop offset="48%" stop-color="#C9A227" stop-opacity="0.42"/>
+                        <stop offset="100%" stop-color="#0E3B2E" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="bowlRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#9A7616"/>
+                        <stop offset="30%" stop-color="#F3D37A"/>
+                        <stop offset="52%" stop-color="#FFF2C2"/>
+                        <stop offset="78%" stop-color="#C9A227"/>
+                        <stop offset="100%" stop-color="#7E5F10"/>
+                    </linearGradient>
+                    <linearGradient id="bowlBody" x1="18%" y1="12%" x2="82%" y2="90%">
+                        <stop offset="0%" stop-color="#E5C05A"/>
+                        <stop offset="38%" stop-color="#B98E1D"/>
+                        <stop offset="78%" stop-color="#6B4F0E"/>
+                        <stop offset="100%" stop-color="#3C2C07"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="110" cy="108" r="96" fill="url(#bowlGlow)"/>
+                <circle cx="110" cy="108" r="76" fill="none" stroke="rgba(232,201,109,0.28)" stroke-width="1"/>
+                <circle cx="110" cy="108" r="90" fill="none" stroke="rgba(201,162,39,0.16)" stroke-width="1" stroke-dasharray="4 7"/>
+                <!-- Singing Bowl Silhouette -->
+                <path d="M52 100 C52 146 76 164 110 164 C144 164 168 146 168 100 Z" fill="url(#bowlBody)" stroke="rgba(243,211,122,0.55)" stroke-width="1.2"/>
+                <ellipse cx="110" cy="100" rx="58" ry="13.5" fill="#182C24" stroke="url(#bowlRim)" stroke-width="3.2"/>
+                <ellipse cx="110" cy="100" rx="46" ry="9" fill="none" stroke="rgba(247,245,239,0.22)" stroke-width="0.9"/>
+                <path d="M68 118 C82 128 138 128 152 118" fill="none" stroke="rgba(255,242,194,0.34)" stroke-width="1.1"/>
+                <!-- Water Reflection -->
+                <ellipse cx="110" cy="176" rx="66" ry="9" fill="rgba(201,162,39,0.13)"/>
+                <ellipse cx="110" cy="176" rx="38" ry="4" fill="rgba(243,211,122,0.18)"/>
+            </svg>
+        </button>
+        <div class="fallback-water-horizon"></div>
+    </div>
+</div>
+
+<!-- Whisper-quiet Restore HUD button (visible only when HUD is hidden) -->
+<button type="button" class="calm-hud-restore" id="calm-hud-restore" aria-label="显现控制界面">
+    <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+    </svg>
+    <span>显现界面 · H</span>
+</button>
+
+<!-- Translucent Framing HUD (pointer-events: none in center so 3D bowl stays directly clickable) -->
+<div class="calm-hud" id="calm-hud">
+    <!-- Top Bar -->
+    <header class="calm-topbar">
+        <div class="calm-topbar-left">
+            <a class="calm-back-link" href="/zh/" title="返回持仓实时估值首页">
+                <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                <span>返回持仓估值</span>
+            </a>
+            <span class="calm-divider" aria-hidden="true"></span>
+            <div class="calm-brand">
+                <span class="calm-brand-mark" aria-hidden="true">静</span>
+                <div class="calm-brand-copy">
+                    <h1 class="calm-page-title">回撤静坐室</h1>
+                    <span class="calm-page-sub">CALM SANCTUARY</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="calm-topbar-center">
+            <label class="calm-channel-picker" for="calm-room-select">
+                <svg class="calm-icon calm-icon-gold" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+                <span class="sr-only">选择静室频道</span>
+                <select id="calm-room-select" class="calm-channel-select" aria-label="切换静室频道">
+                    <option value="all">全站静室（全部基民同坐）</option>
+                </select>
+            </label>
+
+            <button type="button" class="calm-presence-pill" id="calm-presence-btn" aria-expanded="false" aria-controls="calm-sitters-popover" title="查看同坐席位与今日静坐人次">
+                <span class="calm-live-dot" aria-hidden="true"></span>
+                <span id="calm-presence-text">静室已为你点亮（此刻仅你 1 人在座）</span>
+            </button>
+        </div>
+
+        <div class="calm-topbar-right">
+            <button type="button" class="calm-util-btn calm-alias-btn" id="calm-alias-btn" title="点击随机更换静室代号">
+                <span class="zen-avatar-dot" id="calm-self-avatar" aria-hidden="true">松</span>
+                <span class="calm-alias-label" id="calm-self-alias">静坐行者</span>
+                <svg class="calm-icon calm-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 11a8 8 0 1 0-2.34 5.66"/>
+                    <path d="M20 4v7h-7"/>
+                </svg>
+            </button>
+
+            <button type="button" class="calm-util-btn" id="calm-sound-btn" aria-pressed="true" title="开关颂钵清音">
+                <svg class="calm-icon calm-icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5L6 9H3v6h3l5 4V5Z"/>
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                    <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+                </svg>
+                <svg class="calm-icon calm-icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5L6 9H3v6h3l5 4V5Z"/>
+                    <path d="M22 9l-6 6"/>
+                    <path d="M16 9l6 6"/>
+                </svg>
+                <span class="calm-btn-text">颂钵音</span>
+            </button>
+
+            <button type="button" class="calm-util-btn" id="calm-mode-btn" aria-pressed="true" title="切换 3D 水镜或 2D 节能模式">
+                <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/>
+                    <path d="M12 12l8-4.5"/>
+                    <path d="M12 12v9"/>
+                    <path d="M12 12L4 7.5"/>
+                </svg>
+                <span class="calm-btn-text" id="calm-mode-label">3D</span>
+            </button>
+
+            <button type="button" class="calm-util-btn" id="calm-hud-toggle" aria-pressed="false" title="沉浸藏字（快捷键 H）">
+                <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2.5 2.5 0 0 0 3.5 3.5"/>
+                    <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.2 0 10 7 10 7a16.8 16.8 0 0 1-3.1 4.1"/>
+                    <path d="M6.4 6.4A16.7 16.7 0 0 0 2 12s3.8 7 10 7c1.6 0 3.1-.4 4.4-1.1"/>
+                </svg>
+                <span class="calm-btn-text">沉浸藏字</span>
+            </button>
+
+            <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/" lang="en" hreflang="en">EN</a></nav>
+        </div>
+    </header>
+
+    <!-- Sitters Popover (anchored under topbar when toggled) -->
+    <aside class="calm-sitters-popover" id="calm-sitters-popover" hidden aria-label="静室同坐席位">
+        <div class="sitters-pop-head">
+            <div class="sitters-pop-rules">
+                <svg class="calm-icon calm-icon-gold" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4c2.2 2.8 3.2 5.4 3.2 8 0 2.5-1.4 4.5-3.2 5.5-1.8-1-3.2-3-3.2-5.5 0-2.6 1-5.2 3.2-8Z"/>
+                    <path d="M8.8 14.5C6.2 14.2 4 12.6 3 10c2.6-.2 4.8.8 6.2 2.4"/>
+                    <path d="M15.2 14.5c2.6-.3 4.8-1.9 5.8-4.5-2.6-.2-4.8.8-6.2 2.4"/>
+                    <path d="M5 19h14"/>
+                </svg>
+                <span>静室禁言 · 无评论区 · 无喊单 · 只安静同坐</span>
+            </div>
+            <button type="button" class="calm-icon-close" id="calm-sitters-close" aria-label="关闭席位列表">
+                <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="sitters-pop-stats" id="calm-sitters-stats">今日全站已坐满 0 人次 · 你已忍住 0 次冲动</div>
+        <div class="sitters-list" id="calm-sitters-list"></div>
+    </aside>
+
+    <!-- Center Open Space (strictly unobstructed for 3D golden bowl) -->
+    <div class="calm-center-overlay">
+        <div class="calm-context-pill" id="calm-context-pill" hidden>
+            <span class="calm-context-name" id="calm-context-name">全站静室</span>
+            <span class="calm-context-pct" id="calm-context-pct" hidden></span>
+        </div>
+
+        <div class="calm-center-spacer" aria-hidden="true"></div>
+
+        <div class="calm-bowl-whisper" id="calm-bowl-whisper" aria-live="polite">轻触水镜中央金钵 · 闻一声清响</div>
+    </div>
+
+    <!-- Bottom Breathing & Reflection Dock -->
+    <main class="calm-dock" id="calm-controls" aria-label="60 秒冷静呼吸与清醒事实">
+        <div class="calm-dock-row">
+            <div class="calm-breath-readout">
+                <div class="calm-ring-wrap" aria-hidden="true">
+                    <svg class="calm-ring-svg" viewBox="0 0 56 56">
+                        <circle class="calm-ring-track" cx="28" cy="28" r="23"></circle>
+                        <circle class="calm-ring-progress" id="calm-ring-progress" cx="28" cy="28" r="23" stroke-dasharray="144.51" stroke-dashoffset="144.51"></circle>
+                    </svg>
+                    <span class="calm-seconds" id="calm-seconds">60s</span>
+                </div>
+                <div class="calm-phase-meta">
+                    <div class="calm-phase-line">
+                        <strong class="calm-phase-label" id="calm-phase-label">准备开始</strong>
+                        <span class="calm-rhythm-tag">4s 吸气 · 4s 屏息 · 6s 呼气</span>
+                    </div>
+                    <div class="calm-phase-bar-track" aria-hidden="true">
+                        <div class="calm-phase-bar-fill" id="calm-phase-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calm-actions">
+                <button type="button" class="calm-btn calm-btn-gold" id="calm-start-btn">
+                    <svg class="calm-icon calm-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                        <polygon points="7 5 19 12 7 19 7 5"/>
+                    </svg>
+                    <svg class="calm-icon calm-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="6" y="5" width="4" height="14" rx="1"/>
+                        <rect x="14" y="5" width="4" height="14" rx="1"/>
+                    </svg>
+                    <span id="calm-start-label">开始 60 秒静坐</span>
+                </button>
+                <button type="button" class="calm-btn calm-btn-ghost" id="calm-reset-btn" title="重新计时（快捷键 R）">
+                    <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 12a8 8 0 1 0 2.34-5.66"/>
+                        <path d="M4 4v5h5"/>
+                    </svg>
+                    <span>重置</span>
+                </button>
+                <button type="button" class="calm-btn calm-btn-ghost" id="calm-chime-btn" title="轻敲金钵清响">
+                    <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 11c0 5 3.6 8 8 8s8-3 8-8Z"/>
+                        <ellipse cx="12" cy="11" rx="8" ry="2.4"/>
+                        <path d="M12 4v2"/>
+                        <path d="M7 5.5l1 1.5"/>
+                        <path d="M17 5.5l-1 1.5"/>
+                    </svg>
+                    <span>敲钵</span>
+                </button>
+                <button type="button" class="calm-btn calm-btn-ghost calm-lines-toggle" id="calm-lines-toggle" aria-expanded="true" aria-controls="calm-lines-panel">
+                    <span id="calm-lines-toggle-label">清醒三行</span>
+                    <svg class="calm-icon calm-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 15l6-6 6 6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <section class="calm-lines-panel" id="calm-lines-panel" aria-label="三行清醒事实">
+            <div class="calm-lines-grid" id="calm-lines-grid">
+                <article class="calm-line-item">
+                    <h3>1. 你的穿透仓位</h3>
+                    <p>正在读取本地持仓与频道信息...</p>
+                </article>
+                <article class="calm-line-item">
+                    <h3>2. 这只基金大跌后多久回本</h3>
+                    <p>正在载入近 500 个交易日历史回撤与修复统计...</p>
+                </article>
+                <article class="calm-line-item">
+                    <h3>3. 今天拖累最大的重仓股</h3>
+                    <p>正在整理重仓穿透摘要...</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Completion Sanctuary Warm-Paper Card -->
+<div class="calm-modal-backdrop" id="calm-complete-overlay" hidden>
+    <section class="calm-paper-card calm-complete-card" role="dialog" aria-modal="true" aria-labelledby="calm-complete-title">
+        <button type="button" class="calm-paper-close" id="calm-complete-close" aria-label="关闭静坐圆满卡片">
+            <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+        </button>
+        <div class="calm-paper-kicker">
+            <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4c2.2 2.8 3.2 5.4 3.2 8 0 2.5-1.4 4.5-3.2 5.5-1.8-1-3.2-3-3.2-5.5 0-2.6 1-5.2 3.2-8Z"/>
+                <path d="M8.8 14.5C6.2 14.2 4 12.6 3 10c2.6-.2 4.8.8 6.2 2.4"/>
+                <path d="M15.2 14.5c2.6-.3 4.8-1.9 5.8-4.5-2.6-.2-4.8.8-6.2 2.4"/>
+                <path d="M5 19h14"/>
+            </svg>
+            <span>60S SANCTUARY COMPLETE · 静坐圆满</span>
+        </div>
+        <h2 id="calm-complete-title" class="calm-paper-title">你已安静坐满 60 秒 · 现在心情平复一点了吗？</h2>
+        <p class="calm-paper-lead">如果仍决定调仓，也是深思后的决定；如果选择先拿着，就给自己记一次克制勋章。</p>
+        <div class="calm-complete-meta" id="calm-complete-meta">静室代号「静坐行者」· 今日全站累计 1 人次完成</div>
+        <div class="calm-complete-actions">
+            <button type="button" class="calm-paper-btn calm-paper-btn-primary" id="calm-hold-btn">我今天先拿着（已忍住 0 次冲动）</button>
+            <button type="button" class="calm-paper-btn calm-paper-btn-gold" id="calm-card-btn">生成静坐留念卡</button>
+            <a class="calm-paper-btn calm-paper-btn-link" href="/zh/">回到持仓再看看</a>
+        </div>
+        <div class="calm-complete-foot">
+            <button type="button" class="calm-text-btn" id="calm-sit-again-btn">再安静坐满 60 秒</button>
+        </div>
+    </section>
+</div>
+
+<!-- Souvenir Card Modal (1080x1440 Canvas via FundP2 + Download PNG + Copy Text) -->
+<div class="calm-modal-backdrop" id="calm-card-modal" hidden>
+    <section class="calm-paper-card calm-souvenir-modal" role="dialog" aria-modal="true" aria-labelledby="calm-card-title">
+        <div class="souvenir-head">
+            <div>
+                <span class="calm-paper-kicker-plain">SOUVENIR TICKET · 1080×1440</span>
+                <h2 id="calm-card-title" class="calm-paper-title-sm">静坐留念卡</h2>
+            </div>
+            <button type="button" class="calm-paper-close-inline" id="calm-card-close" aria-label="关闭静坐留念卡">
+                <svg class="calm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="souvenir-body">
+            <div class="souvenir-preview">
+                <canvas id="calm-card-canvas" width="1080" height="1440" aria-label="静坐留念卡预览"></canvas>
+            </div>
+            <div class="souvenir-side">
+                <div class="souvenir-theme-row" role="group" aria-label="卡片主题">
+                    <button type="button" class="souvenir-theme-btn is-active" data-card-theme="dark">墨绿金版</button>
+                    <button type="button" class="souvenir-theme-btn" data-card-theme="light">暖纸本版</button>
+                </div>
+                <label class="souvenir-text-label" for="calm-share-textarea">文字留念摘要</label>
+                <textarea id="calm-share-textarea" class="souvenir-textarea" readonly rows="7"></textarea>
+                <div class="souvenir-actions">
+                    <button type="button" class="calm-paper-btn calm-paper-btn-primary" id="calm-download-png-btn">下载留念卡 PNG</button>
+                    <button type="button" class="calm-paper-btn calm-paper-btn-gold" id="calm-copy-text-btn">复制文字留念</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Subtle Toast Region -->
+<div class="calm-toast-region" id="calm-toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="/fund-p1.js" defer></script>
+<script src="/fund-p2.js" defer></script>
+<script src="/zh/calm-app.js" defer></script>
+</body>
+</html>

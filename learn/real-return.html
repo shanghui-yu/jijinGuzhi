@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>名义收益和实际收益：怎么把通胀算进去 - 持仓视界</title>
+<meta name="description" content="账户金额增长不等于购买力同步增长。本文用假设名义收益与通胀率比较实际收益的精确公式和近似算法，展示长期金额的折算方法，并说明复利计算器的输入口径和边界，帮助你把未来资产换算到当前购买力。">
+<link rel="canonical" href="https://113688.xyz/learn/real-return.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"名义收益和实际收益：怎么把通胀算进去","datePublished":"2026-10-02","dateModified":"2026-10-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"持仓视界"},"publisher":{"@type":"Organization","name":"持仓视界"},"mainEntityOfPage":"https://113688.xyz/learn/real-return.html"}
+</script>
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">跳至正文</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a href="/tools/">理财工具</a><a class="active" href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/learn/">全部文章 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/zh/">首页</a> / <a href="/learn/">理财知识</a> / 通胀</p>
+    <h1 id="article-title">名义收益和实际收益：<span>怎么把通胀算进去</span></h1>
+    <div class="article-meta"><span>更新于 2026-10-02</span><span>阅读约 6 分钟</span><span>配套工具：复利计算器</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+            <p class="article-lead">名义收益描述账户金额增加了多少，实际收益描述把价格变化算进去后，购买力增加了多少。两者可以同时为正，也可能出现账户金额增加、购买力却没有增加的情形。讨论目标金额时，先确定它是未来名义金额，还是按当前购买力衡量的金额。</p>
+
+            <h2 id="meaning">先把收益与通胀放在同一期间</h2>
+            <p>本文所有收益率与通胀率都是假设，不引用历史或当前通胀数据。名义收益率与通胀率需要对应同一期间，才能比较金额增长与价格变化；不要直接拿整段持有期收益，减去只覆盖其中一段的通胀率。</p>
+            <p>实际收益是一种购买力口径，不是账户里另外到账的一笔收益。折算后的金额也不意味着你能按这个数额赎回，它只是用当前价格尺度解释未来金额。写下目标时注明尺度，比在结果后补一句“考虑通胀”更清楚。</p>
+            <p>如果只是演示算法，可以先用恒定的假设收益率与假设通胀率，其他条件保持一致。这样的模型让计算容易核对，但不能据此推断未来价格或收益会保持不变。条件发生变化，原来的折算结果也需要重新计算。</p>
+
+            <h2 id="formula">精确公式为什么不是直接相减</h2>
+            <div class="formula">实际收益率 = (1 + 名义收益率) ÷ (1 + 通胀率) − 1<br>近似式：实际收益率 ≈ 名义收益率 − 通胀率</div>
+            <p>精确式先比较金额增长因子和价格增长因子，再得到购买力变化。直接相减则省略了除以价格增长因子的这一步。近似式便于快速理解，正式复核或连续多期测算时，应使用精确值，并避免过早舍入。</p>
+            <p>假设名义收益率为 5%，通胀率分别为假设的 2% 和 3%，且都对应同一年度。下表用未舍入的输入计算，精确实际收益率保留四位小数，近似值保留两位小数；最后一列比较两种算法的差距。</p>
+            <div class="table-scroll-x"><table>
+                <thead><tr><th>假设通胀率</th><th>精确实际收益率</th><th>近似实际收益率</th><th>近似值高出（百分点）</th></tr></thead>
+                <tbody>
+                    <tr><td>2%</td><td>2.9412%</td><td>3.00%</td><td>0.0588</td></tr>
+                    <tr><td>3%</td><td>1.9417%</td><td>2.00%</td><td>0.0583</td></tr>
+                </tbody>
+            </table></div>
+            <p>在这两组正通胀假设下，直接相减得到的近似值略高。这里说的是收益率之间相差多少个百分点，不能把这一列误读为账户多赚了同样比例的金额。若只是展示，可以统一小数位；用于后续计算则保留精度。</p>
+
+            <h2 id="long-term">多年金额怎样折算为当前购买力</h2>
+            <p>假设初始本金 10,000 元，不再追加，名义年收益率固定为假设的 5%，每年复利，持续 10 年；通胀率分别固定为假设的 2% 和 3%。名义期末金额按本金持续增长计算，再除以相应的累计价格增长因子。</p>
+            <div class="formula">名义期末金额 = 本金 × (1 + 名义年收益率)^年限<br>当前购买力金额 = 名义期末金额 ÷ (1 + 假设年通胀率)^年限</div>
+            <div class="table-scroll-x"><table>
+                <thead><tr><th>固定假设</th><th>10 年后名义金额</th><th>按当前购买力折算</th></tr></thead>
+                <tbody>
+                    <tr><td>名义收益 5%，通胀 2%</td><td>16,288.95 元</td><td>13,362.61 元</td></tr>
+                    <tr><td>名义收益 5%，通胀 3%</td><td>16,288.95 元</td><td>12,120.51 元</td></tr>
+                </tbody>
+            </table></div>
+            <p>两行的账户增长条件相同，所以名义金额相同。购买力折算不同，是因为用了不同的假设通胀率。这个模型没有税费、追加投入或中途取款；不能把它当作任何产品的收益承诺，也不能把假设通胀当作预测。</p>
+
+            <h2 id="calculator">复利计算器里的词需要另行核对</h2>
+            <p>本站 <a href="/tools/compound.html">复利计算器</a> 的结果是名义金额，不会自动扣除通胀。工具中的“实际年化”指名义年利率按所选频率复利后的有效年化，和本文讨论的实际收益率含义不同；不要仅凭相同的词判断已经完成购买力折算。</p>
+            <p>复核本文名义金额时，可填假设收益率 5%，每年复利、每年追加 0 元。若把按精确公式得到的实际收益率作为模型输入，并保持每年复利、无追加，则结果可以按当前购买力解读。切换复利频率会改变计算条件，应重新核对口径。</p>
+            <div class="callout"><p>先打开 <a href="/tools/compound.html?principal=10000&amp;yearly=0&amp;rate=5&amp;freq=1&amp;years=10">假设名义金额测算</a>，再比较 <a href="/tools/compound.html?principal=10000&amp;yearly=0&amp;rate=2.9411764705882353&amp;freq=1&amp;years=10">假设通胀 2% 的购买力测算</a>。后一个链接预填精确折算值，比表中展示的四位小数保留更多精度。</p></div>
+            <p>若每年还有追加资金，要先明确追加金额是否按当前购买力计量、是否随假设通胀调整。不同年份投入的钱对应不同价格尺度，不能不加说明地沿用无追加示例。这里的链接只用于核对当前的固定本金情景。</p>
+
+            <h2 id="planning">保存假设，才能解释结果差异</h2>
+            <p>做计划时可以同时记录本金、年限、名义收益假设、通胀假设、复利频率和现金流条件。分别保留名义结果与购买力结果，再比较改变某一个条件后的变化。这样能知道差别由哪项输入引起，而不是只看到一个最终金额。</p>
+            <p>若名义收益与通胀相同，精确式下购买力不变；名义收益低于通胀时，实际收益为负。这个结论来自公式，不要求账户金额也为负。你可以据此核对目标的尺度，而不必把某一组假设当作确定会发生的情形。</p>
+            <p>需要先把一段持有期收益统一成年度口径，可阅读 <a href="/learn/annualized-return.html">复利年化与单利年化</a>。年化处理时间尺度，通胀折算处理购买力尺度；两步都需要写清输入，不能用一个含义不明的收益率替代。</p>
+
+            <div class="article-cta">
+                <div><strong>比较金额增长与购买力增长</strong><span>保留相同本金、年限和频率，分别输入明确的名义与实际收益假设。</span></div>
+                <a class="cta-btn" href="/tools/compound.html">打开复利计算器 →</a>
+            </div>
+            <p class="article-note">本文收益率、通胀率、金额与年限均为假设，仅用于数学演示，不含税费及市场波动，不代表当前通胀或未来表现，也不构成投资建议。</p>
+        </article>
+
+        <aside class="article-aside" aria-label="本文目录与相关内容">
+            <nav class="aside-card" aria-label="本文目录"><h2 id="toc-title">本文目录</h2><ol>
+                <li><a href="#meaning">先把收益与通胀放在同一期间</a></li>
+                <li><a href="#formula">精确公式为什么不是直接相减</a></li>
+                <li><a href="#long-term">多年金额怎样折算为当前购买力</a></li>
+                <li><a href="#calculator">复利计算器里的词需要另行核对</a></li>
+                <li><a href="#planning">保存假设，才能解释结果差异</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2 id="related-tools-title">相关工具</h2><ul>
+                <li><a href="/tools/compound.html">复利计算器</a></li>
+                <li><a href="/tools/return.html">收益率计算器</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">内容仅供学习参考，不构成投资建议。</p>
+</footer>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

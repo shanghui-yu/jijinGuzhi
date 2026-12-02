@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Inflation Calculator by Year: What $100 Is Worth Today - Holdings Vista</title>
+<meta name="description" content="$100 in 2008 equals $149.53 in 2025 dollars. Pick any year from 1913 to 2025 to see cumulative inflation and buying power, using official BLS CPI-U data.">
+<link rel="canonical" href="https://113688.xyz/en/tools/inflation.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/inflation.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/inflation.html#app","name":"Inflation Calculator","url":"https://113688.xyz/en/tools/inflation.html","description":"$100 in 2008 equals $149.53 in 2025 dollars. Pick any year from 1913 to 2025 to see cumulative inflation and buying power, using official BLS CPI-U data.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Inflation Calculator","item":"https://113688.xyz/en/tools/inflation.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/inflation.html#faq","mainEntity":[{"@type":"Question","name":"Why not subtract inflation from my return?","acceptedAnswer":{"@type":"Answer","text":"The approximation r − π is convenient at low rates. The exact Fisher relationship is (1 + r) ÷ (1 + π) − 1 and accounts for the interaction of the two growth factors."}},{"@type":"Question","name":"Is this based on historical CPI?","acceptedAnswer":{"@type":"Answer","text":"The first calculator uses BLS CPI-U annual averages from 1913 through 2025. The future calculator below it uses the constant inflation rate you enter. Historical inflation does not determine future inflation."}},{"@type":"Question","name":"Can I convert to an earlier year?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a destination year earlier than your starting year. The CPI ratio converts the amount into that earlier year’s dollars, and average annual change follows the selected direction."}},{"@type":"Question","name":"What does purchasing power lost mean?","acceptedAnswer":{"@type":"Answer","text":"It is the fraction of today’s buying power lost if you hold the same cash amount while prices rise. It differs from cumulative price increase because the percentage bases differ."}},{"@type":"Question","name":"Can I leave the nominal return blank?","acceptedAnswer":{"@type":"Answer","text":"Yes. The inflation results and chart still work. The real-return comparison is left blank until you enter a nominal annual return."}},{"@type":"Question","name":"How much has inflation risen since 2000?","acceptedAnswer":{"@type":"Answer","text":"From 2000 to 2025, cumulative inflation was 87.0% using BLS CPI-U annual averages. $100 in 2000 equals $186.96 in 2025 dollars, an average annual inflation rate of 2.5%."}},{"@type":"Question","name":"What is cumulative inflation since 1995?","acceptedAnswer":{"@type":"Answer","text":"From 1995 to 2025, cumulative inflation was 111.2% using BLS CPI-U annual averages. $100 in 1995 equals $211.25 in 2025 dollars, an average annual inflation rate of 2.5%."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inflation Calculator by Year: What $100 Is Worth Today">
+<meta property="og:description" content="$100 in 2008 equals $149.53 in 2025 dollars. Pick any year from 1913 to 2025 to see cumulative inflation and buying power, using official BLS CPI-U data.">
+<meta property="og:url" content="https://113688.xyz/en/tools/inflation.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inflation Calculator by Year: What $100 Is Worth Today">
+<meta name="twitter:description" content="$100 in 2008 equals $149.53 in 2025 dollars. Pick any year from 1913 to 2025 to see cumulative inflation and buying power, using official BLS CPI-U data.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#historical-calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Inflation Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Inflation Calculator by Year <span>(US CPI 1913–2025) and Future Purchasing Power</span></h1>
+    <p class="guide-lead">Compare dollar values between years using US CPI annual averages, or estimate future costs and purchasing power with your own constant inflation assumption.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="historical-calc" aria-label="Historical US CPI inflation inputs">
+            <h2>Inflation by year (US CPI, 1913–2025)</h2>
+            <label class="field"><span>Amount in the starting year</span><div class="input-unit"><input name="amt" type="number" inputmode="decimal" min="0" step="any" value="100" required><em>$</em></div></label>
+            <label class="field"><span>From year</span><div class="input-unit"><input name="from" type="number" inputmode="numeric" min="1913" max="2025" step="1" value="1990" required><em>year</em></div></label>
+            <label class="field"><span>To year</span><div class="input-unit"><input name="to" type="number" inputmode="numeric" min="1913" max="2025" step="1" value="2025" required><em>year</em></div></label>
+            <p class="form-error" id="historical-error" role="alert"></p>
+            <p class="form-tip">US CPI-U annual averages measure changes in consumer prices. You can convert in either direction. These are annual averages, so the model does not compare specific months or your personal spending basket.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Equivalent value</small><b id="h-value">—</b><em id="h-value-note"></em></div>
+                <div class="kpi"><small>Cumulative price change</small><b id="h-change">—</b><em id="h-change-note"></em></div>
+                <div class="kpi"><small>Average annual inflation</small><b id="h-annual">—</b><em id="h-annual-note"></em></div>
+                <div class="kpi"><small>Purchasing power change</small><b id="h-power">—</b><em id="h-power-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Equivalent dollar value by year</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Equivalent value</span></div></div>
+                <div class="chart-host" id="historical-chart"></div>
+            </div>
+            <details class="table-card"><summary>Historical yearly details</summary>
+                <div class="table-wrap"><table><thead><tr><th>Year</th><th>CPI-U annual average</th><th>Value in that year’s dollars</th></tr></thead><tbody id="historical-rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Inflation Calculator inputs">
+            <h2>Future inflation (constant rate)</h2>
+            <label class="field"><span>Amount today</span><div class="input-unit"><input name="amount" type="number" inputmode="decimal" min="0" step="any" value="1000" required><em>$</em></div></label>
+            <label class="field"><span>Annual inflation</span><div class="input-unit"><input name="inflation" type="number" inputmode="decimal" min="0" max="50" step="any" value="3" required><em>%</em></div></label>
+            <label class="field"><span>Years</span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="100" step="1" value="20" required><em>years</em></div></label>
+            <label class="field"><span>Your nominal annual return<small>Optional comparison</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="-50" max="50" step="any" value="5"><em>%</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">This future model uses the constant rate you enter. It does not forecast from historical CPI. Returns and rates are assumptions, not forecasts. Results are educational estimates, not investment advice.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Future cost of today’s amount</small><b id="k-cost">—</b><em id="k-cost-note"></em></div>
+                <div class="kpi"><small>Value in today’s dollars</small><b id="k-value">—</b><em id="k-value-note">Purchasing power of unchanged cash</em></div>
+                <div class="kpi"><small>Purchasing power lost</small><b id="k-lost">—</b><em id="k-lost-note"></em></div>
+                <div class="kpi"><small>Real annual return</small><b id="k-real">—</b><em id="k-real-note">After inflation; optional comparison</em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Cost and purchasing power by year</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Cost of today’s basket</span><span><i style="background:#d19a4f"></i>Value of today’s cash in today’s dollars</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly details</summary>
+                <div class="table-wrap"><table><thead><tr><th>Year</th><th>Cost of today’s basket</th><th>Value in today’s dollars</th><th>Cumulative price increase</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <!--inflation-since:table-->
+    <section class="guide-section" aria-labelledby="since-year">
+        <!-- After BLS publishes a new full year, update en/tools/cpi-u-annual.js, run node _src/lib/gen-inflation-since.mjs, then node _src/build.mjs. -->
+        <h2 id='since-year'>Cumulative inflation since each year (to 2025)</h2>
+        <p>These comparisons use U.S. CPI-U annual averages from the <a href="https://www.bls.gov/cpi/" rel="noopener">Bureau of Labor Statistics</a>, the same data the calculator above uses. 2025 is the latest full year in the dataset. Select a starting year to load its $100 comparison in the historical calculator.</p>
+        <h3>Quick answers</h3>
+        <ul>
+            <li>Inflation since 2000: 87.0% ($100 → $186.96)</li>
+            <li>Inflation since 2004: 70.4% ($100 → $170.43)</li>
+            <li>Inflation since 2008: 49.5% ($100 → $149.53)</li>
+            <li>Inflation since 2010: 47.6% ($100 → $147.64)</li>
+            <li>Inflation since 2015: 35.8% ($100 → $135.83)</li>
+            <li>Inflation since 2020: 24.4% ($100 → $124.39)</li>
+        </ul>
+        <details class="table-card" open><summary>Inflation since each year, 1950–2024</summary>
+            <div class="table-wrap" role="region" aria-label="Cumulative inflation by starting year" tabindex="0"><table>
+                <thead><tr><th scope="col">Year</th><th scope="col">Cumulative inflation to 2025 (%)</th><th scope="col">$100 then = in 2025 dollars</th><th scope="col">Average annual inflation (%)</th></tr></thead>
+                <tbody>
+                    <tr id="since-2024"><td><a href="?amt=100&amp;from=2024&amp;to=2025#historical-calc" rel="nofollow">2024</a></td><td>2.6%</td><td>$102.63</td><td>2.6%</td></tr>
+                    <tr id="since-2023"><td><a href="?amt=100&amp;from=2023&amp;to=2025#historical-calc" rel="nofollow">2023</a></td><td>5.7%</td><td>$105.66</td><td>2.8%</td></tr>
+                    <tr id="since-2022"><td><a href="?amt=100&amp;from=2022&amp;to=2025#historical-calc" rel="nofollow">2022</a></td><td>10.0%</td><td>$110.01</td><td>3.2%</td></tr>
+                    <tr id="since-2021"><td><a href="?amt=100&amp;from=2021&amp;to=2025#historical-calc" rel="nofollow">2021</a></td><td>18.8%</td><td>$118.81</td><td>4.4%</td></tr>
+                    <tr id="since-2020"><td><a href="?amt=100&amp;from=2020&amp;to=2025#historical-calc" rel="nofollow">2020</a></td><td>24.4%</td><td>$124.39</td><td>4.5%</td></tr>
+                    <tr id="since-2019"><td><a href="?amt=100&amp;from=2019&amp;to=2025#historical-calc" rel="nofollow">2019</a></td><td>25.9%</td><td>$125.93</td><td>3.9%</td></tr>
+                    <tr id="since-2018"><td><a href="?amt=100&amp;from=2018&amp;to=2025#historical-calc" rel="nofollow">2018</a></td><td>28.2%</td><td>$128.21</td><td>3.6%</td></tr>
+                    <tr id="since-2017"><td><a href="?amt=100&amp;from=2017&amp;to=2025#historical-calc" rel="nofollow">2017</a></td><td>31.3%</td><td>$131.34</td><td>3.5%</td></tr>
+                    <tr id="since-2016"><td><a href="?amt=100&amp;from=2016&amp;to=2025#historical-calc" rel="nofollow">2016</a></td><td>34.1%</td><td>$134.14</td><td>3.3%</td></tr>
+                    <tr id="since-2015"><td><a href="?amt=100&amp;from=2015&amp;to=2025#historical-calc" rel="nofollow">2015</a></td><td>35.8%</td><td>$135.83</td><td>3.1%</td></tr>
+                    <tr id="since-2014"><td><a href="?amt=100&amp;from=2014&amp;to=2025#historical-calc" rel="nofollow">2014</a></td><td>36.0%</td><td>$135.99</td><td>2.8%</td></tr>
+                    <tr id="since-2013"><td><a href="?amt=100&amp;from=2013&amp;to=2025#historical-calc" rel="nofollow">2013</a></td><td>38.2%</td><td>$138.20</td><td>2.7%</td></tr>
+                    <tr id="since-2012"><td><a href="?amt=100&amp;from=2012&amp;to=2025#historical-calc" rel="nofollow">2012</a></td><td>40.2%</td><td>$140.22</td><td>2.6%</td></tr>
+                    <tr id="since-2011"><td><a href="?amt=100&amp;from=2011&amp;to=2025#historical-calc" rel="nofollow">2011</a></td><td>43.1%</td><td>$143.12</td><td>2.6%</td></tr>
+                    <tr id="since-2010"><td><a href="?amt=100&amp;from=2010&amp;to=2025#historical-calc" rel="nofollow">2010</a></td><td>47.6%</td><td>$147.64</td><td>2.6%</td></tr>
+                    <tr id="since-2009"><td><a href="?amt=100&amp;from=2009&amp;to=2025#historical-calc" rel="nofollow">2009</a></td><td>50.1%</td><td>$150.06</td><td>2.6%</td></tr>
+                    <tr id="since-2008"><td><a href="?amt=100&amp;from=2008&amp;to=2025#historical-calc" rel="nofollow">2008</a></td><td>49.5%</td><td>$149.53</td><td>2.4%</td></tr>
+                    <tr id="since-2007"><td><a href="?amt=100&amp;from=2007&amp;to=2025#historical-calc" rel="nofollow">2007</a></td><td>55.3%</td><td>$155.27</td><td>2.5%</td></tr>
+                    <tr id="since-2006"><td><a href="?amt=100&amp;from=2006&amp;to=2025#historical-calc" rel="nofollow">2006</a></td><td>59.7%</td><td>$159.69</td><td>2.5%</td></tr>
+                    <tr id="since-2005"><td><a href="?amt=100&amp;from=2005&amp;to=2025#historical-calc" rel="nofollow">2005</a></td><td>64.8%</td><td>$164.85</td><td>2.5%</td></tr>
+                    <tr id="since-2004"><td><a href="?amt=100&amp;from=2004&amp;to=2025#historical-calc" rel="nofollow">2004</a></td><td>70.4%</td><td>$170.43</td><td>2.6%</td></tr>
+                    <tr id="since-2003"><td><a href="?amt=100&amp;from=2003&amp;to=2025#historical-calc" rel="nofollow">2003</a></td><td>75.0%</td><td>$174.97</td><td>2.6%</td></tr>
+                    <tr id="since-2002"><td><a href="?amt=100&amp;from=2002&amp;to=2025#historical-calc" rel="nofollow">2002</a></td><td>79.0%</td><td>$178.96</td><td>2.6%</td></tr>
+                    <tr id="since-2001"><td><a href="?amt=100&amp;from=2001&amp;to=2025#historical-calc" rel="nofollow">2001</a></td><td>81.8%</td><td>$181.79</td><td>2.5%</td></tr>
+                    <tr id="since-2000"><td><a href="?amt=100&amp;from=2000&amp;to=2025#historical-calc" rel="nofollow">2000</a></td><td>87.0%</td><td>$186.96</td><td>2.5%</td></tr>
+                    <tr id="since-1999"><td><a href="?amt=100&amp;from=1999&amp;to=2025#historical-calc" rel="nofollow">1999</a></td><td>93.2%</td><td>$193.24</td><td>2.6%</td></tr>
+                    <tr id="since-1998"><td><a href="?amt=100&amp;from=1998&amp;to=2025#historical-calc" rel="nofollow">1998</a></td><td>97.5%</td><td>$197.51</td><td>2.6%</td></tr>
+                    <tr id="since-1997"><td><a href="?amt=100&amp;from=1997&amp;to=2025#historical-calc" rel="nofollow">1997</a></td><td>100.6%</td><td>$200.59</td><td>2.5%</td></tr>
+                    <tr id="since-1996"><td><a href="?amt=100&amp;from=1996&amp;to=2025#historical-calc" rel="nofollow">1996</a></td><td>105.2%</td><td>$205.19</td><td>2.5%</td></tr>
+                    <tr id="since-1995"><td><a href="?amt=100&amp;from=1995&amp;to=2025#historical-calc" rel="nofollow">1995</a></td><td>111.2%</td><td>$211.25</td><td>2.5%</td></tr>
+                    <tr id="since-1994"><td><a href="?amt=100&amp;from=1994&amp;to=2025#historical-calc" rel="nofollow">1994</a></td><td>117.2%</td><td>$217.24</td><td>2.5%</td></tr>
+                    <tr id="since-1993"><td><a href="?amt=100&amp;from=1993&amp;to=2025#historical-calc" rel="nofollow">1993</a></td><td>122.8%</td><td>$222.80</td><td>2.5%</td></tr>
+                    <tr id="since-1992"><td><a href="?amt=100&amp;from=1992&amp;to=2025#historical-calc" rel="nofollow">1992</a></td><td>129.5%</td><td>$229.47</td><td>2.5%</td></tr>
+                    <tr id="since-1991"><td><a href="?amt=100&amp;from=1991&amp;to=2025#historical-calc" rel="nofollow">1991</a></td><td>136.4%</td><td>$236.38</td><td>2.6%</td></tr>
+                    <tr id="since-1990"><td><a href="?amt=100&amp;from=1990&amp;to=2025#historical-calc" rel="nofollow">1990</a></td><td>146.3%</td><td>$246.32</td><td>2.6%</td></tr>
+                    <tr id="since-1989"><td><a href="?amt=100&amp;from=1989&amp;to=2025#historical-calc" rel="nofollow">1989</a></td><td>159.6%</td><td>$259.63</td><td>2.7%</td></tr>
+                    <tr id="since-1988"><td><a href="?amt=100&amp;from=1988&amp;to=2025#historical-calc" rel="nofollow">1988</a></td><td>172.1%</td><td>$272.14</td><td>2.7%</td></tr>
+                    <tr id="since-1987"><td><a href="?amt=100&amp;from=1987&amp;to=2025#historical-calc" rel="nofollow">1987</a></td><td>183.4%</td><td>$283.40</td><td>2.8%</td></tr>
+                    <tr id="since-1986"><td><a href="?amt=100&amp;from=1986&amp;to=2025#historical-calc" rel="nofollow">1986</a></td><td>193.7%</td><td>$293.74</td><td>2.8%</td></tr>
+                    <tr id="since-1985"><td><a href="?amt=100&amp;from=1985&amp;to=2025#historical-calc" rel="nofollow">1985</a></td><td>199.2%</td><td>$299.20</td><td>2.8%</td></tr>
+                    <tr id="since-1984"><td><a href="?amt=100&amp;from=1984&amp;to=2025#historical-calc" rel="nofollow">1984</a></td><td>209.9%</td><td>$309.86</td><td>2.8%</td></tr>
+                    <tr id="since-1983"><td><a href="?amt=100&amp;from=1983&amp;to=2025#historical-calc" rel="nofollow">1983</a></td><td>223.2%</td><td>$323.24</td><td>2.8%</td></tr>
+                    <tr id="since-1982"><td><a href="?amt=100&amp;from=1982&amp;to=2025#historical-calc" rel="nofollow">1982</a></td><td>233.6%</td><td>$333.62</td><td>2.8%</td></tr>
+                    <tr id="since-1981"><td><a href="?amt=100&amp;from=1981&amp;to=2025#historical-calc" rel="nofollow">1981</a></td><td>254.2%</td><td>$354.17</td><td>2.9%</td></tr>
+                    <tr id="since-1980"><td><a href="?amt=100&amp;from=1980&amp;to=2025#historical-calc" rel="nofollow">1980</a></td><td>290.7%</td><td>$390.71</td><td>3.1%</td></tr>
+                    <tr id="since-1979"><td><a href="?amt=100&amp;from=1979&amp;to=2025#historical-calc" rel="nofollow">1979</a></td><td>343.4%</td><td>$443.45</td><td>3.3%</td></tr>
+                    <tr id="since-1978"><td><a href="?amt=100&amp;from=1978&amp;to=2025#historical-calc" rel="nofollow">1978</a></td><td>393.8%</td><td>$493.78</td><td>3.5%</td></tr>
+                    <tr id="since-1977"><td><a href="?amt=100&amp;from=1977&amp;to=2025#historical-calc" rel="nofollow">1977</a></td><td>431.3%</td><td>$531.26</td><td>3.5%</td></tr>
+                    <tr id="since-1976"><td><a href="?amt=100&amp;from=1976&amp;to=2025#historical-calc" rel="nofollow">1976</a></td><td>465.8%</td><td>$565.80</td><td>3.6%</td></tr>
+                    <tr id="since-1975"><td><a href="?amt=100&amp;from=1975&amp;to=2025#historical-calc" rel="nofollow">1975</a></td><td>498.4%</td><td>$598.41</td><td>3.6%</td></tr>
+                    <tr id="since-1974"><td><a href="?amt=100&amp;from=1974&amp;to=2025#historical-calc" rel="nofollow">1974</a></td><td>553.0%</td><td>$653.03</td><td>3.7%</td></tr>
+                    <tr id="since-1973"><td><a href="?amt=100&amp;from=1973&amp;to=2025#historical-calc" rel="nofollow">1973</a></td><td>625.1%</td><td>$725.10</td><td>3.9%</td></tr>
+                    <tr id="since-1972"><td><a href="?amt=100&amp;from=1972&amp;to=2025#historical-calc" rel="nofollow">1972</a></td><td>670.2%</td><td>$770.20</td><td>3.9%</td></tr>
+                    <tr id="since-1971"><td><a href="?amt=100&amp;from=1971&amp;to=2025#historical-calc" rel="nofollow">1971</a></td><td>694.9%</td><td>$794.92</td><td>3.9%</td></tr>
+                    <tr id="since-1970"><td><a href="?amt=100&amp;from=1970&amp;to=2025#historical-calc" rel="nofollow">1970</a></td><td>729.8%</td><td>$829.75</td><td>3.9%</td></tr>
+                    <tr id="since-1969"><td><a href="?amt=100&amp;from=1969&amp;to=2025#historical-calc" rel="nofollow">1969</a></td><td>777.2%</td><td>$877.23</td><td>4.0%</td></tr>
+                    <tr id="since-1968"><td><a href="?amt=100&amp;from=1968&amp;to=2025#historical-calc" rel="nofollow">1968</a></td><td>825.1%</td><td>$925.12</td><td>4.0%</td></tr>
+                    <tr id="since-1967"><td><a href="?amt=100&amp;from=1967&amp;to=2025#historical-calc" rel="nofollow">1967</a></td><td>863.9%</td><td>$963.90</td><td>4.0%</td></tr>
+                    <tr id="since-1966"><td><a href="?amt=100&amp;from=1966&amp;to=2025#historical-calc" rel="nofollow">1966</a></td><td>893.7%</td><td>$993.65</td><td>4.0%</td></tr>
+                    <tr id="since-1965"><td><a href="?amt=100&amp;from=1965&amp;to=2025#historical-calc" rel="nofollow">1965</a></td><td>922.0%</td><td>$1,022.04</td><td>3.9%</td></tr>
+                    <tr id="since-1964"><td><a href="?amt=100&amp;from=1964&amp;to=2025#historical-calc" rel="nofollow">1964</a></td><td>938.5%</td><td>$1,038.53</td><td>3.9%</td></tr>
+                    <tr id="since-1963"><td><a href="?amt=100&amp;from=1963&amp;to=2025#historical-calc" rel="nofollow">1963</a></td><td>952.1%</td><td>$1,052.10</td><td>3.9%</td></tr>
+                    <tr id="since-1962"><td><a href="?amt=100&amp;from=1962&amp;to=2025#historical-calc" rel="nofollow">1962</a></td><td>966.0%</td><td>$1,066.04</td><td>3.8%</td></tr>
+                    <tr id="since-1961"><td><a href="?amt=100&amp;from=1961&amp;to=2025#historical-calc" rel="nofollow">1961</a></td><td>976.7%</td><td>$1,076.73</td><td>3.8%</td></tr>
+                    <tr id="since-1960"><td><a href="?amt=100&amp;from=1960&amp;to=2025#historical-calc" rel="nofollow">1960</a></td><td>987.6%</td><td>$1,087.65</td><td>3.7%</td></tr>
+                    <tr id="since-1959"><td><a href="?amt=100&amp;from=1959&amp;to=2025#historical-calc" rel="nofollow">1959</a></td><td>1006.3%</td><td>$1,106.33</td><td>3.7%</td></tr>
+                    <tr id="since-1958"><td><a href="?amt=100&amp;from=1958&amp;to=2025#historical-calc" rel="nofollow">1958</a></td><td>1014.0%</td><td>$1,113.99</td><td>3.7%</td></tr>
+                    <tr id="since-1957"><td><a href="?amt=100&amp;from=1957&amp;to=2025#historical-calc" rel="nofollow">1957</a></td><td>1045.7%</td><td>$1,145.70</td><td>3.7%</td></tr>
+                    <tr id="since-1956"><td><a href="?amt=100&amp;from=1956&amp;to=2025#historical-calc" rel="nofollow">1956</a></td><td>1083.6%</td><td>$1,183.61</td><td>3.6%</td></tr>
+                    <tr id="since-1955"><td><a href="?amt=100&amp;from=1955&amp;to=2025#historical-calc" rel="nofollow">1955</a></td><td>1101.3%</td><td>$1,201.28</td><td>3.6%</td></tr>
+                    <tr id="since-1954"><td><a href="?amt=100&amp;from=1954&amp;to=2025#historical-calc" rel="nofollow">1954</a></td><td>1096.8%</td><td>$1,196.81</td><td>3.6%</td></tr>
+                    <tr id="since-1953"><td><a href="?amt=100&amp;from=1953&amp;to=2025#historical-calc" rel="nofollow">1953</a></td><td>1105.8%</td><td>$1,205.78</td><td>3.5%</td></tr>
+                    <tr id="since-1952"><td><a href="?amt=100&amp;from=1952&amp;to=2025#historical-calc" rel="nofollow">1952</a></td><td>1114.9%</td><td>$1,214.88</td><td>3.5%</td></tr>
+                    <tr id="since-1951"><td><a href="?amt=100&amp;from=1951&amp;to=2025#historical-calc" rel="nofollow">1951</a></td><td>1138.2%</td><td>$1,238.24</td><td>3.5%</td></tr>
+                    <tr id="since-1950"><td><a href="?amt=100&amp;from=1950&amp;to=2025#historical-calc" rel="nofollow">1950</a></td><td>1235.9%</td><td>$1,335.86</td><td>3.5%</td></tr>
+                </tbody>
+            </table></div>
+        </details>
+    </section>
+    <!--/inflation-since:table-->
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>Historical comparisons use CPI ratios; future projections use your constant-rate assumption.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Historical annual CPI comparison</p><code>Ratio = CPI[to] ÷ CPI[from]<br>Equivalent value = amount × ratio<br>Cumulative price change = ratio − 1<br>Average annual inflation = ratio^(1 ÷ |to − from|) − 1<br>Purchasing power change of unchanged cash = 1 ÷ ratio − 1</code></div>
+        <ul><li>The historical chart and table include both endpoint years in your selected direction. Each year’s equivalent value is amount × CPI[year] ÷ CPI[from].</li><li>Reverse conversions preserve the sign of the price change. For the same year, the equivalent value is unchanged, both cumulative changes are 0%, and average annual inflation is “—”.</li><li>Purchasing power compares the unchanged original cash amount at the destination year’s prices, expressed in starting-year dollars. It is separate from the equivalent amount needed to buy the same basket.</li></ul>
+        <p><strong>Data source:</strong> <a href="https://www.bls.gov/cpi/" rel="noopener">BLS CPI-U</a>, U.S. city average, all items, not seasonally adjusted, annual averages (series CUUR0000SA0; 1982–84 = 100). October 2025 was not collected by BLS because of the 2025 lapse in appropriations; the 2025 figure is BLS’s published annual average.</p>
+        <div class="formula-card light"><p class="formula-label">Constant inflation and exact real return</p><code>Future cost = A × (1 + π)^n<br>Purchasing power = A ÷ (1 + π)^n<br>Cumulative price increase = (1 + π)^n − 1<br>Purchasing power lost = 1 − 1 ÷ (1 + π)^n<br>Real annual return = (1 + r) ÷ (1 + π) − 1</code></div>
+        <ul><li>A is today’s amount, π the assumed annual inflation, n the number of years, and r the optional nominal annual return.</li><li>Purchasing power assumes the cash amount stays unchanged. The nominal-return comparison is separate and does not change the two chart lines.</li><li>The exact Fisher relationship divides growth factors. Rates in the future model are constant assumptions and do not predict future CPI.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>Understand the assumptions before using the results.</p></div></div>
+        <details><summary>Why not subtract inflation from my return?</summary><p>The approximation r − π is convenient at low rates. The exact Fisher relationship is (1 + r) ÷ (1 + π) − 1 and accounts for the interaction of the two growth factors.</p></details>
+        <details><summary>Is this based on historical CPI?</summary><p>The first calculator uses BLS CPI-U annual averages from 1913 through 2025. The future calculator below it uses the constant inflation rate you enter. Historical inflation does not determine future inflation.</p></details>
+        <details><summary>Can I convert to an earlier year?</summary><p>Yes. Choose a destination year earlier than your starting year. The CPI ratio converts the amount into that earlier year’s dollars, and average annual change follows the selected direction.</p></details>
+        <details><summary>What does purchasing power lost mean?</summary><p>It is the fraction of today’s buying power lost if you hold the same cash amount while prices rise. It differs from cumulative price increase because the percentage bases differ.</p></details>
+        <details><summary>Can I leave the nominal return blank?</summary><p>Yes. The inflation results and chart still work. The real-return comparison is left blank until you enter a nominal annual return.</p></details>
+        <!--inflation-since:faq-->
+        <details><summary>How much has inflation risen since 2000?</summary><p>From 2000 to 2025, cumulative inflation was 87.0% using BLS CPI-U annual averages. $100 in 2000 equals $186.96 in 2025 dollars, an average annual inflation rate of 2.5%.</p></details>
+        <details><summary>What is cumulative inflation since 1995?</summary><p>From 1995 to 2025, cumulative inflation was 111.2% using BLS CPI-U annual averages. $100 in 1995 equals $211.25 in 2025 dollars, an average annual inflation rate of 2.5%.</p></details>
+    <!--/inflation-since:faq-->
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/inflation-by-year.html">What $100 Was Worth by Year: U.S. Inflation Since 1950</a></li><li><a href="/en/learn/fixed-pension-inflation-gap.html">How Inflation Affects a Fixed Pension in Retirement</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html" aria-current="page">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261109-1"></script>
+<script src="/en/tools/cpi-u-annual.js?v=20261003-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    K.bind($('historical-calc'), ({ amt, from, to }) => {
+        const error = ![amt, from, to].every(Number.isFinite) ? 'Enter a finite amount and both years.'
+            : !(amt > 0) ? 'Amount must be greater than 0.'
+            : ![from, to].every(y => Number.isInteger(y) && y >= 1913 && y <= 2025) ? 'Years must be whole numbers from 1913 to 2025.' : '';
+        $('historical-error').textContent = error;
+        if (error) return;
+        const cpi = window.CPI_U_ANNUAL, ratio = cpi[to] / cpi[from], value = amt * ratio, power = amt / ratio;
+        const years = Math.abs(to - from), annual = years === 0 ? NaN : (Math.pow(ratio, 1 / years) - 1) * 100;
+        const labels = [], values = [], rows = [], direction = to >= from ? 1 : -1;
+        for (let y = from; direction > 0 ? y <= to : y >= to; y += direction) {
+            const equivalent = amt * (cpi[y] / cpi[from]);
+            labels.push(String(y)); values.push(equivalent);
+            rows.push([y, cpi[y].toFixed(3), K.money(equivalent)]);
+        }
+        if (![value, power, ...values].every(Number.isFinite)) { $('historical-error').textContent = 'This amount is too large to calculate. Enter a smaller amount.'; return; }
+        K.countTo($('h-value'), value, K.money);
+        $('h-value-note').textContent = K.money(amt) + ' in ' + from + ' → ' + to + ' dollars';
+        $('h-change').textContent = K.pct((ratio - 1) * 100, 2, true);
+        $('h-change-note').textContent = 'From ' + from + ' to ' + to;
+        $('h-annual').textContent = years === 0 ? '—' : K.pct(annual) + '\u002fyr';
+        $('h-annual-note').textContent = years === 0 ? 'Same-year comparison' : 'Compound average over ' + years + ' years';
+        $('h-power').textContent = K.pct((1 / ratio - 1) * 100, 2, true);
+        $('h-power-note').textContent = 'Unchanged cash buys ' + K.money(power) + ' in ' + from + ' dollars';
+        K.chart($('historical-chart'), { labels, series: [
+            { name: 'Equivalent value', values, color: '#17664b' }
+        ] });
+        K.table($('historical-rows'), rows);
+    }, { syncOnLoad: false });
+
+    K.bind($('calc'), ({ amount, inflation, years, rate }) => {
+        const hasReturn = $('calc').elements.rate.value.trim() !== '';
+        const error = ![amount, inflation, years].every(Number.isFinite) ? 'Enter a finite amount, inflation rate, and number of years.'
+            : !(amount > 0) ? 'Amount must be greater than 0.'
+            : !(inflation >= 0 && inflation <= 50) ? 'Inflation must be between 0% and 50%.'
+            : !(Number.isInteger(years) && years >= 1 && years <= 100) ? 'Years must be a whole number from 1 to 100.'
+            : hasReturn && !(Number.isFinite(rate) && rate >= -50 && rate <= 50) ? 'Nominal return must be between -50% and 50%, or left blank.' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        const factor = Math.pow(1 + inflation / 100, years);
+        const cost = amount * factor, value = amount / factor, lost = (1 - 1 / factor) * 100;
+        if (![cost, value].every(Number.isFinite)) { $('form-error').textContent = 'This amount is too large to calculate. Enter a smaller amount.'; return; }
+        K.countTo($('k-cost'), cost, K.money);
+        $('k-cost-note').textContent = K.pct((factor - 1) * 100) + ' cumulative price increase';
+        K.countTo($('k-value'), value, K.money);
+        $('k-lost').textContent = K.pct(lost);
+        $('k-real').textContent = hasReturn ? K.pct(((1 + rate / 100) / (1 + inflation / 100) - 1) * 100) : '—';
+        $('k-real-note').textContent = hasReturn ? 'Exact annual return after inflation' : 'Enter a nominal return to compare';
+        const labels = ['Today'], costs = [amount], values = [amount], rows = [];
+        for (let y = 1; y <= years; y++) {
+            const f = Math.pow(1 + inflation / 100, y);
+            labels.push('Year ' + y); costs.push(amount * f); values.push(amount / f);
+            rows.push([y, K.money(costs[y]), K.money(values[y]), K.pct((f - 1) * 100)]);
+        }
+        K.chart($('chart'), { labels, series: [
+            { name: 'Cost of today’s basket', values: costs, color: '#17664b' },
+            { name: 'Value of today’s cash in today’s dollars', values, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), rows);
+    }, { syncOnLoad: false });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

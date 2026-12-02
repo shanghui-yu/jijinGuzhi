@@ -1,0 +1,13 @@
+{
+  "name": "holdings-vista-build",
+  "private": true,
+  "type": "module",
+  "description": "Static build for the Holdings Vista English site: articles from Markdown, shared partials, sitemap.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}

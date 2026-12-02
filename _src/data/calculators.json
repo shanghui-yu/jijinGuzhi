@@ -1,0 +1,275 @@
+[
+  {
+    "file": "retirement.html",
+    "cardTitle": "Retirement Savings Calculator",
+    "cardDescription": "Growing contributions and future retirement income with stated assumptions, a chart, and yearly details.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M6 16V9m6 7V5m6 11v-7\"/></svg>",
+    "menuLabel": "Retirement Savings",
+    "category": "retirement",
+    "zh": null,
+    "guides": [
+      "save-500-a-month",
+      "how-long-500k-lasts"
+    ],
+    "relatedTitle": "Retirement Savings Calculator",
+    "relatedDescription": "Growing contributions and future retirement income"
+  },
+  {
+    "file": "money-last.html",
+    "cardTitle": "Retirement Withdrawal Calculator",
+    "cardDescription": "Find how long savings last with growing annual withdrawals and the maximum first-year withdrawal for your target years.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M5 6l4 2 5 6 5 3m-4 0h4v-4\"/></svg>",
+    "menuLabel": "How Long Will My Money Last",
+    "category": "retirement",
+    "zh": null,
+    "guides": [
+      "how-long-500k-lasts",
+      "fire-number"
+    ],
+    "relatedTitle": "Retirement Withdrawal Calculator",
+    "relatedDescription": "How long savings last with growing withdrawals"
+  },
+  {
+    "file": "fire.html",
+    "cardTitle": "FIRE Calculator",
+    "cardDescription": "Financial independence in today’s dollars with stated assumptions, a chart, and yearly details.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-6 4-8 0 3 2 4 2 4s2-3 0-7Z\"/></svg>",
+    "menuLabel": "FIRE Number",
+    "category": "retirement",
+    "zh": null,
+    "guides": [
+      "fire-number",
+      "coast-fire-number",
+      "how-long-500k-lasts"
+    ],
+    "relatedTitle": "FIRE Calculator",
+    "relatedDescription": "Financial independence in today’s dollars"
+  },
+  {
+    "file": "coast-fire.html",
+    "cardTitle": "Coast FIRE Calculator",
+    "cardDescription": "Find the invested amount and age when you could stop saving and let growth carry your portfolio toward your retirement target.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M4 17c5 0 9-4 16-12m-5 0h5v5\"/><circle cx=\"9\" cy=\"14\" r=\"2\"/></svg>",
+    "menuLabel": "Coast FIRE",
+    "category": "retirement",
+    "zh": null,
+    "guides": [
+      "coast-fire-number",
+      "fire-number"
+    ],
+    "relatedTitle": "Coast FIRE Calculator",
+    "relatedDescription": "When investments can grow to your retirement target without more savings"
+  },
+  {
+    "file": "mortgage.html",
+    "cardTitle": "Mortgage Calculator",
+    "cardDescription": "Compare equal payments and equal principal schedules for monthly payment, total interest, total repayment, and yearly remaining balance.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/></svg>",
+    "menuLabel": "Mortgage",
+    "category": "loans",
+    "zh": "/tools/mortgage.html",
+    "guides": [
+      "15-vs-30-year-mortgage",
+      "extra-mortgage-payment"
+    ],
+    "relatedTitle": "Mortgage Calculator",
+    "relatedDescription": "Equal payments and equal principal"
+  },
+  {
+    "file": "loan-payoff.html",
+    "cardTitle": "Loan Payoff Calculator",
+    "cardDescription": "Extra payments, payoff time, and interest saved with stated assumptions, a chart, and yearly details.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h10M4 18h6m6-2 3 3 4-6\"/></svg>",
+    "menuLabel": "Loan Payoff (Extra Payments)",
+    "category": "loans",
+    "zh": null,
+    "guides": [
+      "extra-mortgage-payment",
+      "15-vs-30-year-mortgage"
+    ],
+    "relatedTitle": "Loan Payoff Calculator",
+    "relatedDescription": "Extra payments, payoff time, and interest saved"
+  },
+  {
+    "file": "pay-off-debt-or-invest.html",
+    "cardTitle": "Pay Off Debt or Invest Calculator",
+    "cardDescription": "Compare extra payments on debt with investing the same monthly budget, including net worth, break-even return, and yearly balances.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 18h16\"/><path d=\"M6 14l4-4 3 3 5-6\"/><path d=\"M15 7h4v4\"/></svg>",
+    "menuLabel": "Pay Off Debt or Invest",
+    "category": "loans",
+    "zh": null,
+    "guides": [
+      "pay-off-mortgage-or-invest"
+    ],
+    "relatedTitle": "Pay Off Debt or Invest Calculator",
+    "relatedDescription": "Extra payments vs. investing the same budget"
+  },
+  {
+    "file": "refinance.html",
+    "cardTitle": "Refinance Calculator",
+    "cardDescription": "Compare monthly payments, closing costs, true break-even timing, and lifetime savings when refinancing a fixed-rate loan.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5\"/><path d=\"m8 11 4-3 4 3v5H8Z\"/></svg>",
+    "menuLabel": "Refinance",
+    "category": "loans",
+    "zh": null,
+    "guides": [],
+    "relatedTitle": "Refinance Calculator",
+    "relatedDescription": "Monthly savings and true break-even timing"
+  },
+  {
+    "file": "credit-card-payoff.html",
+    "cardTitle": "Credit Card Payoff Calculator",
+    "cardDescription": "Compare your monthly payment with minimum payments, see payoff time and interest, and find the payment for your target date.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M6 15h4m5 0h3\"/></svg>",
+    "menuLabel": "Credit Card Payoff",
+    "category": "loans",
+    "zh": null,
+    "guides": [
+      "credit-card-minimum-payment"
+    ],
+    "relatedTitle": "Credit Card Payoff Calculator",
+    "relatedDescription": "Monthly payments, interest, and a minimum-payment comparison"
+  },
+  {
+    "file": "debt-snowball-avalanche.html",
+    "cardTitle": "Debt Snowball vs Avalanche Calculator",
+    "cardDescription": "Compare payoff orders for several debts with the same monthly budget, including debt-free time, total interest, and each payoff month.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h6m-6 7h4m-4 7h2M14 5h6m-4 7h4m-2 7h2M10 17l2 2-2 2m2-2H8\"/></svg>",
+    "menuLabel": "Debt Snowball vs Avalanche",
+    "category": "loans",
+    "zh": null,
+    "guides": [
+      "credit-card-minimum-payment"
+    ],
+    "relatedTitle": "Debt Snowball vs Avalanche Calculator",
+    "relatedDescription": "Multiple debts, payoff order, and interest with a shared monthly budget"
+  },
+  {
+    "file": "home-affordability.html",
+    "cardTitle": "Home Affordability Calculator",
+    "cardDescription": "Maximum home price from income, monthly debts, and down payment under front-end and back-end debt ratio limits, with monthly costs and a rate chart.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 16a8 8 0 1 1 16 0\"/><path d=\"m12 16 4-5\"/><path d=\"M4 20h16\"/></svg>",
+    "menuLabel": "Home Affordability",
+    "category": "loans",
+    "zh": null,
+    "guides": [
+      "save-for-down-payment",
+      "15-vs-30-year-mortgage"
+    ],
+    "relatedTitle": "Home Affordability Calculator",
+    "relatedDescription": "Maximum home price under debt-ratio limits"
+  },
+  {
+    "file": "rent-affordability.html",
+    "cardTitle": "Rent Affordability Calculator",
+    "cardDescription": "Maximum monthly rent from pre-tax income under the 30% rule, plus the income a rent needs under the 40x landlord rule.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"12\" r=\"4\"/><path d=\"M12.5 12H21m-3 0v3.5m-3-3.5v2.5\"/></svg>",
+    "menuLabel": "Rent Affordability",
+    "category": "loans",
+    "zh": null,
+    "guides": [],
+    "relatedTitle": "Rent Affordability Calculator",
+    "relatedDescription": "How much rent fits your income, and the income a rent needs"
+  },
+  {
+    "file": "dca.html",
+    "cardTitle": "DCA Calculator",
+    "cardDescription": "Model weekly, biweekly, or monthly contributions with an assumed annual return, ending balance, total contributions, gains, and a yearly growth chart.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M6 16v-3m4 3V9m4 7v-5m4 5V6\"/></svg>",
+    "menuLabel": "Dollar-Cost Averaging",
+    "category": "saving",
+    "zh": "/tools/dca.html",
+    "guides": [
+      "dca-frequency"
+    ],
+    "relatedTitle": "DCA Calculator",
+    "relatedDescription": "Compounded growth from regular contributions"
+  },
+  {
+    "file": "compound.html",
+    "cardTitle": "Compound Interest Calculator",
+    "cardDescription": "Combine a starting balance with yearly contributions, choose a compounding frequency, and estimate long-term growth and time to double.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 19c6 0 10-4 16-14\"/><path d=\"M15 5h5v5\"/><circle cx=\"6\" cy=\"17\" r=\"1.5\"/></svg>",
+    "menuLabel": "Compound Interest",
+    "category": "saving",
+    "zh": "/tools/compound.html",
+    "guides": [
+      "rule-of-72",
+      "save-500-a-month"
+    ],
+    "relatedTitle": "Compound Interest Calculator",
+    "relatedDescription": "Starting balance plus yearly additions"
+  },
+  {
+    "file": "savings-goal.html",
+    "cardTitle": "Savings Goal Calculator",
+    "cardDescription": "Monthly deposits needed to reach a goal with stated assumptions, a chart, and yearly details.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"m12 12 8-8\"/></svg>",
+    "menuLabel": "Savings Goal",
+    "category": "saving",
+    "zh": null,
+    "guides": [
+      "save-for-down-payment"
+    ],
+    "relatedTitle": "Savings Goal Calculator",
+    "relatedDescription": "Monthly deposits needed to reach a goal"
+  },
+  {
+    "file": "emergency-fund.html",
+    "cardTitle": "Emergency Fund Calculator",
+    "cardDescription": "How long savings last if your income stops, with or without temporary income, and 3 to 12 month targets.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><path d=\"m6.3 6.3 3.2 3.2m5 5 3.2 3.2m0-11.4-3.2 3.2m-5 5-3.2 3.2\"/></svg>",
+    "menuLabel": "Emergency Fund",
+    "category": "saving",
+    "zh": null,
+    "guides": [
+      "emergency-fund-how-much",
+      "emergency-fund-months-of-expenses"
+    ],
+    "relatedTitle": "Emergency Fund Calculator",
+    "relatedDescription": "How long savings last without income"
+  },
+  {
+    "file": "return.html",
+    "cardTitle": "Return Calculator",
+    "cardDescription": "Convert holding-period gains into annualized returns, then see how much a loss must recover to break even.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4v16h16\"/><path d=\"m7 14 4-4 3 3 5-6\"/><path d=\"M15 7h4v4\"/></svg>",
+    "menuLabel": "Return & Break-even",
+    "category": "saving",
+    "zh": "/tools/return.html",
+    "guides": [
+      "loss-recovery"
+    ],
+    "relatedTitle": "Return Calculator",
+    "relatedDescription": "Annualized return and break-even gain"
+  },
+  {
+    "file": "inflation.html",
+    "cardTitle": "Inflation Calculator",
+    "cardDescription": "Historical US CPI comparisons by year and future purchasing power with a constant inflation assumption, charts, and yearly details.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M5 16l5-4 4 2 5-9m-4 0h4v4\"/></svg>",
+    "menuLabel": "Inflation by Year",
+    "category": "saving",
+    "zh": null,
+    "guides": [
+      "inflation-by-year"
+    ],
+    "relatedTitle": "Inflation Calculator",
+    "relatedDescription": "Future costs and purchasing power"
+  },
+  {
+    "file": "salary-inflation.html",
+    "cardTitle": "Salary Inflation Calculator",
+    "cardDescription": "See what your salary was worth the year you were born, compare prices and household incomes, and download a personal result image.",
+    "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M5 16l5-4 4 2 5-9m-4 0h4v4\"/></svg>",
+    "menuLabel": "Salary Inflation",
+    "category": "saving",
+    "zh": null,
+    "guides": [
+      "is-200k-the-new-100k",
+      "inflation-since-2008"
+    ],
+    "relatedTitle": "Salary Inflation Calculator",
+    "relatedDescription": "Your pay in past-year dollars, with a result image to share"
+  }
+]

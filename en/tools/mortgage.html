@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Mortgage Calculator · Equal Payments and Equal Principal - Holdings Vista</title>
+<meta name="description" content="Free mortgage calculator: compare equal-payment and equal-principal schedules for monthly payment, total interest, and remaining balance by year.">
+<link rel="canonical" href="https://113688.xyz/en/tools/mortgage.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/mortgage.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/mortgage.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/mortgage.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/mortgage.html#app","name":"Mortgage Calculator","url":"https://113688.xyz/en/tools/mortgage.html","description":"Free mortgage calculator: compare equal-payment and equal-principal schedules for monthly payment, total interest, and remaining balance by year.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Mortgage Calculator","item":"https://113688.xyz/en/tools/mortgage.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/mortgage.html#faq","mainEntity":[{"@type":"Question","name":"Equal payments vs equal principal: which should I choose?","acceptedAnswer":{"@type":"Answer","text":"Equal payments keep the monthly payment fixed, which can make budgeting easier. Equal principal starts with higher payments that gradually decline, because the principal falls faster and total interest is usually lower. Compare the first payment and total interest against your cash-flow comfort."}},{"@type":"Question","name":"Fixed vs variable rate: what does this calculator assume?","acceptedAnswer":{"@type":"Answer","text":"This calculator assumes one fixed annual rate for the full term. For a variable-rate loan, rerun the calculator with different rate assumptions or split the loan into periods that match your expected rate changes."}},{"@type":"Question","name":"Are extra payments included?","acceptedAnswer":{"@type":"Answer","text":"No. Extra payments, refinancing, fees, insurance, taxes, and lender-specific charges are not included. To approximate an extra-payment scenario, use the new remaining balance, remaining term, and updated rate as a fresh loan input."}},{"@type":"Question","name":"Why may my lender's schedule differ by cents?","acceptedAnswer":{"@type":"Answer","text":"Lenders may round each payment, adjust the final payment, or calculate interest by exact day count. Those details can create small cent-level differences. Your lender's official amortization schedule is the binding reference."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mortgage Calculator · Equal Payments and Equal Principal">
+<meta property="og:description" content="Free mortgage calculator: compare equal-payment and equal-principal schedules for monthly payment, total interest, and remaining balance by year.">
+<meta property="og:url" content="https://113688.xyz/en/tools/mortgage.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mortgage Calculator · Equal Payments and Equal Principal">
+<meta name="twitter:description" content="Free mortgage calculator: compare equal-payment and equal-principal schedules for monthly payment, total interest, and remaining balance by year.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/mortgage.html" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Mortgage Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Mortgage <span>Calculator</span></h1>
+    <p class="guide-lead">Enter a loan amount, term, and annual rate to compare equal payments and equal principal schedules for monthly payments, total interest, and remaining balance.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Mortgage inputs">
+            <h2>Loan inputs</h2>
+            <label class="field"><span>Loan amount</span><div class="input-unit"><input name="loan" type="number" inputmode="decimal" min="0" step="10000" value="300000" required><em>$</em></div></label>
+            <label class="field"><span>Loan term<small>1-30 years</small></span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="30" required><em>years</em></div>
+                <input type="range" min="1" max="30" step="1" data-sync="years" aria-label="Adjust loan term"></label>
+            <label class="field"><span>Annual interest rate<small>Use the rate from your loan offer</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="6" required><em>%</em></div></label>
+            <fieldset class="seg"><legend>Repayment method</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="method" value="equal" checked><span>Equal payments (amortizing)</span></label>
+                    <label><input type="radio" name="method" value="principal"><span>Equal principal</span></label>
+                </div>
+            </fieldset>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Assumes monthly payments and monthly interest. Use the rate from your loan offer; this tool does not provide current market or lender rates.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>First monthly payment</small><b id="k-first">—</b><em id="k-first-note"></em></div>
+                <div class="kpi"><small>Total interest</small><b id="k-interest">—</b></div>
+                <div class="kpi"><small>Total repayment</small><b id="k-total">—</b><em id="k-months"></em></div>
+                <div class="kpi"><small>Interest comparison</small><b id="k-diff">—</b><em id="k-diff-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Remaining balance chart</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Equal payments</span><span><i style="background:#d19a4f"></i>Equal principal</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly details</summary>
+                <div class="table-wrap"><table><thead><tr><th>Year</th><th>Paid this year</th><th>Interest portion</th><th>Principal portion</th><th>Year-end balance</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>Both methods assume monthly interest. They differ in how the monthly payment is split between principal and interest.</p></div></div>
+        <div class="formula-card light">
+            <p class="formula-label">Equal payments: fixed monthly payment</p>
+            <code>M = P × i × (1 + i)ⁿ ÷ [(1 + i)ⁿ − 1]</code>
+        </div>
+        <div class="formula-card light">
+            <p class="formula-label">Equal principal: fixed principal repayment, interest based on remaining balance</p>
+            <code>Payment in month k = P ÷ n + [P − P ÷ n × (k − 1)] × i</code>
+        </div>
+        <ul>
+            <li><strong>P</strong>: loan amount; <strong>n</strong>: number of payments = loan term × 12; <strong>i</strong>: monthly rate = annual rate ÷ 12.</li>
+            <li><strong>M</strong>: fixed monthly payment under equal payments; <strong>k</strong>: payment month, starting at 1.</li>
+            <li>When the annual rate is 0, both methods pay P ÷ n each month and total interest is 0.</li>
+            <li>Total interest = total repayment − loan amount.</li>
+        </ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>A few useful notes about mortgage schedules.</p></div></div>
+        <details><summary>Equal payments vs equal principal: which should I choose?</summary><p>Equal payments keep the monthly payment fixed, which can make budgeting easier. Equal principal starts with higher payments that gradually decline, because the principal falls faster and total interest is usually lower. Compare the first payment and total interest against your cash-flow comfort.</p></details>
+        <details><summary>Fixed vs variable rate: what does this calculator assume?</summary><p>This calculator assumes one fixed annual rate for the full term. For a variable-rate loan, rerun the calculator with different rate assumptions or split the loan into periods that match your expected rate changes.</p></details>
+        <details><summary>Are extra payments included?</summary><p>No. Extra payments, refinancing, fees, insurance, taxes, and lender-specific charges are not included. To approximate an extra-payment scenario, use the new remaining balance, remaining term, and updated rate as a fresh loan input.</p></details>
+        <details><summary>Why may my lender's schedule differ by cents?</summary><p>Lenders may round each payment, adjust the final payment, or calculate interest by exact day count. Those details can create small cent-level differences. Your lender's official amortization schedule is the binding reference.</p></details>
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/15-vs-30-year-mortgage.html">15-Year vs. 30-Year Mortgage: Payment and Interest</a></li><li><a href="/en/learn/extra-mortgage-payment.html">How Much Does an Extra Mortgage Payment Save?</a></li><li><a href="/en/learn/biweekly-mortgage-payments.html">Biweekly vs. Monthly Mortgage Payments: What You Save</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html" aria-current="page">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    // Return monthly payments, remaining balances, and yearly summaries.
+    function schedule(loan, years, annualRate, method) {
+        const n = years * 12, i = annualRate / 100 / 12;
+        const pay = [], bal = [loan];
+        let b = loan, interest = 0;
+        const fixed = i === 0 ? loan / n : loan * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1);
+        for (let k = 1; k <= n; k++) {
+            const int = b * i;
+            const p = method === 'equal' ? fixed : loan / n + int;
+            const princ = p - int;
+            b = k === n ? 0 : Math.max(0, b - princ);
+            interest += int;
+            pay.push(p); bal.push(b);
+        }
+        const total = pay.reduce((a, c) => a + c, 0);
+        return { pay, bal, interest, total, n };
+    }
+
+    K.bind($('calc'), ({ loan, years, rate, method }) => {
+        const error = !(loan > 0) ? 'Enter a loan amount greater than 0.'
+            : !(years >= 1 && years <= 30) ? 'Loan term must be between 1 and 30 years.'
+            : !(rate >= 0 && rate <= 20) ? 'Annual interest rate must be between 0% and 20%.' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        years = Math.round(years);
+        const isEqual = method !== 'principal';
+        const eq = schedule(loan, years, rate, 'equal');
+        const pr = schedule(loan, years, rate, 'principal');
+        const cur = isEqual ? eq : pr, other = isEqual ? pr : eq;
+        const otherName = isEqual ? 'equal principal' : 'equal payments';
+
+        K.countTo($('k-first'), cur.pay[0], K.money);
+        $('k-first-note').textContent = isEqual ? 'Fixed monthly payment'
+            : `Final month ${K.money(cur.pay[cur.n - 1])}, decreases by ${K.money(cur.n > 1 ? cur.pay[0] - cur.pay[1] : 0)} each month`;
+        K.countTo($('k-interest'), cur.interest, K.money);
+        K.countTo($('k-total'), cur.total, K.money);
+        $('k-months').textContent = `${cur.n} payments`;
+        const diff = cur.interest - other.interest;
+        K.countTo($('k-diff'), diff, K.signedMoney);
+        $('k-diff').className = ''; // 利息差是成本，不用收益色
+        $('k-diff-note').textContent = Math.abs(diff) < 0.005 ? `Same interest as ${otherName}`
+            : `${diff > 0 ? 'More' : 'Less'} interest than ${otherName}: ${K.money(Math.abs(diff))}`;
+
+        const labels = ['Start'], a = [loan], b = [loan];
+        for (let y = 1; y <= years; y++) { labels.push('Year ' + y); a.push(eq.bal[y * 12]); b.push(pr.bal[y * 12]); }
+        K.chart($('chart'), { labels, series: [
+            { name: 'Equal payments', values: a, color: '#17664b' },
+            { name: 'Equal principal', values: b, color: '#d19a4f', area: false }
+        ] });
+
+        const rows = [];
+        for (let y = 1; y <= years; y++) {
+            const from = (y - 1) * 12, to = y * 12;
+            const paid = cur.pay.slice(from, to).reduce((s, v) => s + v, 0);
+            const princ = cur.bal[from] - cur.bal[to];
+            rows.push([`Year ${y}`, K.money(paid), K.money(paid - princ), K.money(princ), K.money(cur.bal[to])]);
+        }
+        K.table($('rows'), rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

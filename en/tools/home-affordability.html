@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Home Affordability Calculator: Max Price and Monthly Cost - Holdings Vista</title>
+<meta name="description" content="Estimate the maximum home price from your income, monthly debts, and down payment, using front-end and back-end debt ratio limits.">
+<link rel="canonical" href="https://113688.xyz/en/tools/home-affordability.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/home-affordability.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/home-affordability.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/home-affordability.html#app","name":"Home Affordability Calculator","url":"https://113688.xyz/en/tools/home-affordability.html","description":"Estimate the maximum home price from your income, monthly debts, and down payment, using front-end and back-end debt ratio limits.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Home Affordability Calculator","item":"https://113688.xyz/en/tools/home-affordability.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/home-affordability.html#faq","mainEntity":[{"@type":"Question","name":"What is the difference between the front-end and back-end limits?","acceptedAnswer":{"@type":"Answer","text":"The front-end limit caps housing costs alone as a share of gross monthly income. The back-end limit caps housing costs plus other monthly debt payments, such as car loans, student loans, and card minimums. The lower of the two sets the monthly housing budget. The Binding limit tile shows which one it is."}},{"@type":"Question","name":"Is the result the amount a lender will approve?","acceptedAnswer":{"@type":"Answer","text":"No. The result is arithmetic from the limits and costs you enter. Lenders use their own underwriting, which can differ in limits, credit history, reserves, and documentation. Use the result as a planning figure, and ask a lender for an approval amount."}},{"@type":"Question","name":"When does PMI apply?","acceptedAnswer":{"@type":"Answer","text":"PMI applies when the down payment is less than 20% of the home price. When it applies, the monthly PMI cost is part of the housing total, which lowers the maximum price. The calculator tests both cases and uses the one that matches its rule."}},{"@type":"Question","name":"Why can the maximum price stop at the 20% down point?","acceptedAnswer":{"@type":"Answer","text":"Above the 20% down level, PMI starts, which raises the monthly cost. A price just above that level can cost more than the budget even though the same price at exactly 20% down does not carry PMI. When no price with a loan fits, the calculator shows the 20% down price as the highest price the limits allow."}},{"@type":"Question","name":"Why does a higher rate lower the maximum price?","acceptedAnswer":{"@type":"Answer","text":"A higher rate raises the principal and interest on each dollar borrowed. With the same monthly budget, less of it is left for the home price. The chart shows this across rates from 4% to 9%."}},{"@type":"Question","name":"When is no loan needed?","acceptedAnswer":{"@type":"Answer","text":"If the budget supports a price that the down payment can cover in full, the result shows no loan. The price is the highest the budget can cover with no loan, and it can be lower than the down payment."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Home Affordability Calculator: Max Price and Monthly Cost">
+<meta property="og:description" content="Estimate the maximum home price from your income, monthly debts, and down payment, using front-end and back-end debt ratio limits.">
+<meta property="og:url" content="https://113688.xyz/en/tools/home-affordability.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Affordability Calculator: Max Price and Monthly Cost">
+<meta name="twitter:description" content="Estimate the maximum home price from your income, monthly debts, and down payment, using front-end and back-end debt ratio limits.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Home Affordability Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">How Much House <span>Can I Afford?</span></h1>
+    <p class="guide-lead">Find the highest home price that fits front-end and back-end debt ratio limits, with the monthly cost, the loan amount, and a rate chart.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Home affordability inputs">
+            <h2>Affordability inputs</h2>
+            <label class="field"><span>Annual gross income</span><div class="input-unit"><input name="inc" type="number" inputmode="decimal" min="0" step="any" value="110000" required><em>$</em></div></label>
+            <label class="field"><span>Monthly debt payments<small>Car, student loan, card minimums</small></span><div class="input-unit"><input name="debt" type="number" inputmode="decimal" min="0" step="any" value="500" required><em>$</em></div></label>
+            <label class="field"><span>Down payment</span><div class="input-unit"><input name="down" type="number" inputmode="decimal" min="0" step="any" value="70000" required><em>$</em></div></label>
+            <label class="field"><span>Mortgage rate<small>Annual, fixed</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="0" max="30" step="any" value="6.5" required><em>%</em></div></label>
+            <fieldset class="seg"><legend>Loan term</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="years" value="15"><span>15 years</span></label>
+                    <label><input type="radio" name="years" value="20"><span>20 years</span></label>
+                    <label><input type="radio" name="years" value="30" checked><span>30 years</span></label>
+                </div>
+            </fieldset>
+            <label class="field"><span>Property tax<small>Per year, % of price</small></span><div class="input-unit"><input name="tax" type="number" inputmode="decimal" min="0" max="10" step="any" value="1.1" required><em>%</em></div></label>
+            <label class="field"><span>Home insurance<small>Per year</small></span><div class="input-unit"><input name="ins" type="number" inputmode="decimal" min="0" step="any" value="1800" required><em>$</em></div></label>
+            <label class="field"><span>HOA dues<small>Per month</small></span><div class="input-unit"><input name="hoa" type="number" inputmode="decimal" min="0" step="any" value="0" required><em>$</em></div></label>
+            <label class="field"><span>PMI<small>Per year, % of loan; applies below 20% down</small></span><div class="input-unit"><input name="pmi" type="number" inputmode="decimal" min="0" max="5" step="any" value="0.5" required><em>%</em></div></label>
+            <label class="field"><span>Front-end limit<small>Housing, % of gross monthly income</small></span><div class="input-unit"><input name="front" type="number" inputmode="decimal" min="0" max="100" step="any" value="28" required><em>%</em></div></label>
+            <label class="field"><span>Back-end limit<small>Housing plus debts, % of gross monthly income</small></span><div class="input-unit"><input name="back" type="number" inputmode="decimal" min="0" max="100" step="any" value="36" required><em>%</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Limits are common lender guidelines, not an approval. Closing costs, maintenance, utilities, and other costs not entered here are excluded. Property tax and insurance vary by location.</p>
+            <noscript><p class="form-tip">Enable JavaScript to calculate. Calculations run locally in your browser.</p></noscript>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Max home price</small><b id="k-price">—</b><em id="k-price-note"></em></div>
+                <div class="kpi"><small>Loan amount</small><b id="k-loan">—</b><em id="k-loan-note"></em></div>
+                <div class="kpi"><small>Monthly housing cost</small><b id="k-housing">—</b><em id="k-housing-note"></em></div>
+                <div class="kpi"><small>Binding limit</small><b id="k-binding" class="kpi-text">—</b><em id="k-binding-note"></em></div>
+            </div>
+            <p class="form-tip" id="price-note" aria-live="polite" hidden></p>
+            <div class="table-card"><div class="table-wrap"><table aria-label="Monthly housing cost at the maximum price"><thead><tr><th scope="col">Monthly item</th><th scope="col">Amount</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi"><small>Comparison: max price at 31% / 43%</small><b id="s-price">—</b><em id="s-note"></em></div>
+                <div class="kpi"><small>Comparison: monthly housing</small><b id="s-housing">—</b><em id="s-housing-note"></em></div>
+            </div>
+            <p class="form-tip">The comparison repeats these inputs with a 31% front-end limit and a 43% back-end limit. It shows the same arithmetic at higher limits. It is not a recommendation.</p>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Max home price by mortgage rate</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Max home price</span></div></div>
+                <p class="form-tip">Each point keeps your other inputs and solves the same limits at that rate, from 4% to 9%.</p>
+                <div class="chart-host" id="chart"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>Solve for the highest price whose monthly cost fits both limits.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Budget, cost, and price</p><code>G = gross annual income ÷ 12<br>Front-end amount = front-end % × G<br>Back-end amount = back-end % × G − monthly debt payments<br>B = max housing budget = min(front-end amount, back-end amount); if B ≤ 0, no price fits<br>i = APR ÷ 100 ÷ 12; n = term in years × 12<br>m = i ÷ [1 − (1 + i)<sup>−n</sup>] (payment per $1 borrowed); if APR = 0, m = 1 ÷ n<br>t = property tax % ÷ 100 ÷ 12 (per $1 of price); I = insurance ÷ 12<br>p = PMI % ÷ 100 ÷ 12 (per $1 of loan)<br>D = down payment; L = P − D = loan at price P<br>Monthly cost at P = L × m + P × t + I + HOA + PMI<br>PMI = L × p when D &lt; 20% of P; otherwise 0<br>K = B − I − HOA (budget for principal, interest, tax, and PMI)<br>P1 (no PMI) = (K + D × m) ÷ (m + t)<br>P2 (PMI) = (K + D × (m + p)) ÷ (m + t + p)<br>If D &lt; P1 and P1 ≤ 5 × D (down payment at least 20%): price = P1<br>If P2 &gt; 5 × D (down payment under 20%): price = P2<br>If both apply: price = the higher one<br>If neither applies and P1 ≤ D: no loan; price = K ÷ t<br>Otherwise: price = 5 × D, the price at exactly 20% down</code></div>
+        <ul><li>Front-end and back-end limits are entered by you. The calculator applies only those limits. Lenders set their own limits and also review credit, reserves, and documents, which are not modeled.</li><li>The loan has a fixed rate, equal monthly payments over the full term, and monthly compounding.</li><li>Property tax, insurance, and HOA dues are fixed amounts for the solved price. Actual amounts vary by location and change over time.</li><li>Closing costs, maintenance, repairs, utilities, and other living costs are excluded.</li><li>The 31% / 43% comparison uses the same inputs with higher limits. It is not a recommendation.</li><li>The chart solves the maximum price at each rate from 4% to 9%, holding the other inputs fixed.</li><li>Calculations keep full precision. Displayed amounts are rounded to cents.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>What the limits mean and how to read the results.</p></div></div>
+        <details><summary>What is the difference between the front-end and back-end limits?</summary><p>The front-end limit caps housing costs alone as a share of gross monthly income. The back-end limit caps housing costs plus other monthly debt payments, such as car loans, student loans, and card minimums. The lower of the two sets the monthly housing budget. The Binding limit tile shows which one it is.</p></details>
+        <details><summary>Is the result the amount a lender will approve?</summary><p>No. The result is arithmetic from the limits and costs you enter. Lenders use their own underwriting, which can differ in limits, credit history, reserves, and documentation. Use the result as a planning figure, and ask a lender for an approval amount.</p></details>
+        <details><summary>When does PMI apply?</summary><p>PMI applies when the down payment is less than 20% of the home price. When it applies, the monthly PMI cost is part of the housing total, which lowers the maximum price. The calculator tests both cases and uses the one that matches its rule.</p></details>
+        <details><summary>Why can the maximum price stop at the 20% down point?</summary><p>Above the 20% down level, PMI starts, which raises the monthly cost. A price just above that level can cost more than the budget even though the same price at exactly 20% down does not carry PMI. When no price with a loan fits, the calculator shows the 20% down price as the highest price the limits allow.</p></details>
+        <details><summary>Why does a higher rate lower the maximum price?</summary><p>A higher rate raises the principal and interest on each dollar borrowed. With the same monthly budget, less of it is left for the home price. The chart shows this across rates from 4% to 9%.</p></details>
+        <details><summary>When is no loan needed?</summary><p>If the budget supports a price that the down payment can cover in full, the result shows no loan. The price is the highest the budget can cover with no loan, and it can be lower than the down payment.</p></details>
+    </section>
+
+<!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/save-for-down-payment.html">How Much to Save per Month for a Down Payment</a></li><li><a href="/en/learn/15-vs-30-year-mortgage.html">15-Year vs. 30-Year Mortgage: Payment and Interest</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html" aria-current="page">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script src="/en/tools/affordability-engine.js?v=20261009-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+    const RATES = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
+    const calc = inputs => window.AffordabilityCalc.calculate(inputs);
+    const pct = value => (value * 100).toFixed(1) + '%';
+
+    K.bind($('calc'), values => {
+        const inputs = {
+            income: values.inc, debts: values.debt, down: values.down, rate: values.rate, years: Number(values.years),
+            tax: values.tax, ins: values.ins, hoa: values.hoa, pmi: values.pmi, front: values.front, back: values.back
+        };
+        let result, curve;
+        try {
+            result = calc(inputs);
+            curve = RATES.map(rate => calc({ ...inputs, rate }).price);
+        } catch (error) {
+            $('form-error').textContent = error.message;
+            return;
+        }
+        $('form-error').textContent = '';
+
+        const dollars = v => '$' + Math.round(v).toLocaleString('en-US');
+        K.countTo($('k-price'), result.price, dollars);
+        $('k-price-note').textContent = 'Down payment ' + pct(result.downPct) + ' of price';
+        K.countTo($('k-loan'), result.loan, dollars);
+        $('k-loan-note').textContent = result.loan > 0 ? 'After ' + K.money(result.downPayment) + ' down' : 'No loan needed';
+        K.countTo($('k-housing'), result.monthly.total, K.money);
+        $('k-housing-note').textContent = 'Limit ' + K.money(result.maxHousing) + ' per month';
+        $('k-binding').textContent = result.binding === 'front' ? 'Front-end ' + inputs.front + '%' : 'Back-end ' + inputs.back + '%';
+        $('k-binding-note').textContent = 'Front-end ' + K.money(result.frontAmount) + ' · back-end ' + K.money(result.backAmount);
+
+        const note = $('price-note');
+        const message = result.regime === 'cash'
+            ? 'Your down payment covers the full price under these limits, so no loan is needed. The budget sets the price below your down payment.'
+            : result.regime === 'boundary'
+                ? 'This is the 20% down price. Above it, PMI would push the monthly cost over the limit, so this is the highest price the limits allow.'
+                : '';
+        note.hidden = !message;
+        note.textContent = message;
+
+        K.table($('rows'), [
+            ['Principal and interest', K.money(result.monthly.principalInterest)],
+            ['Property tax', K.money(result.monthly.propertyTax)],
+            ['Home insurance', K.money(result.monthly.insurance)],
+            ['HOA', K.money(result.monthly.hoa)],
+            ['PMI', K.money(result.monthly.pmi)],
+            ['Total monthly housing cost', K.money(result.monthly.total)]
+        ]);
+
+        let stretch = null;
+        try { stretch = calc({ ...inputs, front: 31, back: 43 }); } catch (error) { stretch = null; }
+        if (stretch) {
+            K.countTo($('s-price'), stretch.price, dollars);
+            $('s-note').textContent = 'Loan ' + K.money(stretch.loan) + ' · not a recommendation';
+            K.countTo($('s-housing'), stretch.monthly.total, K.money);
+            $('s-housing-note').textContent = stretch.binding === 'front' ? 'Front-end 31% binds' : 'Back-end 43% binds';
+        } else {
+            $('s-price').textContent = '—';
+            $('s-note').textContent = 'No housing budget at 31% / 43%';
+            $('s-housing').textContent = '—';
+            $('s-housing-note').textContent = '';
+        }
+
+        K.chart($('chart'), { labels: RATES.map(rate => rate.toFixed(1) + '%'), series: [
+            { name: 'Max home price', values: curve, color: '#17664b' }
+        ] });
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

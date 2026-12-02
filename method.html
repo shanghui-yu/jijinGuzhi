@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>使用指南与估值偏差计算方法 · 持仓视界</title>
+<meta name="description" content="持仓视界使用指南：基金查询、持仓记录、分组备份的操作步骤，以及估值偏差率与平均绝对偏差的计算方法、偏差成因、数据来源与更新时间。">
+<link rel="canonical" href="https://113688.xyz/method.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+</head><body class="guide-page">
+<a class="skip-link" href="#guide-content">跳至正文</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a href="/tools/">理财工具</a><a href="/learn/">理财知识</a><a class="active" href="/method.html" aria-current="page">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/zh/#fund-search">返回工具箱 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="guide-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="guide-eyebrow">USER GUIDE / 使用指南</p>
+    <h1 id="guide-title">使用指南与<span>估值偏差计算方法</span></h1>
+    <p class="guide-lead">四步用好基金工具箱，并了解盘中估值与官方净值之间的偏差是怎么算出来的。</p>
+    <p class="guide-updated">更新日期：2026 年 9 月 30 日</p>
+    <nav class="guide-toc" aria-label="本页目录">
+        <a href="#start">四步上手</a><a href="#formula">偏差算法</a><a href="#reasons">偏差成因</a><a href="#timeline">更新时间</a><a href="#sources">数据来源</a>
+    </nav>
+</section>
+
+<main class="guide-main" id="guide-content">
+    <section class="guide-section" id="start" aria-labelledby="start-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="start-title">四步上手</h2><p>无需注册，打开首页即可使用；持仓数据只保存在你的浏览器里。</p></div></div>
+        <ol class="step-grid">
+            <li class="step-card">
+                <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span>
+                <h3>查询基金</h3>
+                <p>在首页搜索框输入 6 位基金代码，或点击常用基金标签。详情页包含<strong>净值走势</strong>、<strong>估值复盘</strong>、<strong>重仓贡献</strong>三个标签。</p>
+            </li>
+            <li class="step-card">
+                <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M12 9v7m-3.5-3.5h7"/></svg></span>
+                <h3>记录持仓</h3>
+                <p>点击「添加基金」，填写<strong>总投入</strong>；累计收益与累计收益率任填一个，另一个自动换算。盘中按昨日净值计入今日涨跌，官方净值公布后改按官方净值计算。</p>
+            </li>
+            <li class="step-card">
+                <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 15 2 2 3-4"/></svg></span>
+                <h3>分组与备份</h3>
+                <p>用「管理分组」把基金归类，每只基金属于一个分组。「导入 / 导出」生成完整 JSON 备份，换设备或清理浏览器前记得先导出。</p>
+            </li>
+            <li class="step-card">
+                <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17"/><path d="m7 15 4-5 4 3 5-7"/></svg></span>
+                <h3>复盘偏差</h3>
+                <p>交易时段页面收到的估值会按日留存。当晚官方净值公布后，在「估值复盘」中按净值日期自动配对，显示每天的偏差与平均绝对偏差。</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="guide-section" id="formula" aria-labelledby="formula-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="formula-title">估值偏差算法</h2><p>偏差率衡量盘中估值与同一净值日期的官方单位净值的吻合程度。</p></div></div>
+        <div class="formula-card">
+            <p class="formula-label">偏差率 (%)</p>
+            <p class="formula-main"><span class="f-est">盘中预估净值</span><span class="f-op">−</span><span class="f-off">同日官方单位净值</span><span class="f-op">÷</span><span class="f-off">同日官方单位净值</span><span class="f-op">×</span><span>100%</span></p>
+        </div>
+        <div class="example-grid">
+            <article class="example-card">
+                <h3>单日偏差示例</h3>
+                <div class="calc-row">
+                    <div class="calc-box est"><small>预估净值</small><b>1.0200</b></div>
+                    <span class="calc-op">vs</span>
+                    <div class="calc-box off"><small>正式净值</small><b>1.0000</b></div>
+                    <span class="calc-op">=</span>
+                    <div class="calc-box result"><small>偏差率</small><b>+2.00%</b></div>
+                </div>
+            </article>
+            <article class="example-card">
+                <h3>平均绝对偏差（MAE）</h3>
+                <div class="calc-row">
+                    <div class="calc-box"><small>第 1 天</small><b>+2.00%</b></div>
+                    <div class="calc-box"><small>第 2 天</small><b>−1.00%</b></div>
+                    <span class="calc-op">→</span>
+                    <div class="calc-box result"><small>(2.00 + 1.00) ÷ 2</small><b>1.50%</b></div>
+                </div>
+            </article>
+        </div>
+        <p class="guide-note">MAE 是统计周期内每次配对偏差绝对值的算术平均，反映当前已配对样本的偏差大小，不代表未来精度。样本数与采样时点会影响结果。</p>
+        <div class="rule-list">
+            <p><strong>配对口径</strong>按净值日期配对当前浏览器保留的当日最新有效估值和正式净值。每天保留最后收到的一笔估值，不保证是收盘估值。</p>
+            <p><strong>缺失处理</strong>未取得同日正式净值时显示待配对，不把缺失值当成零；没有实际采样的历史日期不补造估值。</p>
+        </div>
+    </section>
+
+    <section class="guide-section" id="reasons" aria-labelledby="reasons-title">
+        <div class="section-head"><span class="section-no">03</span><div><h2 id="reasons-title">偏差从哪里来</h2><p>盘中估值是模型测算，真实净值以基金公司当晚公布的官方份额净值为准。</p></div></div>
+        <div class="reason-grid">
+            <article class="reason-card"><span class="reason-tag">持仓时滞</span><h3>季度持仓披露滞后</h3><p>前十大重仓股只在定期报告中披露。基金经理在季中调仓后，实际持仓与披露持仓不一致。</p></article>
+            <article class="reason-card"><span class="reason-tag">现金仓位</span><h3>现金平抑波动</h3><p>偏股型基金通常保有一定现金应对申购赎回，市场单边大涨或大跌时，现金会让净值波动小于估算。</p></article>
+            <article class="reason-card"><span class="reason-tag">隐形持仓</span><h3>未披露仓位与停牌</h3><p>前十大以外的持仓、成分股停牌估值调整、分红除权等事件，会让模型估算与最终净值产生差异。</p></article>
+            <article class="reason-card"><span class="reason-tag">跨境时差</span><h3>QDII 汇率与时区</h3><p>港股、美股与跨境 ETF 存在交易时差和人民币汇率中间价折算波动，盘中估值通常按前一日数据测算。</p></article>
+        </div>
+    </section>
+
+    <section class="guide-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-head"><span class="section-no">04</span><div><h2 id="timeline-title">一个交易日的数据节奏</h2><p>估值与净值的更新时段不同，复盘配对通常在当晚完成。</p></div></div>
+        <div class="day-track" role="img" aria-label="交易日时间轴：09:30 至 11:30、13:00 至 15:00 为盘中估值时段，19:00 至 23:30 官方净值陆续公布">
+            <div class="track-bar">
+                <span class="track-seg est" style="left:3.33%;width:13.34%"></span>
+                <span class="track-seg est" style="left:26.67%;width:13.33%"></span>
+                <span class="track-seg off" style="left:66.67%;width:30%"></span>
+            </div>
+            <div class="track-ticks"><span style="left:3.33%">09:30</span><span style="left:16.67%">11:30</span><span style="left:26.67%">13:00</span><span style="left:40%">15:00</span><span style="left:66.67%">19:00</span><span style="left:96.67%">23:30</span></div>
+        </div>
+        <div class="track-legend">
+            <p><i class="dot est"></i><strong>盘中估值</strong>交易日 09:30–11:30、13:00–15:00 动态计算，页面每分钟保留一个观测点。</p>
+            <p><i class="dot off"></i><strong>官方净值</strong>基金公司与托管行清算后，于交易日 19:00–23:30 陆续发布。</p>
+        </div>
+    </section>
+
+    <section class="guide-section" id="sources" aria-labelledby="sources-title">
+        <div class="section-head"><span class="section-no">05</span><div><h2 id="sources-title">数据来源与限制</h2><p>本站不是基金公司或交易平台，数据均来自公开市场接口。</p></div></div>
+        <div class="source-table">
+            <div class="source-row"><span>正式净值 · 历史净值 · 资产配置与披露持仓</span><b>东方财富</b></div>
+            <div class="source-row"><span>A股 / 港股 / 美股 · ETF IOPV · 历史日线</span><b>腾讯财经<small>用于分类型实时穿透估值与 30 日回归校准</small></b></div>
+            <div class="source-row"><span>外部盘中估值对照 · A股行情兜底</span><b>新浪财经 · 天天基金<small>与穿透模型交叉校验，异常偏离源自动熔断</small></b></div>
+        </div>
+        <p class="guide-note">本站采用分类型穿透与回归校准模型：ETF 联接基金优先追踪目标 ETF 实时参考净值（IOPV）与仓位比例；指数基金按标的指数与股票仓位映射；主动型与沪港深/QDII 基金按 A/港/美前十大重仓实时行情与资产配置仓位加权估算，并结合近 30 个交易日历史净值进行岭回归校准及季中调仓漂移监测。上游行情可能延迟或缺失，盘中估值仅供参考，实际收益以官方公布净值为准。</p>
+    </section>
+
+    <section class="guide-cta">
+        <div><h2>从一只基金开始</h2><p>输入代码，看看它今天的估值和历史偏差。</p></div>
+        <a class="cta-btn" href="/zh/#fund-search">去查询基金 →</a>
+    </section>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">投资有风险，估值仅供参考。</p>
+</footer>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

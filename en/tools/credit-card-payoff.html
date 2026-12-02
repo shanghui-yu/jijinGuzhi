@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Credit Card Payoff Calculator with Extra Payments - Holdings Vista</title>
+<meta name="description" content="Calculate credit card payoff time and interest with your monthly payment, compare a common minimum-payment rule, and find the payment needed for your target date.">
+<link rel="canonical" href="https://113688.xyz/en/tools/credit-card-payoff.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/credit-card-payoff.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/credit-card-payoff.html#app","name":"Credit Card Payoff Calculator","url":"https://113688.xyz/en/tools/credit-card-payoff.html","description":"Calculate credit card payoff time and interest with your monthly payment, compare a common minimum-payment rule, and find the payment needed for your target date.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Credit Card Payoff Calculator","item":"https://113688.xyz/en/tools/credit-card-payoff.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/credit-card-payoff.html#faq","mainEntity":[{"@type":"Question","name":"How do extra payments help?","acceptedAnswer":{"@type":"Answer","text":"A larger payment reduces principal sooner, so later months accrue interest on a smaller balance. Enter the total monthly amount you plan to pay, including any extra above the minimum."}},{"@type":"Question","name":"Does every card use this minimum-payment rule?","acceptedAnswer":{"@type":"Answer","text":"No. A percent of the opening balance plus interest, subject to a dollar floor, is a common pattern. Issuers can calculate minimums differently; check your statement."}},{"@type":"Question","name":"What if my payment does not cover interest?","acceptedAnswer":{"@type":"Answer","text":"The calculator shows an error and stops. A payment equal to monthly interest leaves the principal unchanged; a smaller payment lets debt grow."}},{"@type":"Question","name":"Are new purchases or changing APRs included?","acceptedAnswer":{"@type":"Answer","text":"No. This model assumes a constant APR and no new charges, fees, or missed payments. For a fixed-term loan, try the Loan Payoff Calculator."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Credit Card Payoff Calculator with Extra Payments">
+<meta property="og:description" content="Calculate credit card payoff time and interest with your monthly payment, compare a common minimum-payment rule, and find the payment needed for your target date.">
+<meta property="og:url" content="https://113688.xyz/en/tools/credit-card-payoff.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Credit Card Payoff Calculator with Extra Payments">
+<meta name="twitter:description" content="Calculate credit card payoff time and interest with your monthly payment, compare a common minimum-payment rule, and find the payment needed for your target date.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Credit Card Payoff Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Credit Card Payoff <span>Calculator</span></h1>
+    <p class="guide-lead">See how paying above the minimum changes your debt-free date and interest, and find a monthly payment for your target timeline.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Credit Card Payoff Calculator inputs">
+            <h2>Credit card payoff inputs</h2>
+            <label class="field"><span>Credit card balance</span><div class="input-unit"><input name="balance" type="number" inputmode="decimal" min="0" step="any" value="6000" required><em>$</em></div></label>
+            <label class="field"><span>Annual interest rate (APR)</span><div class="input-unit"><input name="apr" type="number" inputmode="decimal" min="0" max="60" step="any" value="22" required><em>%</em></div></label>
+            <label class="field"><span>Your monthly payment</span><div class="input-unit"><input name="payment" type="number" inputmode="decimal" min="0" step="any" value="200" required><em>$</em></div></label>
+            <label class="field"><span>Target payoff time</span><div class="input-unit"><input name="months" type="number" inputmode="numeric" min="1" max="360" step="1" value="24" required><em>months</em></div></label>
+            <label class="field"><span>Minimum: percent of balance<small>Plus interest</small></span><div class="input-unit"><input name="minpct" type="number" inputmode="decimal" min="0" max="10" step="any" value="1" required><em>%</em></div></label>
+            <label class="field"><span>Minimum payment floor</span><div class="input-unit"><input name="minfloor" type="number" inputmode="decimal" min="0" step="any" value="35" required><em>$</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Minimum-payment formulas vary by issuer. This is a common pattern; check your statement. APR stays constant, with no new charges, fees, or missed payments. Results are educational estimates, not financial advice.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Time with your payment</small><b id="k-time" class="kpi-text">—</b><em id="k-time-note"></em></div>
+                <div class="kpi"><small>Total interest with your payment</small><b id="k-interest">—</b><em id="k-interest-note"></em></div>
+                <div class="kpi"><small id="k-target-label">Payment to be debt-free in 24 months</small><b id="k-target">—</b><em id="k-target-note"></em></div>
+                <div class="kpi"><small>Time with minimum payments</small><b id="k-min-time" class="kpi-text">—</b><em id="k-min-note"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Credit card balance by month</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Your payment</span><span><i style="background:#d19a4f"></i>Minimum payment</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly details with your payment</summary>
+                <div class="table-wrap"><table><thead><tr><th>Year</th><th>Paid that year</th><th>Interest that year</th><th>End balance</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+            <p class="form-tip" id="schedule-note"></p>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>Monthly interest accrues before the payment reduces your balance.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Monthly payments and a target payoff date</p><code>i = APR ÷ 12, with APR as a decimal<br>Interest = balance × i<br>Payment = min(your payment, balance + interest)<br>Next balance = balance + interest − payment<br>Minimum payment = min(balance + interest, max(floor, interest + minimum percent × balance))<br>Target payment P = B × i ÷ [1 − (1 + i)^(−N)]; if i = 0, P = B ÷ N<br>Target total interest = P × N − B</code></div>
+        <ul><li>B is your starting balance and N the target number of months. Calculations retain full precision; displayed amounts are rounded to cents. The final payment is capped at the balance plus interest.</li><li>Your fixed payment must exceed the first month’s interest so the balance can decline. The minimum scenario recalculates its payment from each month’s opening balance.</li><li>The minimum scenario stops at payoff or 1,200 months. “100+ years” means debt remains at that limit, and its interest total covers only the modeled 1,200 months.</li><li>The chart and yearly table show up to 1,200 months, including a partial final year. If your fixed-payment payoff takes longer, its full payoff time and total interest use the same fixed-payment formula beyond the displayed schedule.</li><li>Actual issuers may use daily interest, different minimum formulas, or fees. Check your statement for the terms that apply to you.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>Understand the assumptions before using the results.</p></div></div>
+        <details><summary>How do extra payments help?</summary><p>A larger payment reduces principal sooner, so later months accrue interest on a smaller balance. Enter the total monthly amount you plan to pay, including any extra above the minimum.</p></details>
+        <details><summary>Does every card use this minimum-payment rule?</summary><p>No. A percent of the opening balance plus interest, subject to a dollar floor, is a common pattern. Issuers can calculate minimums differently; check your statement.</p></details>
+        <details><summary>What if my payment does not cover interest?</summary><p>The calculator shows an error and stops. A payment equal to monthly interest leaves the principal unchanged; a smaller payment lets debt grow.</p></details>
+        <details><summary>Are new purchases or changing APRs included?</summary><p>No. This model assumes a constant APR and no new charges, fees, or missed payments. For a fixed-term loan, try the <a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a>.</p></details>
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/credit-card-minimum-payment.html">How Long to Pay Off a Credit Card with Minimum Payments?</a></li><li><a href="/en/learn/pay-off-10000-credit-card-2500-month.html">Pay Off $10,000 of Credit Card Debt at $2,500 a Month</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html" aria-current="page">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not financial advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+    const duration = months => `${Math.floor(months / 12)} yr ${months % 12} mo`;
+
+    function schedule(balance, i, payment, minpct, minfloor) {
+        const balances = [balance], paid = [], interests = [];
+        let totalInterest = 0;
+        for (let m = 1; m <= 1200 && balance > 0; m++) {
+            const interest = balance * i;
+            const pay = Math.min(balance + interest, payment === null ? Math.max(minfloor, interest + minpct * balance) : payment);
+            balance = Math.max(0, balance + interest - pay);
+            totalInterest += interest;
+            balances.push(balance); paid.push(pay); interests.push(interest);
+        }
+        return { balances, paid, interests, totalInterest, months: paid.length, remaining: balance };
+    }
+
+    K.bind($('calc'), ({ balance, apr, payment, months, minpct, minfloor }) => {
+        const error = ![balance, apr, payment, months, minpct, minfloor].every(Number.isFinite) ? 'Enter a finite number in every field.'
+            : !(balance > 0) ? 'Balance must be greater than 0.'
+            : !(apr >= 0 && apr <= 60) ? 'APR must be between 0% and 60%.'
+            : !(payment > 0) ? 'Monthly payment must be greater than 0.'
+            : !(Number.isInteger(months) && months >= 1 && months <= 360) ? 'Target months must be a whole number from 1 to 360.'
+            : !(minpct >= 0 && minpct <= 10) ? 'Minimum percent must be between 0% and 10%.'
+            : minfloor < 0 ? 'Minimum payment floor cannot be negative.' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        const i = apr / 100 / 12, firstInterest = balance * i;
+        if (payment <= firstInterest) { $('form-error').textContent = 'Your payment does not cover the monthly interest of ' + K.money(firstInterest) + '.'; return; }
+        const yours = schedule(balance, i, payment, minpct / 100, minfloor);
+        const minimum = schedule(balance, i, null, minpct / 100, minfloor);
+        if (yours.remaining > 0) {
+            const left = yours.remaining;
+            const extraMonths = Math.ceil(i === 0 ? left / payment : -Math.log1p(-left * i / payment) / Math.log1p(i));
+            const k = extraMonths - 1;
+            const lastBalance = i === 0 ? left - payment * k : left * Math.exp(k * Math.log1p(i)) - payment * Math.expm1(k * Math.log1p(i)) / i;
+            const lastPayment = Math.min(payment, Math.max(0, lastBalance * (1 + i)));
+            yours.months += extraMonths;
+            yours.totalInterest += payment * k + lastPayment - left;
+        }
+        const targetPayment = i === 0 ? balance / months : balance * i / -Math.expm1(-months * Math.log1p(i));
+        const targetInterest = targetPayment * months - balance;
+        if (![yours.months, yours.totalInterest, minimum.totalInterest, targetPayment, targetInterest, ...yours.balances, ...minimum.balances].every(Number.isFinite)) { $('form-error').textContent = 'These amounts are too large to calculate. Enter smaller amounts.'; return; }
+        $('k-time').textContent = duration(yours.months);
+        $('k-time-note').textContent = yours.months + ' monthly payments, including the final partial payment';
+        K.countTo($('k-interest'), yours.totalInterest, K.money);
+        $('k-interest-note').textContent = 'First-month interest: ' + K.money(firstInterest);
+        $('k-target-label').textContent = 'Payment to be debt-free in ' + months + ' months';
+        K.countTo($('k-target'), targetPayment, K.money);
+        $('k-target-note').textContent = 'Total interest: ' + K.money(targetInterest);
+        $('k-min-time').textContent = minimum.remaining > 0 ? '100+ years' : duration(minimum.months);
+        $('k-min-note').textContent = (minimum.remaining > 0 ? 'Interest over 100 years: ' : 'Total interest: ') + K.money(minimum.totalInterest);
+        const horizon = Math.min(1200, Math.max(yours.months, minimum.months)), labels = [], a = [], b = [], rows = [];
+        for (let m = 0; m <= horizon; m++) {
+            labels.push(m === 0 ? 'Start' : duration(m));
+            a.push(yours.balances[m] || 0); b.push(minimum.balances[m] || 0);
+        }
+        for (let y = 1; y <= Math.ceil(yours.paid.length / 12); y++) {
+            const start = (y - 1) * 12, end = Math.min(y * 12, yours.paid.length);
+            rows.push([y, K.money(yours.paid.slice(start, end).reduce((s, v) => s + v, 0)), K.money(yours.interests.slice(start, end).reduce((s, v) => s + v, 0)), K.money(yours.balances[end])]);
+        }
+        $('schedule-note').textContent = yours.months > 1200 ? 'Chart and yearly details show the first 100 years. Your payoff time and total interest cover the complete fixed-payment schedule.' : 'Yearly details include the final partial year. Balances stay at zero after payoff.';
+        K.chart($('chart'), { labels, series: [
+            { name: 'Your payment', values: a, color: '#17664b' },
+            { name: 'Minimum payment', values: b, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

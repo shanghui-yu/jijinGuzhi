@@ -1,0 +1,398 @@
+/* =========================================================
+ * 持仓视界 P1 样式（OCR 截图导入 · 盘中/收盘日报卡 · 20:30 净值对账）
+ * 严格对齐 toolsite.css 浅色纸感 + 深林绿高对比配色（WCAG AA >= 4.5:1）
+ * ========================================================= */
+
+/* ---------- 20:30 晚间净值揭晓对账条 ---------- */
+.evening-reveal-panel {
+    margin: 0;
+    border: 1px solid #e6d8b5;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid #e6d8b5;
+    background: #fffdf7;
+    overflow: hidden;
+}
+.evening-reveal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 18px;
+    flex-wrap: wrap;
+}
+.evening-reveal-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+    flex: 1 1 360px;
+}
+.evening-phase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font: 700 11.5px var(--cjk);
+    background: #fef3d6;
+    color: #8a5a08;
+    border: 1px solid #ebd29a;
+    white-space: nowrap;
+}
+.evening-phase-pill.reconciled {
+    background: #e8f5ee;
+    color: #125d42;
+    border-color: #bde0ce;
+}
+.evening-reveal-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.evening-reveal-copy strong {
+    font: 600 13px/1.4 var(--cjk);
+    color: var(--text, #172b25);
+}
+.evening-reveal-copy small {
+    font: 500 11.5px/1.4 var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.evening-reveal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.evening-reveal-drawer {
+    border-top: 1px solid var(--border);
+    padding: 12px 18px 14px;
+    background: #f8faf6;
+}
+.evening-reveal-summary {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font: 500 12px var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.evening-reveal-summary b {
+    color: var(--text, #172b25);
+}
+.evening-reveal-empty-note {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-secondary, #52645c);
+    font: 500 12px/1.6 var(--cjk);
+}
+.evening-prev-day-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-strong, #c8d2c7);
+}
+.evening-prev-day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font: 700 12.5px var(--cjk);
+    color: var(--text, #172b25);
+}
+.evening-prev-day-head small {
+    font: 500 11.5px var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.evening-reveal-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+}
+.evening-reveal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 500 12px var(--cjk);
+    color: var(--text, #172b25);
+}
+.evening-reveal-table th,
+.evening-reveal-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border-light, #eef1ea);
+    text-align: left;
+    white-space: nowrap;
+}
+.evening-reveal-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.evening-reveal-table th {
+    font: 600 11px var(--cjk);
+    background: #f5f7f3;
+    color: var(--text-secondary, #52645c);
+}
+.evening-reveal-table th.right,
+.evening-reveal-table td.right {
+    text-align: right;
+    font-family: var(--mono);
+}
+.reveal-origin-tag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font: 500 10.5px var(--cjk);
+    color: #3c5449;
+    background: #eef3ee;
+    border: 1px solid #d5e0d6;
+}
+
+/* ---------- 入口微按钮 ---------- */
+.summary-card-cta {
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--primary, #17664b);
+    font: 600 12px var(--cjk);
+    cursor: pointer;
+    text-align: left;
+}
+.summary-card-cta:hover {
+    text-decoration: underline;
+}
+.form-ocr-tip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef9ec;
+    border: 1px solid #ead7a7;
+    font: 500 12px/1.4 var(--cjk);
+    color: #5b4417;
+    flex-wrap: wrap;
+}
+
+/* ---------- 本机 OCR 截图导入弹窗 ---------- */
+.ocr-modal {
+    max-width: 820px;
+    width: min(94vw, 820px);
+}
+.ocr-privacy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    background: #e8f5ee;
+    border: 1px solid #bde0ce;
+    color: #125d42;
+    font: 600 12px var(--cjk);
+}
+.ocr-dropzone {
+    border: 1.5px dashed #9ec2ae;
+    border-radius: 14px;
+    padding: 24px 18px;
+    text-align: center;
+    background: #f9fbf8;
+    transition: border-color 0.2s, background 0.2s;
+}
+.ocr-dropzone.dragover {
+    border-color: var(--primary, #17664b);
+    background: #ebf5ef;
+}
+.ocr-dropzone p {
+    margin: 6px 0 14px;
+    font: 500 12.5px/1.6 var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.ocr-dropzone-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.ocr-progress-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f5f7f3;
+    border: 1px solid var(--border);
+}
+.ocr-progress-head {
+    display: flex;
+    justify-content: space-between;
+    font: 600 12px var(--cjk);
+    color: var(--text, #172b25);
+    margin-bottom: 6px;
+}
+.ocr-progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: #dfe5dc;
+    overflow: hidden;
+}
+.ocr-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #17664b, #238a66);
+    transition: width 0.2s ease;
+}
+.ocr-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 14px 0 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f5f7f3;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+    font: 500 12px var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.ocr-mode-radios {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.ocr-mode-radios label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--text, #172b25);
+}
+.ocr-preview-wrap {
+    max-height: 330px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+}
+.ocr-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 500 12.5px var(--cjk);
+    color: var(--text, #172b25);
+}
+.ocr-preview-table th,
+.ocr-preview-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-light, #eef1ea);
+    vertical-align: middle;
+}
+.ocr-preview-table th {
+    position: sticky;
+    top: 0;
+    background: #f5f7f3;
+    font: 600 11.5px var(--cjk);
+    color: var(--text-secondary, #52645c);
+    text-align: left;
+    z-index: 1;
+}
+.ocr-input-sm {
+    width: 82px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong, #c8d2c7);
+    background: #fff;
+    color: var(--text, #172b25);
+    font: 600 12.5px var(--mono);
+}
+.ocr-input-num {
+    width: 92px;
+    text-align: right;
+}
+.ocr-candidate-select {
+    margin-top: 4px;
+    width: 100%;
+    max-width: 230px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong, #c8d2c7);
+    background: #fff;
+    color: var(--text, #172b25);
+    font: 500 11.5px var(--cjk);
+}
+.ocr-conf-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font: 600 10.5px var(--cjk);
+    margin-left: 4px;
+}
+.ocr-conf-tag.high { background: #e8f5ee; color: #125d42; }
+.ocr-conf-tag.medium { background: #fef3d6; color: #8a5a08; }
+.ocr-conf-tag.low { background: #fdebec; color: #a82834; }
+.ocr-dup-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font: 600 10.5px var(--cjk);
+    background: #eef2ee;
+    color: #3c5449;
+    margin-left: 4px;
+}
+
+/* ---------- 盘中快报 / 收盘日报卡 / 净值对账分享卡弹窗 ---------- */
+.report-card-modal {
+    max-width: 820px;
+    width: min(94vw, 820px);
+}
+.report-card-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+@media (max-width: 740px) {
+    .report-card-layout {
+        grid-template-columns: 1fr;
+    }
+}
+.report-card-canvas-wrap {
+    padding: 10px;
+    border-radius: 16px;
+    background: #f2f5f0;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+.report-card-canvas {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto;
+}
+.report-card-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.report-card-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.report-text-preview {
+    width: 100%;
+    min-height: 180px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8faf6;
+    color: var(--text, #172b25);
+    font: 500 12px/1.6 var(--cjk);
+    resize: vertical;
+}

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Sequence of Returns Risk Example: Same Average Return, Different Results</title>
+<meta name="description" content="See how reversing the same returns changes retirement withdrawals, with a 30-year example, full annual balances, and a constant-return comparison.">
+<link rel="canonical" href="https://113688.xyz/en/learn/sequence-of-returns-risk.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/learn/sequence-of-returns-risk.html">
+<link rel="alternate" type="application/atom+xml" title="Holdings Vista Learn" href="https://113688.xyz/en/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Sequence of Returns Risk: Same Returns, Opposite Order","datePublished":"2026-11-13","dateModified":"2026-11-13","inLanguage":"en","author":{"@type":"Person","name":"Xiaohui","url":"https://113688.xyz/en/about.html"},"publisher":{"@type":"Organization","name":"Holdings Vista"},"mainEntityOfPage":"https://113688.xyz/en/learn/sequence-of-returns-risk.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://113688.xyz/en/learn/sequence-of-returns-risk.html#faq","mainEntity":[{"@type":"Question","name":"What is sequence-of-returns risk?","acceptedAnswer":{"@type":"Answer","text":"It is the risk that gains and losses arrive in an unfavorable order while money enters or leaves an investment account. During retirement withdrawals, early losses can leave too little invested to benefit fully from later gains, even when the average return looks adequate."}},{"@type":"Question","name":"Does return order matter while I am still saving?","acceptedAnswer":{"@type":"Answer","text":"Yes, when regular contributions are being added. Early losses can let later contributions buy more units at lower prices, and later gains then apply to money added along the way. A weaker market early and stronger returns later can therefore be more favorable, the opposite of the pattern shown here for withdrawals. The outcome depends on contribution timing. For an untouched lump sum, reversing the same returns does not change the ending balance."}},{"@type":"Question","name":"Does the average return tell me how long money will last?","acceptedAnswer":{"@type":"Answer","text":"No. The withdrawal amount, spending increases, return order, and cash-flow timing also matter. In this hypothetical example, both reversed sequences have the same arithmetic mean and CAGR, but only the bad-years-first path runs out during the withdrawal schedule."}},{"@type":"Question","name":"How can I stress-test the withdrawal calculator?","acceptedAnswer":{"@type":"Answer","text":"Begin with consistent assumptions, then test a lower return or lower first-year spending and compare the results. Read the calculator's constant-return FAQ before interpreting them. A constant-return sensitivity check does not model a sequence of annual returns or estimate a probability of success."}}]}
+</script>
+<!--build:social-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sequence of Returns Risk Example: Same Average Return, Different Results">
+<meta property="og:description" content="See how reversing the same returns changes retirement withdrawals, with a 30-year example, full annual balances, and a constant-return comparison.">
+<meta property="og:url" content="https://113688.xyz/en/learn/sequence-of-returns-risk.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-13T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-13T00:00:00.000Z">
+<meta property="article:author" content="Xiaohui">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sequence of Returns Risk Example: Same Average Return, Different Results">
+<meta name="twitter:description" content="See how reversing the same returns changes retirement withdrawals, with a 30-year example, full annual balances, and a constant-return comparison.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">Skip to article</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a class="active" aria-current="page" href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/learn/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/learn/">All articles ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/en/tools/">Calculators</a> / <a href="/en/learn/">Learn</a> / Retirement</p>
+    <h1 id="article-title">Sequence of Returns Risk: <span>Same Returns, Opposite Order</span></h1>
+    <div class="article-meta"><span>By <a href="/en/about.html" rel="author">Xiaohui</a></span><span>Updated 2026-11-13</span><span>9 min read</span><span>Related tool: Retirement Withdrawal Calculator</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+<p class="article-lead">With <strong>no withdrawals</strong>, $1,000,000 grows to <strong>$8,498,451</strong> over the same 30 hypothetical annual returns in either order. Putting the bad years first or last changes nothing about that ending balance. Without money entering or leaving the account, the same growth factors multiply to the same result.</p>
+<p>Add withdrawals, and the order matters. With a $40,000 first-year withdrawal raised 3% annually, the bad-years-first path runs out during year 30. The reversed path finishes with <strong>$3,802,650</strong>. This is sequence-of-returns risk: the timing of gains and losses changes what a portfolio can fund while money is leaving it.</p>
+<h2 id="two-years">See the effect over just two years</h2>
+<p>Start with $100,000. The annual returns are +25% and −20%, in either order. Without withdrawals, both paths finish where they started. Now take $10,000 at the <strong>start of each year</strong>, before that year&#39;s return applies.</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>Return order</th>
+<th align="right">End balance without withdrawals</th>
+<th align="right">End balance with withdrawals</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>+25%, then −20%</td>
+<td align="right">$100,000</td>
+<td align="right">$82,000</td>
+</tr>
+<tr>
+<td>−20%, then +25%</td>
+<td align="right">$100,000</td>
+<td align="right">$77,500</td>
+</tr>
+</tbody></table>
+</div>
+<p>An early loss leaves a smaller account after the withdrawal. The later gain applies to fewer dollars, so it cannot produce the same ending balance. When withdrawals require selling investments, lower prices also mean selling more units to raise the same cash. Those units are no longer invested when prices recover.</p>
+<h2 id="assumptions">Keep the cash-flow rules identical</h2>
+<p>The longer example uses a deliberately hypothetical list of 30 annual returns. “Bad years first” uses that list as written; “bad years last” reverses the entire list. The full sequence appears in the annual table below. These are not historical index returns or a forecast.</p>
+<ul>
+<li>Start with <strong>$1,000,000</strong> and withdraw <strong>$40,000 at the start of year 1</strong>.</li>
+<li>Raise the planned withdrawal <strong>3% each year</strong>, beginning with the next withdrawal. The planned year-30 payment is <strong>$94,263</strong>.</li>
+<li>Apply that year&#39;s nominal return to the balance remaining after the withdrawal.</li>
+<li>Make no new deposits, include no other income, and deduct no taxes or fees.</li>
+</ul>
+<div class="formula">
+<p>End balance = (start balance − amount withdrawn) × (1 + annual return)</p>
+</div>
+<p>Both return orders have an arithmetic mean of <strong>7.73%</strong> and an annualized compound return, or CAGR, of <strong>7.39%</strong>, rounded. The arithmetic mean averages the annual percentages; CAGR describes the annual growth rate of money left invested without cash flows. Neither figure records when the losses happen.</p>
+<p>For comparison, a separate path earns <strong>exactly 7.39% every year</strong>, matching the calculator input. The two uneven paths have a CAGR that rounds to that rate; their unrounded CAGR is slightly higher. The constant path is a calculator comparison, while the two reversed paths isolate order using exactly the same returns.</p>
+<h2 id="balances">Compare the balances along the way</h2>
+<p>All balances below are after that year&#39;s withdrawal and return. Dollar amounts are rounded to whole dollars after calculation.</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th align="right">Bad years first</th>
+<th align="right">Bad years last</th>
+<th align="right">Constant 7.39%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">$816,000</td>
+<td align="right">$1,046,400</td>
+<td align="right">$1,030,944</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">$583,116</td>
+<td align="right">$1,191,771</td>
+<td align="right">$1,095,861</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">$552,080</td>
+<td align="right">$1,278,034</td>
+<td align="right">$1,165,059</td>
+</tr>
+<tr>
+<td>10</td>
+<td align="right">$588,823</td>
+<td align="right">$1,731,920</td>
+<td align="right">$1,358,885</td>
+</tr>
+<tr>
+<td>15</td>
+<td align="right">$622,775</td>
+<td align="right">$2,429,132</td>
+<td align="right">$1,587,122</td>
+</tr>
+<tr>
+<td>20</td>
+<td align="right">$554,500</td>
+<td align="right">$3,719,559</td>
+<td align="right">$1,856,766</td>
+</tr>
+<tr>
+<td>25</td>
+<td align="right">$363,686</td>
+<td align="right">$5,463,710</td>
+<td align="right">$2,176,576</td>
+</tr>
+<tr>
+<td>30</td>
+<td align="right">$0</td>
+<td align="right">$3,802,650</td>
+<td align="right">$2,557,635</td>
+</tr>
+</tbody></table>
+</div>
+<p>The bad-years-first path has only <strong>$64,919</strong> left when the year-30 withdrawal comes due. It cannot pay the planned <strong>$94,263</strong>, so it ends at zero. Under the calculator&#39;s partial-year convention, it lasts <strong>29.69 years</strong>: the completed annual withdrawals plus the fraction of the next planned withdrawal covered by the remaining balance. This does not identify a monthly depletion date.</p>
+<p>The reversed path pays the full schedule and ends with <strong>$3,802,650</strong>. At a constant 7.39%, the ending balance is <strong>$2,557,635</strong>. A smooth average-return projection misses the early losses that reduce the dollars available for later growth.</p>
+<h2 id="withdrawal-limit">Ask what first withdrawal each path can support</h2>
+<p>Keeping the same starting balance and 3% annual raises, the calculation can work backward to find the largest first withdrawal that funds 30 full annual withdrawals.</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>Return path</th>
+<th align="right">Highest modeled first-year withdrawal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bad years first</td>
+<td align="right">$39,850</td>
+</tr>
+<tr>
+<td>Constant 7.39%</td>
+<td align="right">$57,245</td>
+</tr>
+<tr>
+<td>Bad years last</td>
+<td align="right">$72,392</td>
+</tr>
+</tbody></table>
+</div>
+<div class="callout">
+<p>The constant-return calculator gives <strong>$57,245</strong>, but the bad-years-first path with the same rounded CAGR supports only <strong>$39,850</strong>. An average return alone does not establish an affordable withdrawal schedule.</p>
+</div>
+<p>These are rounded mathematical limits with no required reserve after the final withdrawal. They are not safe withdrawal rates or probabilities of success. Entering a rounded limit can put an input slightly above or below the exact boundary.</p>
+<h2 id="annual-table">Follow the same returns in opposite order</h2>
+<p>The withdrawal column is the <strong>planned start-of-year amount</strong> for both paths. The bad-years-first account can pay only $64,919 in year 30, rather than the full amount shown. Its zero ending balance reflects that shortfall; the listed return cannot restore money already withdrawn.</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th align="right">Return: bad first</th>
+<th align="right">End balance: bad first</th>
+<th align="right">Return: bad last</th>
+<th align="right">End balance: bad last</th>
+<th align="right">Withdrawal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">−15%</td>
+<td align="right">$816,000</td>
+<td align="right">+9%</td>
+<td align="right">$1,046,400</td>
+<td align="right">$40,000</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">−9%</td>
+<td align="right">$705,068</td>
+<td align="right">+14%</td>
+<td align="right">$1,145,928</td>
+<td align="right">$41,200</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">−12%</td>
+<td align="right">$583,116</td>
+<td align="right">+8%</td>
+<td align="right">$1,191,771</td>
+<td align="right">$42,436</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">+4%</td>
+<td align="right">$560,983</td>
+<td align="right">+12%</td>
+<td align="right">$1,285,830</td>
+<td align="right">$43,709</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">+7%</td>
+<td align="right">$552,080</td>
+<td align="right">+3%</td>
+<td align="right">$1,278,034</td>
+<td align="right">$45,020</td>
+</tr>
+<tr>
+<td>6</td>
+<td align="right">+21%</td>
+<td align="right">$611,908</td>
+<td align="right">+10%</td>
+<td align="right">$1,354,829</td>
+<td align="right">$46,371</td>
+</tr>
+<tr>
+<td>7</td>
+<td align="right">+11%</td>
+<td align="right">$626,202</td>
+<td align="right">+17%</td>
+<td align="right">$1,529,268</td>
+<td align="right">$47,762</td>
+</tr>
+<tr>
+<td>8</td>
+<td align="right">+9%</td>
+<td align="right">$628,938</td>
+<td align="right">+7%</td>
+<td align="right">$1,583,678</td>
+<td align="right">$49,195</td>
+</tr>
+<tr>
+<td>9</td>
+<td align="right">+14%</td>
+<td align="right">$659,225</td>
+<td align="right">+11%</td>
+<td align="right">$1,701,638</td>
+<td align="right">$50,671</td>
+</tr>
+<tr>
+<td>10</td>
+<td align="right">−3%</td>
+<td align="right">$588,823</td>
+<td align="right">+5%</td>
+<td align="right">$1,731,920</td>
+<td align="right">$52,191</td>
+</tr>
+<tr>
+<td>11</td>
+<td align="right">+16%</td>
+<td align="right">$620,677</td>
+<td align="right">+15%</td>
+<td align="right">$1,929,888</td>
+<td align="right">$53,757</td>
+</tr>
+<tr>
+<td>12</td>
+<td align="right">+10%</td>
+<td align="right">$621,838</td>
+<td align="right">+9%</td>
+<td align="right">$2,043,225</td>
+<td align="right">$55,369</td>
+</tr>
+<tr>
+<td>13</td>
+<td align="right">+6%</td>
+<td align="right">$598,696</td>
+<td align="right">+13%</td>
+<td align="right">$2,244,400</td>
+<td align="right">$57,030</td>
+</tr>
+<tr>
+<td>14</td>
+<td align="right">+18%</td>
+<td align="right">$637,147</td>
+<td align="right">+2%</td>
+<td align="right">$2,229,372</td>
+<td align="right">$58,741</td>
+</tr>
+<tr>
+<td>15</td>
+<td align="right">+8%</td>
+<td align="right">$622,775</td>
+<td align="right">+12%</td>
+<td align="right">$2,429,132</td>
+<td align="right">$60,504</td>
+</tr>
+<tr>
+<td>16</td>
+<td align="right">+12%</td>
+<td align="right">$627,711</td>
+<td align="right">+8%</td>
+<td align="right">$2,556,159</td>
+<td align="right">$62,319</td>
+</tr>
+<tr>
+<td>17</td>
+<td align="right">+2%</td>
+<td align="right">$574,793</td>
+<td align="right">+18%</td>
+<td align="right">$2,940,525</td>
+<td align="right">$64,188</td>
+</tr>
+<tr>
+<td>18</td>
+<td align="right">+13%</td>
+<td align="right">$574,807</td>
+<td align="right">+6%</td>
+<td align="right">$3,046,876</td>
+<td align="right">$66,114</td>
+</tr>
+<tr>
+<td>19</td>
+<td align="right">+9%</td>
+<td align="right">$552,314</td>
+<td align="right">+10%</td>
+<td align="right">$3,276,657</td>
+<td align="right">$68,097</td>
+</tr>
+<tr>
+<td>20</td>
+<td align="right">+15%</td>
+<td align="right">$554,500</td>
+<td align="right">+16%</td>
+<td align="right">$3,719,559</td>
+<td align="right">$70,140</td>
+</tr>
+<tr>
+<td>21</td>
+<td align="right">+5%</td>
+<td align="right">$506,368</td>
+<td align="right">−3%</td>
+<td align="right">$3,537,895</td>
+<td align="right">$72,244</td>
+</tr>
+<tr>
+<td>22</td>
+<td align="right">+11%</td>
+<td align="right">$479,471</td>
+<td align="right">+14%</td>
+<td align="right">$3,948,371</td>
+<td align="right">$74,412</td>
+</tr>
+<tr>
+<td>23</td>
+<td align="right">+7%</td>
+<td align="right">$431,025</td>
+<td align="right">+9%</td>
+<td align="right">$4,220,182</td>
+<td align="right">$76,644</td>
+</tr>
+<tr>
+<td>24</td>
+<td align="right">+17%</td>
+<td align="right">$411,935</td>
+<td align="right">+11%</td>
+<td align="right">$4,596,775</td>
+<td align="right">$78,943</td>
+</tr>
+<tr>
+<td>25</td>
+<td align="right">+10%</td>
+<td align="right">$363,686</td>
+<td align="right">+21%</td>
+<td align="right">$5,463,710</td>
+<td align="right">$81,312</td>
+</tr>
+<tr>
+<td>26</td>
+<td align="right">+3%</td>
+<td align="right">$288,333</td>
+<td align="right">+7%</td>
+<td align="right">$5,756,556</td>
+<td align="right">$83,751</td>
+</tr>
+<tr>
+<td>27</td>
+<td align="right">+12%</td>
+<td align="right">$226,318</td>
+<td align="right">+4%</td>
+<td align="right">$5,897,105</td>
+<td align="right">$86,264</td>
+</tr>
+<tr>
+<td>28</td>
+<td align="right">+8%</td>
+<td align="right">$148,463</td>
+<td align="right">−12%</td>
+<td align="right">$5,111,263</td>
+<td align="right">$88,852</td>
+</tr>
+<tr>
+<td>29</td>
+<td align="right">+14%</td>
+<td align="right">$64,919</td>
+<td align="right">−9%</td>
+<td align="right">$4,567,968</td>
+<td align="right">$91,517</td>
+</tr>
+<tr>
+<td>30</td>
+<td align="right">+9%</td>
+<td align="right">$0</td>
+<td align="right">−15%</td>
+<td align="right">$3,802,650</td>
+<td align="right">$94,263</td>
+</tr>
+</tbody></table>
+</div>
+<p>Reversing the list moves the earliest losses to the end, after the account has had time to grow while making withdrawals. It also moves other returns: these are complete reversed sequences, not a change to just the losing years.</p>
+<h2 id="adjustments">Compare two spending adjustments</h2>
+<p>Lower initial spending and flexible annual increases are commonly discussed approaches to sequence risk. The following calculations illustrate their effect on both return orders. They are examples, not recommendations.</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>Spending rule</th>
+<th align="right">Bad-first end balance, year 30</th>
+<th align="right">Bad-last end balance, year 30</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start at $35,000 instead of $40,000; keep 3% annual raises</td>
+<td align="right">$1,034,319</td>
+<td align="right">$4,389,625</td>
+</tr>
+<tr>
+<td>Start at $40,000; skip the 3% raise in any year following a negative-return year</td>
+<td align="right">$736,916</td>
+<td align="right">$3,828,626</td>
+</tr>
+</tbody></table>
+</div>
+<p>In the second rule, a skipped raise is not made up later. After a nonnegative-return year, the next withdrawal rises from its current level. The bad-first path&#39;s last withdrawal is <strong>$83,751</strong>. The same rule behaves differently under the reversed returns because the negative years occur later.</p>
+<p>Both changes leave more money invested, but they also change the spending delivered. A lower starting withdrawal means less spending from the beginning. Skipping an inflation increase reduces purchasing power if prices still rise. Neither calculation establishes what spending would fit a particular household.</p>
+<h2 id="calculator">Use the calculator as a sensitivity check</h2>
+<p>Open the <a href="/en/tools/money-last.html?balance=1000000&withdraw=40000&infl=3&rate=7.39&target=30" rel="nofollow">Retirement Withdrawal Calculator with this example</a>. Its constant 7.39% case produces the <strong>$2,557,635</strong> year-30 balance and the <strong>$57,245</strong> modeled first-year withdrawal limit shown above.</p>
+<p>The calculator&#39;s <a href="/en/tools/money-last.html#faq-title">FAQ on constant returns</a> explains why it misses sequence-of-returns risk: it uses the same return every year. It cannot accept the annual return lists in this article. Testing a lower assumed return or lower first-year spending can show how sensitive a result is, but neither change reproduces an actual sequence of losses and gains.</p>
+<p>Keep the start-of-year withdrawal timing and annual spending increase consistent when comparing results. The <a href="/en/learn/retirement-savings-with-inflation.html">retirement savings and inflation example</a> explains the spending increase separately. This article holds that increase fixed so the timing of investment returns remains visible.</p>
+<h2 id="faq">Questions about sequence-of-returns risk</h2>
+<section class="faq" aria-labelledby="faq">
+
+<details><summary>What is sequence-of-returns risk?</summary><p>It is the risk that gains and losses arrive in an unfavorable order while money enters or leaves an investment account. During retirement withdrawals, early losses can leave too little invested to benefit fully from later gains, even when the average return looks adequate.</p></details>
+
+<details><summary>Does return order matter while I am still saving?</summary><p>Yes, when regular contributions are being added. Early losses can let later contributions buy more units at lower prices, and later gains then apply to money added along the way. A weaker market early and stronger returns later can therefore be more favorable, the opposite of the pattern shown here for withdrawals. The outcome depends on contribution timing. For an untouched lump sum, reversing the same returns does not change the ending balance.</p></details>
+
+<details><summary>Does the average return tell me how long money will last?</summary><p>No. The withdrawal amount, spending increases, return order, and cash-flow timing also matter. In this hypothetical example, both reversed sequences have the same arithmetic mean and CAGR, but only the bad-years-first path runs out during the withdrawal schedule.</p></details>
+
+<details><summary>How can I stress-test the withdrawal calculator?</summary><p>Begin with consistent assumptions, then test a lower return or lower first-year spending and compare the results. Read the calculator's constant-return FAQ before interpreting them. A constant-return sensitivity check does not model a sequence of annual returns or estimate a probability of success.</p></details>
+
+</section>
+
+            <div class="article-cta">
+                <div><strong>Test the constant-return version</strong><span>Start with this example, then change the return or first-year withdrawal to test a less favorable assumption.</span></div>
+                <a class="cta-btn" href="/en/tools/money-last.html?balance=1000000&amp;withdraw=40000&amp;infl=3&amp;rate=7.39&amp;target=30" rel="nofollow">Open Withdrawal Calculator →</a>
+            </div>
+            <p class="article-note">Educational calculations using hypothetical returns, not historical index data or a forecast. Taxes, fees, other income, and new deposits are excluded. Not personalized investment advice.</p>
+        </article>
+
+        <aside class="article-aside" aria-label="Article contents and related calculators">
+            <nav class="aside-card" aria-label="On this page"><h2 id="on-this-page">On this page</h2><ol>
+                <li><a href="#two-years">A two-year example</a></li>
+                <li><a href="#assumptions">The assumptions</a></li>
+                <li><a href="#balances">Three balance paths</a></li>
+                <li><a href="#withdrawal-limit">The spending difference</a></li>
+                <li><a href="#annual-table">The full annual table</a></li>
+                <li><a href="#adjustments">Two spending examples</a></li>
+                <li><a href="#calculator">Try the calculator</a></li>
+                <li><a href="#faq">Common questions</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2 id="related-calculators">Related calculators</h2><ul>
+                <li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li>
+                <li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li>
+                <li><a href="/en/tools/return.html">Return Calculator</a></li>
+            </ul></div>
+            <div class="aside-card"><h2 id="related-articles">Related articles</h2><ul>
+                <li><a href="/en/learn/how-long-500k-lasts.html">How Long Will $500,000 Last in Retirement?</a></li>
+                <li><a href="/en/learn/retirement-savings-with-inflation.html">How Long Will Retirement Savings Last With Inflation?</a></li>
+                <li><a href="/en/learn/loss-recovery.html">Why a 50% Loss Needs a 100% Gain to Break Even</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">For educational purposes only. Not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/learn/article.js?v=20261004-1" defer></script>
+<script type="module" src="/hero-3d.js?v=20261201-1"></script>
+</body></html>

@@ -1,0 +1,9 @@
+.DS_Store
+._*
+output/
+diagnostics/
+.playwright-cli/
+.claude/
+_src/node_modules/
+*.backup*.html
+zh/.fund-pages/

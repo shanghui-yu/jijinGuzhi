@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>复利与 72 法则：资产翻倍需要多久 - 持仓视界</title>
+<meta name="description" content="复利不是简单把每年收益相加，而是让收益继续参与下一轮增长。本文说明资产翻倍的精确公式和 72 法则近似算法，并用假设收益率对比两者差异。">
+<link rel="canonical" href="https://113688.xyz/learn/compound-72.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/learn/compound-72.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/learn/rule-of-72.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/learn/rule-of-72.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"复利与 72 法则：资产翻倍需要多久","datePublished":"2026-10-02","dateModified":"2026-10-02","inLanguage":"zh-CN","author":{"@type":"Organization","name":"持仓视界"},"publisher":{"@type":"Organization","name":"持仓视界"},"mainEntityOfPage":"https://113688.xyz/learn/compound-72.html"}
+</script>
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">跳至正文</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a href="/tools/">理财工具</a><a class="active" href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/learn/rule-of-72.html" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/learn/">全部文章 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/zh/">首页</a> / <a href="/learn/">理财知识</a> / 复利</p>
+    <h1 id="article-title">复利与 72 法则：资产翻倍<span>需要多久</span></h1>
+    <div class="article-meta"><span>更新于 2026-10-02</span><span>阅读约 5 分钟</span><span>配套工具：复利计算器</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+            <p class="article-lead">复利的核心不是“收益很高”，而是收益没有被拿走，会继续留在本金里参与下一期增长。时间越长，收益再产生收益的部分越明显，资产翻倍所需时间也可以用公式估算。</p>
+
+            <h2 id="compound">复利和单利差在哪里</h2>
+            <p>单利只按原始本金计算收益。复利则把上一期收益加入本金，下一期在更大的基数上继续计算。假设收益率稳定，复利的增长轨迹不是直线，而是越往后越受时间影响。</p>
+            <p>现实投资不会每年稳定增长，所以复利公式更适合做长期计划的估算，而不是预测某一年一定会达到什么结果。它能帮你理解三个变量：本金、收益率和时间。</p>
+            <p>很多人谈复利时只看最终数字，容易忽略中间过程。真正难的部分不是公式，而是让资金在足够长的时间里留在计划内。中途频繁取出、追涨杀跌或让费用持续侵蚀，都会让实际结果偏离模型。</p>
+            <p>因此，复利不是保证收益的魔法，而是一种描述增长路径的方法。它要求输入条件尽量清楚：本金是多少，后续是否继续投入，收益是否再投入，计算频率和年限如何设定。</p>
+
+            <h2 id="exact">翻倍的精确公式</h2>
+            <div class="formula">复利翻倍年数 = ln2 ÷ ln(1 + r)</div>
+            <p>这里的 r 是年化收益率。假设年化收益率 5.00%，精确翻倍时间约为 14.21 年；假设年化收益率 8.00%，精确翻倍时间约为 9.01 年。收益率越高，翻倍时间越短，但高收益率通常也意味着更强的不确定性。</p>
+            <div class="table-scroll-x"><table>
+                <thead><tr><th>假设年化收益率</th><th>精确翻倍年数</th><th>72 法则近似</th><th>近似差异</th></tr></thead>
+                <tbody>
+                    <tr><td>3.00%</td><td>23.45 年</td><td>24.00 年</td><td>0.55 年</td></tr>
+                    <tr><td>5.00%</td><td>14.21 年</td><td>14.40 年</td><td>0.19 年</td></tr>
+                    <tr><td>8.00%</td><td>9.01 年</td><td>9.00 年</td><td>-0.01 年</td></tr>
+                    <tr><td>10.00%</td><td>7.27 年</td><td>7.20 年</td><td>-0.07 年</td></tr>
+                </tbody>
+            </table></div>
+            <p>从表格可以看到，精确公式和 72 法则在常见假设收益率下比较接近，但仍然只是数学换算。它没有告诉你收益率从哪里来，也没有处理年度亏损、费用扣除和资金进出的影响。</p>
+
+            <h2 id="rule72">72 法则怎么用</h2>
+            <div class="formula">72 法则近似 = 72 ÷ (r × 100)</div>
+            <p>72 法则的好处是心算快。假设年化收益率 6%，可以粗略估算为 72 ÷ 6 = 12 年左右翻倍。它不是精确公式，适合做第一眼判断：收益率从 4% 提到 8%，翻倍时间大致从 18 年缩短到 9 年。</p>
+            <p>使用时最好把它当作筛选工具，而不是承诺。如果某个目标要求长期保持很高收益率才能实现，就需要回头检查目标金额、投入节奏或期限是否合理。反过来，如果目标期限较长，也许不必用过高收益率假设去支撑计划。</p>
+            <div class="callout"><p>想把一次性本金、每年追加和复利频率一起算进去，可以试试 <a href="/tools/compound.html?principal=100000&amp;yearly=12000&amp;rate=5&amp;freq=12&amp;years=15">复利计算器</a>，再调整假设收益率和年限。</p></div>
+
+            <h2 id="limits">别忽略波动和费用</h2>
+            <p>公式里的收益率是假设输入，现实中不会匀速出现。某一年大涨，下一年回撤，长期年化结果可能仍然相同，但过程体验完全不同。费用、税费、申购赎回成本和现金闲置也会让实际结果低于简单模型。</p>
+            <p>因此，用复利公式做规划时，不要只看“多久翻倍”，还要问自己能不能承受中途波动，现金流是否稳定，是否会因为短期亏损提前退出。</p>
+            <p>同样的长期年化结果，路径可能很平稳，也可能经历较大回撤。对个人来说，能否坚持往往取决于路径，而不是最终表格。做规划时给收益率留出折扣，通常比把假设写满更实际。</p>
+
+            <h2 id="use">怎么把它用于计划</h2>
+            <p>比较实用的方式是设三组假设：保守、中性、乐观。每组都写清楚收益率、追加金额、投资年限和复利频率，再看结果差异。这样做比只盯着一个漂亮数字更可靠，也更容易发现目标是否需要靠过高收益率支撑。</p>
+            <p>如果结果对收益率特别敏感，就说明计划的容错空间不大。此时可以优先调整自己更能控制的变量，比如提高储蓄率、延长时间、降低不必要费用，而不是把希望全部放在更高收益率上。</p>
+            <p>把复利当成规划语言，而不是结果保证，会更接近它的真实用途。</p>
+
+            <div class="article-cta">
+                <div><strong>估算你的长期增长路径</strong><span>输入本金、追加金额、收益率和年限，查看复利曲线。</span></div>
+                <a class="cta-btn" href="/tools/compound.html">打开复利计算器 →</a>
+            </div>
+            <p class="article-note">本文收益率均为假设示例，仅用于说明复利和 72 法则的计算方法，不代表任何产品收益，也不构成投资建议。</p>
+        </article>
+
+        <aside class="article-aside" aria-label="本文目录与相关内容">
+            <nav class="aside-card" aria-label="本文目录"><h2>本文目录</h2><ol>
+                <li><a href="#compound">复利和单利差在哪里</a></li>
+                <li><a href="#exact">翻倍的精确公式</a></li>
+                <li><a href="#rule72">72 法则怎么用</a></li>
+                <li><a href="#limits">别忽略波动和费用</a></li>
+                <li><a href="#use">怎么把它用于计划</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2>相关工具</h2><ul>
+                <li><a href="/tools/compound.html">复利计算器</a></li>
+                <li><a href="/tools/dca.html">定投收益计算器</a></li>
+                <li><a href="/tools/return.html">收益率计算器</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">内容仅供学习参考，不构成投资建议。</p>
+</footer>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

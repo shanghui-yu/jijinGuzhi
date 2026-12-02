@@ -1,0 +1,468 @@
+/* =========================================================
+ * 持仓视界 P2 样式：回撤静坐室 & 定投 108 挑战
+ * 严格对齐 toolsite.css 浅色纸感 + 深林绿高对比配色（WCAG AA >= 4.5:1）
+ * ========================================================= */
+
+/* ---------- 首页回撤静坐室触发横幅（默认隐藏，仅触发阈值时浮现） ---------- */
+.calm-entry-banner {
+    grid-area: calm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 16px;
+    margin: 0;
+    border-radius: 12px;
+    border: 1px solid #e6cfa0;
+    border-left: 4px solid #b47a14;
+    background: #fffaf0;
+    box-shadow: var(--shadow-card);
+    flex-wrap: wrap;
+}
+.calm-entry-banner.alert {
+    border-color: #e3c27d;
+    background: linear-gradient(135deg, #fffaf0, #fffdf8);
+}
+.calm-banner-copy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 360px;
+    min-width: 0;
+}
+.calm-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font: 700 11.5px var(--cjk);
+    color: #855208;
+    background: #fef0cd;
+    border: 1px solid #e7c985;
+    white-space: nowrap;
+}
+.calm-banner-text strong {
+    display: block;
+    font: 600 13.5px/1.4 var(--cjk);
+    color: var(--text, #172b25);
+}
+.calm-banner-text small {
+    display: block;
+    margin-top: 2px;
+    font: 500 11.5px/1.4 var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.calm-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.calm-threshold-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: 500 11.5px var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.calm-threshold-select {
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 7px;
+    border: 1px solid #e0ca98;
+    background: #fff;
+    color: var(--text, #172b25);
+    font: 600 11.5px var(--mono);
+    cursor: pointer;
+}
+
+/* ---------- 回撤静坐室弹窗 ---------- */
+.meditation-modal {
+    max-width: 860px;
+    width: min(94vw, 860px);
+}
+.meditation-rules-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e8f5ee;
+    border: 1px solid #bde0ce;
+    color: #125d42;
+    font: 600 12px var(--cjk);
+}
+.meditation-top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f5f7f3;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+.zen-alias-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 13px var(--cjk);
+    color: var(--text, #172b25);
+    flex-wrap: wrap;
+}
+.zen-avatar-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font: 700 12px var(--cjk);
+    flex-shrink: 0;
+}
+.meditation-hall {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #f7f9f5;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+}
+.meditation-hall-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font: 600 12.5px var(--cjk);
+    color: var(--text, #172b25);
+}
+.sitters-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.sitter-seat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 6px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font: 500 11.5px var(--cjk);
+    color: var(--text, #172b25);
+}
+.sitter-seat.self {
+    border-color: var(--primary, #17664b);
+    background: #e8f5ee;
+    color: #104e38;
+    font-weight: 600;
+}
+.meditation-core-grid {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+@media (max-width: 760px) {
+    .meditation-core-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.breath-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 14px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 35%, #eef7f1, #f7f9f5);
+    border: 1px solid #cfe2d7;
+    text-align: center;
+}
+.breath-circle-wrap {
+    position: relative;
+    width: 176px;
+    height: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.breath-circle-wrap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+.breath-orb {
+    width: 122px;
+    height: 122px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1.5px solid #9cc7b1;
+    box-shadow: 0 4px 16px rgba(23, 102, 75, 0.08);
+    transition: transform 1.8s ease-in-out, box-shadow 1.8s ease-in-out;
+}
+.breath-orb.inhale { transform: scale(1.12); box-shadow: 0 0 24px rgba(23, 102, 75, 0.22); }
+.breath-orb.hold { transform: scale(1.12); box-shadow: 0 0 22px rgba(180, 122, 20, 0.20); }
+.breath-orb.exhale { transform: scale(0.95); box-shadow: 0 2px 10px rgba(23, 102, 75, 0.06); }
+.breath-seconds {
+    font: 800 34px/1 var(--mono);
+    color: var(--primary, #17664b);
+}
+.breath-phase-label {
+    margin-top: 6px;
+    font: 600 12px var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.calm-three-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.calm-line-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+}
+.calm-line-card small {
+    display: block;
+    font: 700 11.5px var(--cjk);
+    color: var(--primary, #17664b);
+    margin-bottom: 4px;
+}
+.calm-line-card p {
+    margin: 0;
+    font: 500 13px/1.55 var(--cjk);
+    color: var(--text, #172b25);
+}
+.meditation-complete-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #eef7f1;
+    border: 1px solid #b5dac6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ---------- 定投 108 挑战（默认单行紧凑进度条 <= 80px，展开显示 108 念珠环） ---------- */
+.dca108-section {
+    grid-area: dca;
+    margin: 0;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+}
+.dca108-compact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 44px;
+    flex-wrap: wrap;
+}
+.dca108-compact-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 320px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+.dca108-compact-title {
+    margin: 0;
+    font: 700 14.5px var(--cjk);
+    color: var(--text, #172b25);
+    white-space: nowrap;
+}
+.dca108-count-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft, #e8f2ec);
+    color: var(--primary, #17664b);
+    font: 700 12px var(--mono);
+    white-space: nowrap;
+}
+.dca108-progress-track {
+    flex: 1 1 140px;
+    min-width: 100px;
+    max-width: 260px;
+    height: 8px;
+    border-radius: 999px;
+    background: #e8ede7;
+    overflow: hidden;
+}
+.dca108-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #17664b, #238a66);
+    transition: width 0.25s ease;
+}
+.dca108-compact-sub {
+    font: 500 11.5px var(--cjk);
+    color: var(--text-secondary, #52645c);
+    white-space: nowrap;
+}
+.dca108-compact-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.dca108-expanded-body {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-light, #eef1ea);
+}
+.dca108-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.dca108-head p {
+    margin: 0;
+    font: 500 12px var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.dca108-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+@media (max-width: 820px) {
+    .dca108-layout {
+        grid-template-columns: 1fr;
+    }
+}
+.mala-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 50% 48%, #eef7f1, #f7f9f5);
+    border: 1px solid #cfe2d7;
+}
+.mala-svg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    display: block;
+}
+.mala-bead {
+    fill: #dfe6e0;
+    stroke: #c4d0c6;
+    stroke-width: 0.7;
+    transition: fill 0.2s, transform 0.2s;
+}
+.mala-bead.lit {
+    fill: #17664b;
+    stroke: #0f4d38;
+}
+.mala-bead.quarter.lit {
+    fill: #b47a14;
+    stroke: #8a5a08;
+}
+.mala-bead.next {
+    fill: rgba(23, 102, 75, 0.32);
+    stroke: #17664b;
+    stroke-width: 1.4;
+    cursor: pointer;
+}
+.dca108-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.dca108-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.dca108-kpi {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8faf6;
+    border: 1px solid var(--border);
+}
+.dca108-kpi small {
+    display: block;
+    font: 500 11px var(--cjk);
+    color: var(--text-secondary, #52645c);
+}
+.dca108-kpi strong {
+    display: block;
+    margin-top: 3px;
+    font: 700 16px var(--mono);
+    color: var(--text, #172b25);
+}
+.dca108-form-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 10px;
+}
+@media (max-width: 560px) {
+    .dca108-stats-row { grid-template-columns: 1fr; }
+    .dca108-form-row { grid-template-columns: 1fr; }
+}
+.dca108-moods {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.dca108-mood-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-secondary, #52645c);
+    font: 500 12px var(--cjk);
+    cursor: pointer;
+}
+.dca108-mood-chip.active {
+    border-color: var(--primary, #17664b);
+    background: var(--primary-soft, #e8f2ec);
+    color: var(--primary, #17664b);
+    font-weight: 600;
+}
+.dca108-history-list {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    max-height: 168px;
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+}
+.dca108-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border-light, #eef1ea);
+    font: 500 12px var(--cjk);
+    color: var(--text, #172b25);
+}

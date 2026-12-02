@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Pay Off Debt or Invest Calculator: Extra Payment vs Invest - Holdings Vista</title>
+<meta name="description" content="Compare extra payments on a loan or card with investing the same monthly budget. See net worth, break-even return, and yearly balances.">
+<link rel="canonical" href="https://113688.xyz/en/tools/pay-off-debt-or-invest.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/pay-off-debt-or-invest.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/pay-off-debt-or-invest.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/pay-off-debt-or-invest.html#app","name":"Pay Off Debt or Invest Calculator","url":"https://113688.xyz/en/tools/pay-off-debt-or-invest.html","description":"Compare extra payments on a loan or card with investing the same monthly budget. See net worth, break-even return, and yearly balances.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Pay Off Debt or Invest Calculator","item":"https://113688.xyz/en/tools/pay-off-debt-or-invest.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/pay-off-debt-or-invest.html#faq","mainEntity":[{"@type":"Question","name":"Should I pay off debt or invest?","acceptedAnswer":{"@type":"Answer","text":"It depends on the debt's interest rate and the return you can accept from investing. Paying down a loan earns a known return equal to its rate, before taxes and fees. Investment returns are uncertain. In this five-year table, investing at 7% finishes $819 ahead of paying off a 4% debt, but paying off an 8% debt finishes $375 ahead of investing at 7%, and paying off a 20% debt finishes $4,669 ahead."}},{"@type":"Question","name":"What does the break-even return mean?","acceptedAnswer":{"@type":"Answer","text":"It is the annual investment return at which Plan A and Plan B end with the same net worth. Above it, investing finishes ahead. Below it, paying off the debt finishes ahead. The calculator finds it by bisection and rounds to 0.01%. For an 8% APR debt in the five-year table, the break-even return is 8.30%, the same as the debt's effective annual rate."}},{"@type":"Question","name":"Why do both plans use the same monthly budget?","acceptedAnswer":{"@type":"Answer","text":"Both plans spend the required payment plus the extra amount every month, so the comparison isolates where the money goes. Plan A sends the whole budget to the debt until it is repaid. In the month the debt is repaid, it invests the part of the budget that the last payment does not use, and then invests the whole budget each month. Plan B invests the extra amount and keeps paying the required payment on schedule, then invests the required payment too once the debt is gone."}},{"@type":"Question","name":"Why does the break-even equal the loan’s effective annual rate?","acceptedAnswer":{"@type":"Answer","text":"Each extra dollar paid to a loan avoids interest at the monthly rate, APR ÷ 12. Compounded over a year, that rate is the effective annual rate, (1 + APR ÷ 12)^12 − 1, so each dollar of prepayment earns exactly that rate. Investing the same dollar at the same effective annual return earns the same amount, so the two plans finish equal at that return. In the five-year table, each break-even return matches its debt’s effective annual rate to within 0.01 percentage points."}},{"@type":"Question","name":"What does the calculator leave out?","acceptedAnswer":{"@type":"Answer","text":"It excludes taxes, investment fees, inflation, the mortgage interest deduction, employer 401(k) matching, and emergency savings. Any of these can change which plan finishes ahead. Keeping an emergency fund and capturing an employer match are common steps before extra debt payments, so check them first."}},{"@type":"Question","name":"Is the investment return guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. The debt side earns its stated rate, but the investment return is an assumption, and investments can lose value. Compare several return assumptions, such as the 5%, 7%, and 10% columns in the table above, before you rely on one result."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pay Off Debt or Invest Calculator: Extra Payment vs Invest">
+<meta property="og:description" content="Compare extra payments on a loan or card with investing the same monthly budget. See net worth, break-even return, and yearly balances.">
+<meta property="og:url" content="https://113688.xyz/en/tools/pay-off-debt-or-invest.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pay Off Debt or Invest Calculator: Extra Payment vs Invest">
+<meta name="twitter:description" content="Compare extra payments on a loan or card with investing the same monthly budget. See net worth, break-even return, and yearly balances.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Pay Off Debt or Invest Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Pay Off Debt or Invest? <span>Extra Payments vs. Investing</span></h1>
+    <p class="guide-lead">Compare putting extra money toward a loan or card with investing it. Both plans use the same monthly budget and end on the same date. See the net worth gap and the return that makes the two plans equal.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Pay Off Debt or Invest Calculator inputs">
+            <h2>Debt and investing inputs</h2>
+            <label class="field"><span>Debt balance<small>Loan or card balance today</small></span><div class="input-unit"><input name="balance" type="number" inputmode="decimal" min="0" step="any" value="20000" required><em>$</em></div></label>
+            <label class="field"><span>Interest rate (APR)<small>Annual rate on the debt</small></span><div class="input-unit"><input name="apr" type="number" inputmode="decimal" min="0" max="30" step="any" value="8" required><em>%</em></div></label>
+            <label class="field"><span>Remaining term<small>Used when the monthly payment is blank</small></span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="40" step="1" value="5" required><em>years</em></div></label>
+            <label class="field"><span>Monthly payment<small>Optional: your required payment</small></span><div class="input-unit"><input name="payment" type="number" inputmode="decimal" min="0" step="any" placeholder="From term"><em>$</em></div></label>
+            <label class="field"><span>Extra each month<small>Debt in Plan A, investments in Plan B</small></span><div class="input-unit"><input name="extra" type="number" inputmode="decimal" min="0" step="any" value="300" placeholder="0"><em>$</em></div></label>
+            <label class="field"><span>One-time amount<small>Optional, at the start of month 1</small></span><div class="input-unit"><input name="lump" type="number" inputmode="decimal" min="0" step="any" value="0" placeholder="0"><em>$</em></div></label>
+            <label class="field"><span>Expected annual return<small>On investments, not guaranteed</small></span><div class="input-unit"><input name="invest" type="number" inputmode="decimal" min="-50" max="100" step="any" value="7" required><em>%</em></div></label>
+            <label class="field"><span>Comparison period<small>Blank = until the debt is repaid on schedule</small></span><div class="input-unit"><input name="horizon" type="number" inputmode="numeric" min="1" max="50" step="1" placeholder="Payoff time"><em>years</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Plan A pays the extra to the debt. Plan B invests the same amount. Returns are assumptions, not forecasts. Taxes, fees, and inflation are excluded. Results are educational estimates, not investment advice.</p>
+            <noscript><p class="form-tip">Enable JavaScript to calculate. Calculations run locally in your browser.</p></noscript>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Required monthly payment</small><b id="k-payment" class="kpi-text">—</b><em id="k-payment-note">From the remaining term</em></div>
+                <div class="kpi"><small>Plan A: debt-free in</small><b id="k-payoff" class="kpi-text">—</b><em id="k-payoff-note"></em></div>
+                <div class="kpi"><small>Net worth gap at end</small><b id="k-gap" class="kpi-text">—</b><em id="k-gap-note"></em></div>
+                <div class="kpi"><small>Break-even return</small><b id="k-breakeven" class="kpi-text">—</b><em id="k-breakeven-note"></em></div>
+            </div>
+            <div class="table-card"><div class="table-wrap"><table aria-label="Position of each plan at the end of the comparison"><thead><tr><th scope="col">Plan</th><th scope="col">Debt left</th><th scope="col">Investments</th><th scope="col">Net worth</th></tr></thead><tbody id="rows-summary"></tbody></table></div><p class="form-tip" id="horizon-note"></p></div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Net worth by month</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Plan A: pay off first</span><span><i style="background:#d19a4f"></i>Plan B: invest first</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly balances</summary>
+                <div class="table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col">Plan A debt</th><th scope="col">Plan A investments</th><th scope="col">Plan B debt</th><th scope="col">Plan B investments</th></tr></thead><tbody id="rows-yearly"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">How the two plans are compared</h2><p>Both plans spend the same budget each month. The only difference is where it goes.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Monthly budget, debt, and investing</p><code>B = debt balance; i = APR ÷ 12; N = scheduled months<br>M = required payment = B × i ÷ [1 − (1 + i)^(−N)]; if i = 0, M = B ÷ N<br>X = extra each month; L = one-time amount; R = annual investment return<br>g = (1 + R)^(1/12) − 1, the monthly investment rate<br>Plan A, pay off first: pays M + X to the debt until repaid, then invests M + X each month. In the payoff month, the unused part of M + X is invested too<br>Plan B, invest first: pays M to the debt and invests X each month; after the scheduled payoff, invests M too. In the payoff month, the unused part of M is invested<br>Investing: balance = (balance + deposit) × (1 + g), with deposits at the start of each month<br>Net worth = invested balance − remaining debt<br>Net worth gap = Plan B net worth − Plan A net worth<br>Break-even R = the return at which the gap is zero</code></div>
+        <ul>
+            <li>Both plans spend the same amount each month: loan payments plus investing always equal the budget. In the final loan month of Plan A, the part of the budget that the last payment does not use is invested in that same month, with the other deposits.</li>
+            <li>The one-time amount arrives at the start of month 1. Plan A applies it to the balance before that month's interest. Plan B invests it at the same time.</li>
+            <li>Debt interest is the APR divided by 12. Money that repays debt early avoids that interest, so the saving is certain under the stated loan terms. Investment returns are assumptions. They are not guaranteed and can be negative.</li>
+            <li>Not modeled: taxes, investment or loan fees, prepayment penalties, inflation, the mortgage interest deduction, employer 401(k) matching, and emergency savings. Each can change which plan finishes ahead.</li>
+            <li>Keeping an emergency fund and taking an employer 401(k) match are common steps before extra debt payments. Check them first.</li>
+            <li>Credit card rates are often well above the return assumed in these examples. Test the card's actual rate against the return you can accept.</li>
+            <li>The break-even return is found by bisection between −50% and 100% and rounded to 0.01%. The article <a href="/en/learn/pay-off-mortgage-or-invest.html">Pay Off the Mortgage Early or Invest? The Math</a> uses the same model. <a href="?balance=300000&amp;apr=6.5&amp;years=30&amp;extra=500&amp;lump=0&amp;invest=6.5&amp;horizon=30#calc" rel="nofollow">Load its $300,000 example</a> to reproduce its figures.</li>
+        </ul>
+    </section>
+
+<!--debt-invest:table-->
+    <section class="guide-section" aria-labelledby="debt-invest-table-title">
+        <!-- Regenerate both tables and Quick answers: node _src/lib/gen-debt-invest-tables.mjs, then node _src/build.mjs. -->
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="debt-invest-table-title">Debt rate and return scenario tables</h2><p>Fixed example: $20,000 on a five-year standard payment, $300 extra each month, compared over five years.</p></div></div>
+        <p>Each plan spends the same budget every month. Plan A pays the debt first, then invests the whole budget. In the payoff month, it invests the part of the budget that the last payment does not use. Plan B invests the extra amount and pays the debt on schedule. Positive values mean investing first ends with more net worth. "Pay off" values mean paying off first ends with more. Values are rounded to whole dollars.</p>
+        <h3>Net worth difference at the end of five years</h3>
+        <div class="table-wrap" style="max-height:none" role="region" aria-label="Net worth difference between investing first and paying off first, by debt APR and expected annual return" tabindex="0"><table>
+            <thead><tr><th scope="col">Debt APR</th><th scope="col">Return 5%</th><th scope="col">Return 7%</th><th scope="col">Return 10%</th></tr></thead>
+            <tbody>
+                <tr id="apr-4"><th scope="row">4%</th><td>Invest +$249</td><td>Invest +$819</td><td>Invest +$1,756</td></tr>
+                <tr id="apr-6"><th scope="row">6%</th><td>Pay off +$319</td><td>Invest +$236</td><td>Invest +$1,152</td></tr>
+                <tr id="apr-8"><th scope="row">8%</th><td>Pay off +$915</td><td>Pay off +$375</td><td>Invest +$518</td></tr>
+                <tr id="apr-10"><th scope="row">10%</th><td>Pay off +$1,540</td><td>Pay off +$1,015</td><td>Pay off +$146</td></tr>
+                <tr id="apr-15"><th scope="row">15%</th><td>Pay off +$3,226</td><td>Pay off +$2,745</td><td>Pay off +$1,943</td></tr>
+                <tr id="apr-20"><th scope="row">20%</th><td>Pay off +$5,100</td><td>Pay off +$4,669</td><td>Pay off +$3,944</td></tr>
+                <tr id="apr-25"><th scope="row">25%</th><td>Pay off +$7,163</td><td>Pay off +$6,789</td><td>Pay off +$6,152</td></tr>
+            </tbody>
+        </table></div>
+        <h3 style="margin-top:28px">Break-even return by debt APR</h3>
+        <p>The annual return at which both plans finish with equal net worth, with the same five-year scenario and a $300 extra payment each month. Each value equals the debt's effective annual rate, (1 + APR ÷ 12)^12 − 1, to within 0.01 percentage points.</p>
+        <div class="table-wrap" style="max-height:none" role="region" aria-label="Break-even annual investment return for each debt APR in the five-year scenario" tabindex="0"><table>
+            <thead><tr><th scope="col">Debt APR</th><th scope="col">Break-even return</th></tr></thead>
+            <tbody>
+                <tr id="breakeven-apr-4"><th scope="row">4%</th><td>4.07%</td></tr>
+                <tr id="breakeven-apr-6"><th scope="row">6%</th><td>6.17%</td></tr>
+                <tr id="breakeven-apr-8"><th scope="row">8%</th><td>8.30%</td></tr>
+                <tr id="breakeven-apr-10"><th scope="row">10%</th><td>10.47%</td></tr>
+                <tr id="breakeven-apr-15"><th scope="row">15%</th><td>16.08%</td></tr>
+                <tr id="breakeven-apr-20"><th scope="row">20%</th><td>21.94%</td></tr>
+                <tr id="breakeven-apr-25"><th scope="row">25%</th><td>28.07%</td></tr>
+            </tbody>
+        </table></div>
+        <h3 style="margin-top:28px">Quick answers</h3>
+        <ul>
+            <li><a href="?balance=20000&amp;apr=4&amp;years=5&amp;extra=300&amp;lump=0&amp;invest=7&amp;horizon=5#calc" rel="nofollow">At 4% APR, a 7% expected return finishes $819 ahead of paying off the debt in this five-year example.</a></li>
+            <li><a href="?balance=20000&amp;apr=8&amp;years=5&amp;extra=300&amp;lump=0&amp;invest=7&amp;horizon=5#calc" rel="nofollow">At 8% APR, paying off the debt finishes $375 ahead of a 7% expected return.</a></li>
+            <li><a href="?balance=20000&amp;apr=20&amp;years=5&amp;extra=300&amp;lump=0&amp;invest=7&amp;horizon=5#calc" rel="nofollow">At 20% APR, paying off the debt finishes $4,669 ahead of a 7% expected return.</a></li>
+            <li><a href="?balance=20000&amp;apr=8&amp;years=5&amp;extra=300&amp;lump=0&amp;invest=7&amp;horizon=5#calc" rel="nofollow">The break-even return for an 8% APR debt is 8.30% a year, the same as its effective annual rate.</a></li>
+        </ul>
+    </section>
+    <!--/debt-invest:table-->
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">03</span><div><h2 id="faq-title">FAQ</h2><p>Common questions about paying off debt compared with investing.</p></div></div>
+<!--debt-invest:faq-->
+        <details><summary>Should I pay off debt or invest?</summary><p>It depends on the debt's interest rate and the return you can accept from investing. Paying down a loan earns a known return equal to its rate, before taxes and fees. Investment returns are uncertain. In this five-year table, investing at 7% finishes $819 ahead of paying off a 4% debt, but paying off an 8% debt finishes $375 ahead of investing at 7%, and paying off a 20% debt finishes $4,669 ahead.</p></details>
+        <details><summary>What does the break-even return mean?</summary><p>It is the annual investment return at which Plan A and Plan B end with the same net worth. Above it, investing finishes ahead. Below it, paying off the debt finishes ahead. The calculator finds it by bisection and rounds to 0.01%. For an 8% APR debt in the five-year table, the break-even return is 8.30%, the same as the debt's effective annual rate.</p></details>
+        <details><summary>Why do both plans use the same monthly budget?</summary><p>Both plans spend the required payment plus the extra amount every month, so the comparison isolates where the money goes. Plan A sends the whole budget to the debt until it is repaid. In the month the debt is repaid, it invests the part of the budget that the last payment does not use, and then invests the whole budget each month. Plan B invests the extra amount and keeps paying the required payment on schedule, then invests the required payment too once the debt is gone.</p></details>
+        <details><summary>Why does the break-even equal the loan’s effective annual rate?</summary><p>Each extra dollar paid to a loan avoids interest at the monthly rate, APR ÷ 12. Compounded over a year, that rate is the effective annual rate, (1 + APR ÷ 12)^12 − 1, so each dollar of prepayment earns exactly that rate. Investing the same dollar at the same effective annual return earns the same amount, so the two plans finish equal at that return. In the five-year table, each break-even return matches its debt’s effective annual rate to within 0.01 percentage points.</p></details>
+        <details><summary>What does the calculator leave out?</summary><p>It excludes taxes, investment fees, inflation, the mortgage interest deduction, employer 401(k) matching, and emergency savings. Any of these can change which plan finishes ahead. Keeping an emergency fund and capturing an employer match are common steps before extra debt payments, so check them first.</p></details>
+        <details><summary>Is the investment return guaranteed?</summary><p>No. The debt side earns its stated rate, but the investment return is an assumption, and investments can lose value. Compare several return assumptions, such as the 5%, 7%, and 10% columns in the table above, before you rely on one result.</p></details>
+    <!--/debt-invest:faq-->
+    </section>
+
+<!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/pay-off-mortgage-or-invest.html">Pay Off the Mortgage Early or Invest? The Math</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html" aria-current="page">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script src="/en/tools/pay-off-debt-or-invest-engine.js?v=20261022-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+    const calc = window.DebtInvestCalc;
+    const dollars = value => {
+        const whole = Math.round(Math.abs(value));
+        return (value < 0 && whole > 0 ? '-' : '') + '$' + whole.toLocaleString('en-US');
+    };
+    const duration = months => `${Math.floor(months / 12)} yr ${months % 12} mo`;
+    // A blank optional field counts as zero.
+    const blank = value => Number.isNaN(value);
+
+    K.bind($('calc'), values => {
+        const usePayment = !blank(values.payment);
+        const horizonYears = blank(values.horizon) ? null : values.horizon;
+        const problem = !(values.balance > 0) ? 'Debt balance must be greater than 0.'
+            : !(values.apr >= 0 && values.apr <= 30) ? 'APR must be between 0% and 30%.'
+            : !usePayment && !(Number.isInteger(values.years) && values.years >= 1 && values.years <= 40) ? 'Remaining term must be a whole number from 1 to 40 years.'
+            : !(values.invest >= -50 && values.invest <= 100) ? 'Expected return must be between -50% and 100%.'
+            : horizonYears !== null && !(Number.isInteger(horizonYears) && horizonYears >= 1 && horizonYears <= 50) ? 'Comparison period must be a whole number from 1 to 50 years.'
+            : values.extra < 0 ? 'Extra monthly amount cannot be negative.'
+            : values.lump < 0 ? 'One-time amount cannot be negative.' : '';
+        $('form-error').textContent = problem;
+        if (problem) return;
+
+        let result;
+        try {
+            result = calc.calculate({
+                balance: values.balance,
+                apr: values.apr,
+                payment: usePayment ? values.payment : undefined,
+                termMonths: usePayment ? undefined : values.years * 12,
+                extra: blank(values.extra) ? 0 : values.extra,
+                lump: blank(values.lump) ? 0 : values.lump,
+                investReturn: values.invest,
+                horizonMonths: horizonYears === null ? undefined : horizonYears * 12
+            });
+        } catch (error) {
+            $('form-error').textContent = error.message;
+            return;
+        }
+
+        const { prepay, invest, difference, winner, breakEvenPercent, payment, horizonMonths, prepayPayoffMonth, interestSaved } = result;
+        const horizonText = horizonMonths % 12 === 0 ? `${horizonMonths / 12} year${horizonMonths === 12 ? '' : 's'}` : `${horizonMonths} months`;
+
+        $('k-payment').textContent = K.money(payment);
+        $('k-payment-note').textContent = usePayment ? 'Your monthly payment' : 'From the remaining term';
+        $('k-payoff').textContent = prepayPayoffMonth === 0 ? 'At start' : duration(prepayPayoffMonth);
+        $('k-payoff-note').textContent = 'Interest saved vs. Plan B: ' + dollars(interestSaved);
+        $('k-gap').textContent = winner === 'tie' ? 'Even' : winner === 'invest' ? 'Invest +' + dollars(difference) : 'Pay off +' + dollars(-difference);
+        $('k-gap-note').textContent = 'Plan B minus Plan A after ' + horizonText;
+        $('k-breakeven').textContent = breakEvenPercent === null ? '—' : breakEvenPercent.toFixed(2) + '%';
+        $('k-breakeven-note').textContent = breakEvenPercent === null ? 'None: the plans are identical or do not cross from −50% to 100%' : 'Return that makes both plans equal';
+
+        $('horizon-note').textContent = 'Position after ' + horizonText + '. Net worth is investments minus debt left.';
+        K.table($('rows-summary'), [
+            ['Plan A: pay off first', dollars(prepay.debt), dollars(prepay.invest), dollars(prepay.netWorth)],
+            ['Plan B: invest first', dollars(invest.debt), dollars(invest.invest), dollars(invest.netWorth)]
+        ]);
+
+        K.chart($('chart'), {
+            labels: result.monthly.prepay.map(row => 'Month ' + row.month),
+            series: [
+                { name: 'Plan A: pay off first', values: result.monthly.prepay.map(row => row.netWorth), color: '#17664b' },
+                { name: 'Plan B: invest first', values: result.monthly.invest.map(row => row.netWorth), color: '#d19a4f', area: false }
+            ]
+        });
+
+        K.table($('rows-yearly'), result.yearly.map(row => [
+            row.month % 12 === 0 ? String(row.year) : `${row.year} (month ${row.month})`,
+            dollars(row.prepayDebt), dollars(row.prepayInvest), dollars(row.investDebt), dollars(row.investInvest)
+        ]));
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

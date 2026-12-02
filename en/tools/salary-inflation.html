@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Salary Inflation Calculator: Pay in Any Year's Dollars - Holdings Vista</title>
+<meta name="description" content="Use the salary inflation calculator to compare your pay with any past year: $100,000 in 2025 equals $47,338 in 1995 dollars.">
+<link rel="canonical" href="https://113688.xyz/en/tools/salary-inflation.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/salary-inflation.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<style>
+    .salary-result { padding:24px; background:var(--surface-2); }
+    .salary-result h2 { margin:0 0 8px; font:600 15px/1.6 var(--sans); }
+    .salary-result strong { display:block; font:600 clamp(32px,4vw,52px)/1.2 var(--mono); color:#17664b; overflow-wrap:anywhere; }
+    .salary-result p { margin:10px 0 0; font-size:13px; color:var(--text-secondary); }
+    .salary-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .salary-actions .cta-btn { cursor:pointer; }
+    .salary-actions .cta-btn:disabled { opacity:.5; cursor:default; }
+    .salary-copy-status { min-height:1.7em; }
+    .salary-bars { list-style:none; margin:16px 0 0; padding:0; }
+    .salary-bars li { margin:0 0 16px; }
+    .salary-bar-label { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:12px; }
+    .salary-bar-label b { white-space:nowrap; font:500 12px var(--mono); }
+    .salary-bar-track { position:relative; height:10px; background:#edf0e9; border-radius:4px; margin-top:7px; }
+    .salary-bar-track::after { content:''; position:absolute; left:var(--cpi-position); top:-3px; height:16px; width:2px; background:#d19a4f; }
+    .salary-bar-fill { display:block; height:100%; background:#17664b; border-radius:4px; }
+    .salary-missing { margin:12px 0 0; color:var(--text-dim); font-size:12px; }
+    .salary-income { padding:18px; }
+    .salary-income h2 { margin:0; font-size:15px; }
+    .salary-income p { margin:8px 0 0; font-size:13px; }
+    .salary-income small { display:block; margin-top:8px; color:var(--text-dim); }
+    .salary-page .guide-section, .salary-page .tool-shell { min-width:0; }
+    .salary-page #salary-output[hidden] { display:none; }
+</style>
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/salary-inflation.html#app","name":"Salary Inflation Calculator","url":"https://113688.xyz/en/tools/salary-inflation.html","description":"Use the salary inflation calculator to compare your pay with any past year: $100,000 in 2025 equals $47,338 in 1995 dollars.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Salary Inflation Calculator","item":"https://113688.xyz/en/tools/salary-inflation.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/salary-inflation.html#faq","mainEntity":[{"@type":"Question","name":"What is $100,000 in 1990 worth today?","acceptedAnswer":{"@type":"Answer","text":"$100,000 in 1990 equals $246,322 in 2025 dollars, using BLS CPI-U annual averages. This is an inflation adjusted salary comparison, before taxes or changes in your spending mix."}},{"@type":"Question","name":"Is $200K the new $100K?","acceptedAnswer":{"@type":"Answer","text":"The latest annual CPI reference year that meets the doubling threshold is 1997: $100,000 then equals $200,588 in 2025. For 1998, it equals $197,511. The claim depends on the starting year."}},{"@type":"Question","name":"Why did my rent rise more than inflation?","acceptedAnswer":{"@type":"Answer","text":"Rent is one part of the average CPI basket. From 2000 to 2025, the national rent index rose 136.4%, while all-items CPI rose 87.0%. Your location, lease and home can differ from the national rent index; a category index measures price change, not your actual bill."}},{"@type":"Question","name":"Does a raise that matches CPI keep me even?","acceptedAnswer":{"@type":"Answer","text":"Before taxes, a raise matching CPI preserves buying power for the average CPI basket. Since 1995, the required cumulative raise was 111.2% through 2025. Taxes, benefits, local prices and a different spending mix can change your personal result."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salary Inflation Calculator: Pay in Any Year's Dollars">
+<meta property="og:description" content="Use the salary inflation calculator to compare your pay with any past year: $100,000 in 2025 equals $47,338 in 1995 dollars.">
+<meta property="og:url" content="https://113688.xyz/en/tools/salary-inflation.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salary Inflation Calculator: Pay in Any Year's Dollars">
+<meta name="twitter:description" content="Use the salary inflation calculator to compare your pay with any past year: $100,000 in 2025 equals $47,338 in 1995 dollars.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page salary-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Salary Inflation Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Salary Inflation <span>Calculator</span></h1>
+    <p class="guide-lead">What your pay was worth the year you were born. Pick a year, compare your salary in both directions, and save a picture of your result.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Salary inflation inputs">
+            <h2>Your salary, in another year</h2>
+            <label class="field"><span>Birth year or any past year</span><div class="input-unit"><input name="year" type="number" inputmode="numeric" min="1950" max="2024" step="1" value="1995" required><em>year</em></div></label>
+            <label class="field"><span>Current annual salary</span><div class="input-unit"><input name="salary" type="number" inputmode="decimal" min="0" step="any" value="100000" required><em>$</em></div></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">“Today” means 2025 dollars, the latest annual CPI in this dataset. This compares before-tax buying power, not local living costs. Your inputs stay in your browser and in the share link you choose to copy.</p>
+        </form>
+
+        <div class="tool-output" id="salary-output">
+            <section class="salary-result" aria-labelledby="result-title" aria-live="polite">
+                <h2 id="result-title">Your salary today was worth this in your chosen year</h2>
+                <strong id="past-value">—</strong>
+                <p id="personal-comparison"></p>
+                <div class="salary-actions"><button class="cta-btn" type="button" id="download-result" disabled>Download result image</button><button class="cta-btn" type="button" id="copy-link" disabled>Copy share link</button></div>
+                <p class="salary-copy-status" id="share-status" role="status"></p>
+                <canvas id="result-canvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+            </section>
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small id="match-label">To match that salary from your chosen year, you'd need today</small><b id="today-value">—</b><em>In 2025 dollars</em></div>
+                <div class="kpi"><small id="inflation-label">Cumulative inflation</small><b id="cumulative">—</b><em id="annual-rate"></em></div>
+            </div>
+            <section class="salary-income" aria-labelledby="income-title" aria-live="polite">
+                <h2 id="income-title">How household incomes compare</h2>
+                <p id="income-values">—</p><p id="income-multiples"></p>
+                <small>Median household income can include multiple earners; it is not an individual salary or a percentile.</small>
+            </section>
+            <section class="chart-card" aria-labelledby="categories-title">
+                <div class="chart-head"><h2 id="categories-title">What got more expensive since your chosen year</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Category prices</span><span><i style="background:#d19a4f"></i>All-items CPI</span></div></div>
+                <p class="form-tip" id="cpi-comparison"></p>
+                <ol class="salary-bars" id="category-bars" aria-label="Category price multipliers, largest first"></ol>
+                <div id="missing-categories"></div>
+            </section>
+        </div>
+    </section>
+
+    <noscript><p class="form-tip">Enable JavaScript for a personal result and downloadable image. The tables and quick answers below work without it.</p></noscript>
+    <!--salary-inflation:method-->
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">How the salary inflation calculator works</h2><p>One salary, two directions, the same CPI ratio.</p></div></div>
+        <div class="formula-card light"><div class="formula-label">Inflation adjusted salary formulas</div><code>Salary in past-year dollars = current salary × CPI[past year] ÷ CPI[2025]<br>Past salary in 2025 dollars = past salary × CPI[2025] ÷ CPI[past year]<br>Cumulative inflation = (CPI[2025] ÷ CPI[past year] − 1) × 100<br>Average annual inflation = ((CPI[2025] ÷ CPI[past year])^(1 ÷ (2025 − past year)) − 1) × 100</code></div>
+        <p>Use either direction: what is your current salary in 1990 dollars, or what salary today would match the same dollar amount earned in 1990? The input amount stays the same; only the direction changes.</p>
+        <h3>Sources and annual averages</h3>
+        <p>Overall inflation uses <a href="https://www.bls.gov/cpi/">BLS CPI-U</a>, U.S. city average, all items, not seasonally adjusted (CUUR0000SA0), from the site's CPI annual file. The 2025 annual index is 321.943. The saved FRED category CSVs already contain calendar-year averages. Day care, college tuition and motor vehicle insurance use the article's saved BLS API annual summary, verified against the mean of its numeric monthly observations and retained at the saved precision.</p>
+        <p>BLS did not collect October 2025 data. No missing value is interpolated: the saved FRED annual values are used as supplied; the API snapshot averages 11 available months for day care and college tuition, and 10 for motor vehicle insurance because November is also absent in that snapshot. Earlier API years contain all 12 months. Category coverage begins with the first complete year in these local snapshots, not necessarily the historical start of the BLS series.</p>
+        <ul>
+            <li><a href="https://fred.stlouisfed.org/series/CUUR0000SEHA">Rent of primary residence</a>: CUUR0000SEHA; saved coverage starts 1990.</li>
+            <li><a href="https://data.bls.gov/timeseries/CUUR0000SEEB01">College tuition and fees</a>: CUUR0000SEEB01; saved coverage starts 1996.</li>
+            <li><a href="https://data.bls.gov/timeseries/CUUR0000SETE">Motor vehicle insurance</a>: CUUR0000SETE; saved coverage starts 1996.</li>
+            <li><a href="https://fred.stlouisfed.org/series/CUUR0000SEFV">Food away from home</a>: CUUR0000SEFV; saved coverage starts 1990.</li>
+            <li><a href="https://fred.stlouisfed.org/series/CUUR0000SEHF01">Electricity</a>: CUUR0000SEHF01; saved coverage starts 1990.</li>
+            <li><a href="https://fred.stlouisfed.org/series/CUUR0000SETA01">New vehicles</a>: CUUR0000SETA01; saved coverage starts 1990.</li>
+            <li><a href="https://fred.stlouisfed.org/series/CPIMEDNS">Medical care</a>: CPIMEDNS (BLS CUUR0000SAM); saved coverage starts 1990.</li>
+            <li><a href="https://data.bls.gov/timeseries/CUUR0000SEEB03">Day care and preschool</a>: CUUR0000SEEB03; saved coverage starts 1996.</li>
+            <li><a href="https://fred.stlouisfed.org/series/CUUR0000SAH1">Shelter</a>: CUUR0000SAH1; saved coverage starts 1990.</li>
+            <li><a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">Food at home</a>: CUUR0000SAF11; saved coverage starts 1990.</li>
+            <li><a href="https://fred.stlouisfed.org/series/MEHOINUSA646N">Median household income</a>: Census nominal, before-tax household income via FRED MEHOINUSA646N; saved coverage starts 1995, latest year 2025.</li>
+        </ul>
+        <h3>What this comparison leaves out</h3>
+        <p>CPI is an average basket, not your personal cost of living. Category indexes measure price change for comparable items, not your bills or how much you buy. Rent is part of shelter, so the category bars are not additive. Household income can include more than one earner; it is context for an individual salary, not a salary percentile. Taxes, benefits, location, changes in spending and future inflation are not modeled. Calculations retain full precision; dollars are displayed as whole dollars and percentages to one decimal.</p>
+        <p>For other amounts and year pairs, use the <a href="/en/tools/inflation.html">Inflation Calculator</a>. Read <a href="/en/learn/is-200k-the-new-100k.html">Is $200K the new $100K?</a> and <a href="/en/learn/inflation-since-2008.html">Inflation since 2008</a> for worked comparisons.</p>
+    </section>
+    <!--/salary-inflation:method-->
+    <!--salary-inflation:table-->
+    <section class="guide-section" aria-labelledby="salary-table-title">
+        <!-- Regenerate data, tables, quick answers, FAQ and metadata with both salary-inflation generators, then node _src/build.mjs. -->
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="salary-table-title">$100,000 today in each year's dollars (and what a $100,000 salary from that year equals today)</h2><p>Today means 2025 dollars throughout this page.</p></div></div>
+        <p>The first value converts a current salary back into the selected year's buying power; the second brings that year's salary forward. All dollar values are rounded to whole dollars.</p>
+        <div class="table-wrap" role="region" aria-label="Salary inflation comparisons by year" tabindex="0"><table>
+            <thead><tr><th scope="col">Year</th><th scope="col">$100K today → then</th><th scope="col">$100K then → today</th></tr></thead>
+            <tbody>
+                <tr id="salary-1950"><th scope="row"><a href="?year=1950&amp;salary=100000#calc" rel="nofollow">1950</a></th><td>$7,486</td><td>$1,335,863</td></tr>
+                <tr id="salary-1955"><th scope="row"><a href="?year=1955&amp;salary=100000#calc" rel="nofollow">1955</a></th><td>$8,324</td><td>$1,201,280</td></tr>
+                <tr id="salary-1960"><th scope="row"><a href="?year=1960&amp;salary=100000#calc" rel="nofollow">1960</a></th><td>$9,194</td><td>$1,087,645</td></tr>
+                <tr id="salary-1965"><th scope="row"><a href="?year=1965&amp;salary=100000#calc" rel="nofollow">1965</a></th><td>$9,784</td><td>$1,022,041</td></tr>
+                <tr id="salary-1970"><th scope="row"><a href="?year=1970&amp;salary=100000#calc" rel="nofollow">1970</a></th><td>$12,052</td><td>$829,750</td></tr>
+                <tr id="salary-1975"><th scope="row"><a href="?year=1975&amp;salary=100000#calc" rel="nofollow">1975</a></th><td>$16,711</td><td>$598,407</td></tr>
+                <tr id="salary-1980"><th scope="row"><a href="?year=1980&amp;salary=100000#calc" rel="nofollow">1980</a></th><td>$25,595</td><td>$390,708</td></tr>
+                <tr id="salary-1985"><th scope="row"><a href="?year=1985&amp;salary=100000#calc" rel="nofollow">1985</a></th><td>$33,422</td><td>$299,204</td></tr>
+                <tr id="salary-1990"><th scope="row"><a href="?year=1990&amp;salary=100000#calc" rel="nofollow">1990</a></th><td>$40,597</td><td>$246,322</td></tr>
+                <tr id="salary-1995"><th scope="row"><a href="?year=1995&amp;salary=100000#calc" rel="nofollow">1995</a></th><td>$47,338</td><td>$211,249</td></tr>
+                <tr id="salary-2000"><th scope="row"><a href="?year=2000&amp;salary=100000#calc" rel="nofollow">2000</a></th><td>$53,488</td><td>$186,959</td></tr>
+                <tr id="salary-2005"><th scope="row"><a href="?year=2005&amp;salary=100000#calc" rel="nofollow">2005</a></th><td>$60,663</td><td>$164,845</td></tr>
+                <tr id="salary-2010"><th scope="row"><a href="?year=2010&amp;salary=100000#calc" rel="nofollow">2010</a></th><td>$67,731</td><td>$147,642</td></tr>
+                <tr id="salary-2015"><th scope="row"><a href="?year=2015&amp;salary=100000#calc" rel="nofollow">2015</a></th><td>$73,621</td><td>$135,831</td></tr>
+                <tr id="salary-2020"><th scope="row"><a href="?year=2020&amp;salary=100000#calc" rel="nofollow">2020</a></th><td>$80,390</td><td>$124,393</td></tr>
+                <tr id="salary-2024"><th scope="row"><a href="?year=2024&amp;salary=100000#calc" rel="nofollow">2024</a></th><td>$97,436</td><td>$102,631</td></tr>
+            </tbody>
+        </table></div>
+        <h3 style="margin-top:28px">Prices since 1995 / 2000 / 2010 by category</h3>
+        <p>Each multiplier is the 2025 price index divided by the starting year's annual average. A missing cell means the saved series does not cover that year; it is not a zero increase.</p>
+        <div class="table-wrap" role="region" aria-label="Category price multiples to 2025" tabindex="0"><table>
+            <thead><tr><th scope="col">Category</th><th scope="col">1995 → 2025</th><th scope="col">2000 → 2025</th><th scope="col">2010 → 2025</th></tr></thead>
+            <tbody>
+                <tr id="category-all-items"><th scope="row">All items (CPI-U)</th><td>×2.11</td><td>×1.87</td><td>×1.48</td></tr>
+                <tr id="category-rent"><th scope="row">Rent of primary residence</th><td>×2.76</td><td>×2.36</td><td>×1.74</td></tr>
+                <tr id="category-college"><th scope="row">College tuition and fees</th><td>No data before 1996</td><td>×2.88</td><td>×1.50</td></tr>
+                <tr id="category-insurance"><th scope="row">Motor vehicle insurance</th><td>No data before 1996</td><td>×3.48</td><td>×2.38</td></tr>
+                <tr id="category-dining"><th scope="row">Food away from home</th><td>×2.57</td><td>×2.26</td><td>×1.69</td></tr>
+                <tr id="category-electricity"><th scope="row">Electricity</th><td>×2.25</td><td>×2.27</td><td>×1.51</td></tr>
+                <tr id="category-vehicles"><th scope="row">New vehicles</th><td>×1.27</td><td>×1.25</td><td>×1.29</td></tr>
+                <tr id="category-medical"><th scope="row">Medical care</th><td>×2.63</td><td>×2.22</td><td>×1.49</td></tr>
+                <tr id="category-daycare"><th scope="row">Day care and preschool</th><td>No data before 1996</td><td>×2.47</td><td>×1.61</td></tr>
+                <tr id="category-shelter"><th scope="row">Shelter</th><td>×2.51</td><td>×2.15</td><td>×1.67</td></tr>
+                <tr id="category-groceries"><th scope="row">Food at home</th><td>×2.11</td><td>×1.87</td><td>×1.45</td></tr>
+            </tbody>
+        </table></div>
+        <h3 style="margin-top:28px">Quick answers</h3>
+        <ul>
+            <li><a href="?year=1995&amp;salary=100000#calc" rel="nofollow">$100,000 in 2025 = $47,338 in 1995 dollars.</a></li>
+            <li><a href="?year=2000&amp;salary=100000#calc" rel="nofollow">A $100,000 salary in 2000 equals $186,959 in 2025 dollars.</a></li>
+            <li><a href="?year=1997&amp;salary=100000#calc" rel="nofollow">Is $200K the new $100K? Only versus 1997 or earlier by annual CPI: $100,000 then equals $200,588 in 2025.</a></li>
+        </ul>
+    </section>
+    <!--/salary-inflation:table-->
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">03</span><div><h2 id="faq-title">Frequently asked questions</h2></div></div>
+    <!--salary-inflation:faq-->
+        <details><summary>What is $100,000 in 1990 worth today?</summary><p>$100,000 in 1990 equals $246,322 in 2025 dollars, using BLS CPI-U annual averages. This is an inflation adjusted salary comparison, before taxes or changes in your spending mix.</p></details>
+        <details><summary>Is $200K the new $100K?</summary><p>The latest annual CPI reference year that meets the doubling threshold is 1997: $100,000 then equals $200,588 in 2025. For 1998, it equals $197,511. The claim depends on the starting year.</p></details>
+        <details><summary>Why did my rent rise more than inflation?</summary><p>Rent is one part of the average CPI basket. From 2000 to 2025, the national rent index rose 136.4%, while all-items CPI rose 87.0%. Your location, lease and home can differ from the national rent index; a category index measures price change, not your actual bill.</p></details>
+        <details><summary>Does a raise that matches CPI keep me even?</summary><p>Before taxes, a raise matching CPI preserves buying power for the average CPI basket. Since 1995, the required cumulative raise was 111.2% through 2025. Taxes, benefits, local prices and a different spending mix can change your personal result.</p></details>
+    <!--/salary-inflation:faq-->
+    </section>
+
+<!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/is-200k-the-new-100k.html">Is $200K the New $100K? Only Against 1997 Prices</a></li><li><a href="/en/learn/inflation-since-2008.html">Inflation Since 2008: What $100 Is Worth Today</a></li></ul>
+    </section>
+<!--/build:guides-->
+<!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html" aria-current="page">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+</main>
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script src="/en/tools/cpi-u-annual.js"></script>
+<script src="/en/tools/salary-inflation-data.js?v=20261020-1"></script>
+<script src="/en/tools/salary-inflation-engine.js?v=20261020-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit, $ = id => document.getElementById(id);
+    const money = value => '$' + Math.round(value).toLocaleString('en-US');
+    const multiple = value => '×' + value.toFixed(2);
+    let result = null;
+
+    K.bind($('calc'), inputs => {
+        try {
+            result = window.SalaryInflationCalc.calculate(inputs, window.CPI_U_ANNUAL, window.SALARY_INFLATION_DATA);
+        } catch (error) {
+            result = null;
+            $('form-error').textContent = error.message;
+            $('salary-output').hidden = true;
+            $('download-result').disabled = $('copy-link').disabled = true;
+            return;
+        }
+        $('form-error').textContent = '';
+        $('salary-output').hidden = false;
+        $('download-result').disabled = $('copy-link').disabled = false;
+        $('share-status').textContent = '';
+        const r = result;
+        $('result-title').textContent = `Your ${money(r.salary)} today was worth this in ${r.year}`;
+        K.countTo($('past-value'), r.pastValue, money);
+        $('personal-comparison').textContent = `In ${r.year} dollars, your ${money(r.salary)} salary has the buying power of ${money(r.pastValue)}. Today means ${r.baseYear}.`;
+        $('match-label').textContent = `To match ${money(r.salary)} from ${r.year}, you'd need today`;
+        K.countTo($('today-value'), r.todayEquivalent, money);
+        $('inflation-label').textContent = `Cumulative inflation since ${r.year}`;
+        $('cumulative').textContent = r.cumulativeInflation.toFixed(1) + '%';
+        $('annual-rate').textContent = r.annualRate.toFixed(1) + '% average annual rate';
+        $('income-values').textContent = r.income ? `Median household income: ${money(r.income.past)} in ${r.year} → ${money(r.income.latest)} in ${r.income.year}.` : `No median household income data before ${window.SALARY_INFLATION_DATA.income.firstYear} in this dataset.`;
+        $('income-multiples').textContent = r.income ? `From ${r.year} to ${r.income.year}, incomes rose ${multiple(r.income.multiple)}, prices ${multiple(r.income.priceMultiple)}.` : '';
+        $('categories-title').textContent = `What got more expensive since ${r.year}`;
+        $('cpi-comparison').textContent = `All-items CPI: ${multiple(r.priceMultiple)} from ${r.year} to ${r.baseYear}. The gold line marks this multiple on every bar; category bars share one scale from zero.`;
+        const available = r.categories.filter(category => category.multiplier !== null);
+        const max = Math.max(r.priceMultiple, ...available.map(category => category.multiplier)) * 1.06;
+        $('category-bars').style.setProperty('--cpi-position', (r.priceMultiple / max * 100) + '%');
+        $('category-bars').innerHTML = available.map(category => `<li><div class="salary-bar-label"><span>${category.label}</span><b>${multiple(category.multiplier)}</b></div><div class="salary-bar-track" aria-hidden="true"><span class="salary-bar-fill" style="width:${category.multiplier / max * 100}%"></span></div></li>`).join('');
+        $('missing-categories').innerHTML = r.categories.filter(category => category.multiplier === null).map(category => `<p class="salary-missing">${category.label}: no data before ${category.firstYear}.</p>`).join('');
+    });
+
+    $('copy-link').addEventListener('click', async () => {
+        if (!result) return;
+        try {
+            await navigator.clipboard.writeText(location.href);
+            $('share-status').textContent = 'Share link copied with your year and salary.';
+        } catch (error) {
+            $('share-status').textContent = 'Copy the address bar link to share your current inputs.';
+        }
+    });
+
+    $('download-result').addEventListener('click', async () => {
+        if (!result) return;
+        const r = result;
+        await document.fonts.ready;
+        const canvas = $('result-canvas'), ctx = canvas.getContext('2d');
+        const font = getComputedStyle(document.body).fontFamily;
+        const text = (value, x, y, size, color = '#17664b', weight = 600, maxWidth = 936) => {
+            ctx.font = `${weight} ${size}px ${font}`;
+            ctx.fillStyle = color;
+            ctx.fillText(value, x, y, maxWidth);
+        };
+        ctx.fillStyle = '#f6f7f2'; ctx.fillRect(0, 0, 1080, 1350);
+        ctx.fillStyle = '#17664b'; ctx.fillRect(0, 0, 1080, 18);
+        text('HOLDINGS VISTA', 72, 98, 26);
+        text('Your salary, back in time.', 72, 180, 48);
+        text(`${money(r.salary)} in ${r.baseYear}`, 72, 255, 44);
+        text(`had the buying power of`, 72, 310, 30, '#52645c', 500);
+        text(money(r.pastValue), 72, 420, 94);
+        text(`in ${r.year} dollars.`, 72, 478, 42);
+        ctx.fillStyle = '#d19a4f'; ctx.fillRect(72, 525, 936, 3);
+        text(`To match ${money(r.salary)} from ${r.year}:`, 72, 586, 30);
+        text(`${money(r.todayEquivalent)} in ${r.baseYear}`, 72, 651, 49);
+        text(`Prices +${r.cumulativeInflation.toFixed(1)}%  ·  ${r.annualRate.toFixed(1)}% / year`, 72, 713, 30, '#52645c', 500);
+        text(`What got more expensive since ${r.year}`, 72, 802, 30);
+        const top = r.categories.filter(category => category.multiplier !== null).slice(0, 4);
+        const max = Math.max(r.priceMultiple, ...top.map(category => category.multiplier));
+        top.forEach((category, i) => {
+            const y = 855 + i * 72;
+            text(category.label, 72, y, 25, '#17664b', 500, 755);
+            text(multiple(category.multiplier), 856, y, 28, '#17664b', 600, 152);
+            ctx.fillStyle = '#17664b'; ctx.fillRect(72, y + 16, category.multiplier / max * 936, 8);
+        });
+        if (!top.length) {
+            text('No category data for this year in the saved dataset.', 72, 865, 26, '#52645c', 500);
+            text(`All-items CPI: ${multiple(r.priceMultiple)}`, 72, 925, 32);
+        }
+        text(`U.S. annual averages · ${r.baseYear} reference dollars · before tax`, 72, 1185, 22, '#52645c', 500);
+        text('Sources: BLS CPI-U / FRED. Your spending mix may differ.', 72, 1223, 21, '#52645c', 500);
+        text('113688.xyz/en/tools/salary-inflation.html', 72, 1292, 25);
+        canvas.toBlob(blob => {
+            if (!blob) { $('share-status').textContent = 'Could not create the image. Please try again.'; return; }
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = `salary-inflation-${r.year}-${Math.round(r.salary)}.png`;
+            document.body.appendChild(link); link.click(); link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            $('share-status').textContent = 'Your result image is ready to share.';
+        }, 'image/png');
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

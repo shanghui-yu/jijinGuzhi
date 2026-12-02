@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>复利计算器 · 本金与每年追加投资增长测算 - 持仓视界</title>
+<meta name="description" content="免费复利计算器：输入初始本金、每年追加金额、年化收益率、复利频率和年限，计算最终资产与复利收益，查看逐年增长曲线。本地计算，无需注册。">
+<link rel="canonical" href="https://113688.xyz/tools/compound.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/compound.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/compound.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/compound.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-1">
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">跳至计算器</a>
+<header class="app-header">
+    <a class="app-title" href="/zh/" aria-label="持仓视界首页"><span class="brand-mark">值</span><span class="title-copy"><strong>持仓视界</strong><small>TOOLS / MARKETS</small></span></a>
+    <nav class="header-nav" aria-label="主导航"><a href="/zh/">基金工具</a><a class="active" href="/tools/">理财工具</a><a href="/learn/">理财知识</a><a href="/method.html">使用指南</a></nav>
+    <nav class="lang-switch" aria-label="语言 / Language"><span class="is-current" lang="zh-CN" aria-current="true">中文</span><a href="/en/tools/compound.html" lang="en" hreflang="en">EN</a></nav>
+    <a class="back-to-tools" href="/tools/">全部工具 ↗</a>
+</header>
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="guide-eyebrow">CALCULATOR / 理财工具</p>
+    <h1 id="tool-title">复利<span>计算器</span></h1>
+    <p class="guide-lead">输入初始本金与每年追加金额，看看在不同复利频率下，资产会怎样滚动增长。</p>
+    <div class="tool-badges"><span>本地计算</span><span>无需注册</span><span>链接可分享当前参数</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="复利参数">
+            <h2>复利参数</h2>
+            <label class="field"><span>初始本金</span><div class="input-unit"><input name="principal" type="number" inputmode="decimal" min="0" step="1000" value="100000" required><em>元</em></div></label>
+            <label class="field"><span>每年追加<small>每年年末追加</small></span><div class="input-unit"><input name="yearly" type="number" inputmode="decimal" min="0" step="1000" value="12000" required><em>元</em></div></label>
+            <label class="field"><span>年化收益率<small>名义年利率，可填负数</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="8" required><em>%</em></div></label>
+            <fieldset class="seg"><legend>复利频率</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="freq" value="1"><span>每年</span></label>
+                    <label><input type="radio" name="freq" value="4"><span>每季</span></label>
+                    <label><input type="radio" name="freq" value="12" checked><span>每月</span></label>
+                    <label><input type="radio" name="freq" value="365"><span>每日</span></label>
+                </div>
+            </fieldset>
+            <label class="field"><span>年限<small>1–60 年</small></span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="60" step="1" value="20" required><em>年</em></div>
+                <input type="range" min="1" max="60" step="1" data-sync="years" aria-label="拖动调整年限"></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">追加金额在每年年末投入，当年不计利息。年化收益率是假设值，不代表任何产品的实际或未来收益。</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>最终资产</small><b id="k-final">—</b><em id="k-eff"></em></div>
+                <div class="kpi"><small>本金合计</small><b id="k-paid">—</b><em>初始本金 + 各年追加</em></div>
+                <div class="kpi"><small>复利收益</small><b id="k-profit">—</b><em>最终资产 − 本金合计</em></div>
+                <div class="kpi"><small>资产翻倍年数</small><b id="k-double">—</b><em id="k-rule"></em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>资产增长曲线</h2><div class="chart-legend"><span><i style="background:#17664b"></i>总资产</span><span><i style="background:#d19a4f"></i>本金合计</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>逐年明细</summary>
+                <div class="table-wrap"><table><thead><tr><th>年份</th><th>本金合计</th><th>当年收益</th><th>年末资产</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">计算方法</h2><p>初始本金持续复利增长，每年年末追加的资金从下一年起参与增长。</p></div></div>
+        <div class="formula-card light">
+            <p class="formula-label">最终资产</p>
+            <code>FV = P × (1 + i)ⁿ + C × [(1 + i)ⁿ − 1] ÷ i</code>
+        </div>
+        <ul>
+            <li><strong>P</strong>：初始本金；<strong>C</strong>：每年年末追加的金额；<strong>n</strong>：年限。</li>
+            <li><strong>i</strong>：实际年化收益率，即一年复利后的真实增幅。页面逐年递推：V<sub>y</sub> = V<sub>y−1</sub> × (1 + i) + C，V<sub>0</sub> = P。</li>
+            <li>名义年利率 R 按每年复利 m 次折算：i = (1 + R ÷ m)^m − 1。每年复利 1 次时，i 等于 R。</li>
+            <li>i 为 0 时，最终资产等于本金合计。</li>
+        </ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">常见问题</h2><p>关于复利测算的几个要点。</p></div></div>
+        <details><summary>72 法则是什么？</summary><p>72 法则是估算翻倍时间的经验方法：翻倍年数约等于 72 ÷ 年化收益率（以百分数计）。它是近似值，本页同时给出按公式 ln2 ÷ ln(1 + i) 精确计算的翻倍年数，两者会有小幅差异。</p></details>
+        <details><summary>复利频率影响有多大？</summary><p>在名义年利率相同的情况下，复利次数越多，实际年化越高，但提升幅度会逐渐变小，从每月到每日的差别通常远小于从每年到每月的差别。可以在表单中切换频率，直接对比结果。</p></details>
+        <details><summary>通胀如何考虑？</summary><p>本页结果是名义金额，未扣除通胀。可以用「实际收益率 ≈ 名义收益率 − 通胀率」做近似：把年化收益率填成扣除通胀后的数值，得到的结果更接近按当前购买力衡量的资产。</p></details>
+        <details><summary>结果代表真实收益吗？</summary><p>不代表。计算器只做数学推演，假设收益率在整个期间保持不变，并且不含税费、手续费和波动。真实投资的收益会随时间起伏，过往表现不代表未来。</p></details>
+    </section>
+
+    <nav class="related-tools" aria-label="其他理财工具">
+        <a href="/tools/dca.html"><strong>定投收益计算器</strong><small>每期投入的复利增长</small></a>
+        <a href="/tools/compound.html" aria-current="page"><strong>复利计算器</strong><small>本金与每年追加的增长</small></a>
+        <a href="/tools/mortgage.html"><strong>房贷计算器</strong><small>等额本息与等额本金</small></a>
+        <a href="/tools/return.html"><strong>收益率计算器</strong><small>年化收益与回本涨幅</small></a>
+    </nav>
+</main>
+
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <p class="footer-legal-copy">计算结果仅供参考，不构成投资建议。</p>
+</footer>
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    function simulate(principal, yearly, eff, years) {
+        const labels = ['开始'], paidArr = [principal], value = [principal], rows = [];
+        let v = principal;
+        for (let y = 1; y <= years; y++) {
+            const prev = v;
+            v = prev * (1 + eff) + yearly;
+            const paid = principal + yearly * y;
+            const gain = v - prev - yearly;
+            labels.push('第' + y + '年'); paidArr.push(paid); value.push(v);
+            rows.push([`第 ${y} 年`, K.money(paid), `<span class="${K.profitClass(gain)}">${K.signedMoney(gain)}</span>`, K.money(v)]);
+        }
+        return { labels, paidArr, value, rows, final: v, paid: principal + yearly * years };
+    }
+
+    K.bind($('calc'), ({ principal, yearly, rate, freq, years }) => {
+        const m = parseInt(freq, 10) || 12;
+        const error = !(principal >= 0) ? '初始本金不能为负数。'
+            : !(yearly >= 0) ? '每年追加金额不能为负数。'
+            : !(principal + yearly > 0) ? '初始本金和每年追加金额不能同时为 0。'
+            : !(rate >= -50 && rate <= 50) ? '年化收益率需在 -50% 到 50% 之间。'
+            : !(years >= 1 && years <= 60) ? '年限需在 1 到 60 年之间。' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        years = Math.round(years);
+        const eff = Math.pow(1 + rate / 100 / m, m) - 1;
+        const s = simulate(principal, yearly, eff, years);
+        const profit = s.final - s.paid;
+        K.countTo($('k-final'), s.final, K.money);
+        K.countTo($('k-paid'), s.paid, K.money);
+        K.countTo($('k-profit'), profit, K.signedMoney);
+        $('k-profit').className = K.profitClass(profit);
+        $('k-eff').textContent = `实际年化 ${K.pct(eff * 100, 2)}`;
+        if (eff > 0) {
+            $('k-double').textContent = (Math.log(2) / Math.log(1 + eff)).toFixed(1) + ' 年';
+        } else {
+            $('k-double').textContent = '—';
+        }
+        $('k-rule').textContent = rate > 0 ? `72 法则估算 ${(72 / rate).toFixed(1)} 年` : '72 法则需收益率大于 0';
+        K.chart($('chart'), { labels: s.labels, series: [
+            { name: '总资产', values: s.value, color: '#17664b' },
+            { name: '本金合计', values: s.paidArr, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), s.rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

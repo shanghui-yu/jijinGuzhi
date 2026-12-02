@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>DCA Calculator · Weekly and Monthly Investing Growth - Holdings Vista</title>
+<meta name="description" content="Free dollar-cost averaging calculator: set a weekly, biweekly, or monthly contribution, an assumed return, and years to see ending balance and gains.">
+<link rel="canonical" href="https://113688.xyz/en/tools/dca.html">
+<link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/dca.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/dca.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/dca.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/dca.html#app","name":"DCA Calculator","url":"https://113688.xyz/en/tools/dca.html","description":"Free dollar-cost averaging calculator: set a weekly, biweekly, or monthly contribution, an assumed return, and years to see ending balance and gains.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"DCA Calculator","item":"https://113688.xyz/en/tools/dca.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/dca.html#faq","mainEntity":[{"@type":"Question","name":"What annual return should I enter?","acceptedAnswer":{"@type":"Answer","text":"This calculator is only a scenario model. Try conservative, middle, and optimistic assumptions instead of treating any single return as certain. Past performance does not guarantee future results."}},{"@type":"Question","name":"Does this include fees or taxes?","acceptedAnswer":{"@type":"Answer","text":"No. Brokerage fees, fund expense ratios, taxes, and account rules can reduce real-world results. You can approximate their effect by lowering the assumed annual return."}},{"@type":"Question","name":"Is a higher contribution frequency better?","acceptedAnswer":{"@type":"Answer","text":"If the total amount invested per year is the same, weekly, biweekly, and monthly schedules usually end close to each other over long periods. Higher frequency spreads entry points more finely, but the return assumption and total contribution matter more."}},{"@type":"Question","name":"Is the return shown here the same as an annualized return?","acceptedAnswer":{"@type":"Answer","text":"No. The return on contributions shown above is total gain divided by total contributions. Because each contribution is invested at a different time, it should not be read as an annualized return. Use the return calculator for holding-period annualization."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="DCA Calculator · Weekly and Monthly Investing Growth">
+<meta property="og:description" content="Free dollar-cost averaging calculator: set a weekly, biweekly, or monthly contribution, an assumed return, and years to see ending balance and gains.">
+<meta property="og:url" content="https://113688.xyz/en/tools/dca.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DCA Calculator · Weekly and Monthly Investing Growth">
+<meta name="twitter:description" content="Free dollar-cost averaging calculator: set a weekly, biweekly, or monthly contribution, an assumed return, and years to see ending balance and gains.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/dca.html" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">DCA Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">DCA <span>Calculator</span></h1>
+    <p class="guide-lead">Set a recurring contribution, frequency, and assumed annual return to estimate how much regular investing could accumulate over time.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="DCA inputs">
+            <h2>DCA inputs</h2>
+            <label class="field"><span>Contribution per period</span><div class="input-unit"><input name="amount" type="number" inputmode="decimal" min="0" step="100" value="500" required><em>$</em></div></label>
+            <fieldset class="seg"><legend>Contribution frequency</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="freq" value="52"><span>Weekly</span></label>
+                    <label><input type="radio" name="freq" value="26"><span>Biweekly</span></label>
+                    <label><input type="radio" name="freq" value="12" checked><span>Monthly</span></label>
+                </div>
+            </fieldset>
+            <label class="field"><span>Assumed annual return<small>Negative values allowed</small></span><div class="input-unit"><input name="rate" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="7" required><em>%</em></div></label>
+            <label class="field"><span>Investment period<small>1-50 years</small></span><div class="input-unit"><input name="years" type="number" inputmode="numeric" min="1" max="50" step="1" value="20" required><em>years</em></div>
+                <input type="range" min="1" max="50" step="1" data-sync="years" aria-label="Adjust investment period"></label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Assumes each contribution is invested at the start of the period and returns are reinvested. The annual return is an assumption, not a forecast or guarantee.</p>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Ending balance</small><b id="k-final">—</b><em id="k-periods"></em></div>
+                <div class="kpi"><small>Total contributions</small><b id="k-invested">—</b></div>
+                <div class="kpi"><small>Total gain</small><b id="k-profit">—</b></div>
+                <div class="kpi"><small>Return on contributions</small><b id="k-return">—</b><em>Gain ÷ total contributions</em></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Balance growth chart</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Ending balance</span><span><i style="background:#d19a4f"></i>Total contributions</span></div></div>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly details</summary>
+                <div class="table-wrap"><table><thead><tr><th>Year</th><th>Total contributions</th><th>Year-end balance</th><th>Total gain</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>DCA works like an annuity due: each contribution is invested at the start of its period and compounds from there.</p></div></div>
+        <div class="formula-card light">
+            <p class="formula-label">Ending balance</p>
+            <code>FV = A × [(1 + r)ⁿ − 1] ÷ r × (1 + r)</code>
+        </div>
+        <ul>
+            <li><strong>A</strong>: contribution per period; <strong>n</strong>: total periods = years × periods per year (52 weekly, 26 biweekly, 12 monthly).</li>
+            <li><strong>r</strong>: return per period, converted from annual return R by compounding: r = (1 + R)^(1 ÷ periods per year) − 1.</li>
+            <li>When the annual return is 0, the ending balance equals total contributions.</li>
+        </ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>A few useful notes about recurring-investment modeling.</p></div></div>
+        <details><summary>What annual return should I enter?</summary><p>This calculator is only a scenario model. Try conservative, middle, and optimistic assumptions instead of treating any single return as certain. Past performance does not guarantee future results.</p></details>
+        <details><summary>Does this include fees or taxes?</summary><p>No. Brokerage fees, fund expense ratios, taxes, and account rules can reduce real-world results. You can approximate their effect by lowering the assumed annual return.</p></details>
+        <details><summary>Is a higher contribution frequency better?</summary><p>If the total amount invested per year is the same, weekly, biweekly, and monthly schedules usually end close to each other over long periods. Higher frequency spreads entry points more finely, but the return assumption and total contribution matter more.</p></details>
+        <details><summary>Is the return shown here the same as an annualized return?</summary><p>No. The return on contributions shown above is total gain divided by total contributions. Because each contribution is invested at a different time, it should not be read as an annualized return. Use the return calculator for holding-period annualization.</p></details>
+    </section>
+
+    <!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/dca-frequency.html">Weekly vs. Monthly DCA: Does Frequency Matter?</a></li><li><a href="/en/learn/pay-off-mortgage-or-invest.html">Pay Off the Mortgage Early or Invest? The Math</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html" aria-current="page">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+
+    function simulate(amount, perYear, annualRate, years) {
+        const r = Math.pow(1 + annualRate / 100, 1 / perYear) - 1;
+        const labels = ['Start'], invested = [0], value = [0], rows = [];
+        let v = 0, paid = 0;
+        for (let y = 1; y <= years; y++) {
+            for (let k = 0; k < perYear; k++) { v = (v + amount) * (1 + r); paid += amount; }
+            labels.push('Year ' + y); invested.push(paid); value.push(v);
+            rows.push([`Year ${y}`, K.money(paid), K.money(v), `<span class="${K.profitClass(v - paid)}">${K.signedMoney(v - paid)}</span>`]);
+        }
+        return { labels, invested, value, rows, final: v, paid };
+    }
+
+    K.bind($('calc'), ({ amount, freq, rate, years }) => {
+        const perYear = parseInt(freq, 10) || 12;
+        const error = !(amount > 0) ? 'Enter a contribution amount greater than 0.'
+            : !(rate > -100 && rate <= 100) ? 'Annual return must be between -100% and 100%.'
+            : !(years >= 1 && years <= 50) ? 'Investment period must be between 1 and 50 years.' : '';
+        $('form-error').textContent = error;
+        if (error) return;
+        years = Math.round(years);
+        const s = simulate(amount, perYear, rate, years);
+        const profit = s.final - s.paid;
+        K.countTo($('k-final'), s.final, K.money);
+        K.countTo($('k-invested'), s.paid, K.money);
+        K.countTo($('k-profit'), profit, K.signedMoney);
+        $('k-profit').className = K.profitClass(profit);
+        $('k-return').textContent = K.pct(profit / s.paid * 100, 2, true);
+        $('k-return').className = K.profitClass(profit);
+        $('k-periods').textContent = `${perYear * years} payments`;
+        K.chart($('chart'), { labels: s.labels, series: [
+            { name: 'Ending balance', values: s.value, color: '#17664b' },
+            { name: 'Total contributions', values: s.invested, color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), s.rows);
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>

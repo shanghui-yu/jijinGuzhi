@@ -1,0 +1,1915 @@
+[
+  {
+    "code": "005827",
+    "name": "易方达蓝筹精选混合",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.3289",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_CWZB.php?symbol=005827",
+    "navChange": "-0.51%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 6.37
+      },
+      {
+        "code": "00883",
+        "name": "中国海洋石油",
+        "weight": 6.22
+      },
+      {
+        "code": "00700",
+        "name": "腾讯控股",
+        "weight": 6.06
+      },
+      {
+        "code": "09987",
+        "name": "百胜中国",
+        "weight": 5.71
+      },
+      {
+        "code": "000568",
+        "name": "泸州老窖",
+        "weight": 4.58
+      }
+    ],
+    "summary": "易方达蓝筹精选混合（005827）最新单位净值 1.3289 元（2026-11-25，日涨跌 -0.51%）。免费免登录查今日盘中实时估值，重仓涵盖贵州茅台、中国海洋石油、腾讯控股等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "012348",
+    "name": "天弘恒生科技ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.4638",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_ZCPZ.php?symbol=012348",
+    "navChange": "-2.48%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "天弘恒生科技ETF",
+    "summary": "天弘恒生科技ETF联接A（012348）最新单位净值 0.4638 元（2026-11-25，日涨跌 -2.48%）。免费免登录查今日盘中实时估值，主要跟踪天弘恒生科技ETF，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "000961",
+    "name": "天弘沪深300ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.4221",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_SGSH.php?symbol=000961",
+    "navChange": "-1.58%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "沪深300ETF天弘",
+    "topHoldings": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "weight": 0.14
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight": 0.1
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 0.09
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 0.08
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight": 0.06
+      }
+    ],
+    "summary": "天弘沪深300ETF联接A（000961）最新单位净值 1.4221 元（2026-11-25，日涨跌 -1.58%）。免费免登录查今日盘中实时估值，主要跟踪沪深300ETF天弘，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "002611",
+    "name": "博时黄金ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.3739",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=002611",
+    "navChange": "-2.62%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "黄金ETF博时",
+    "summary": "博时黄金ETF联接C（002611）最新单位净值 2.3739 元（2026-11-25，日涨跌 -2.62%）。免费免登录查今日盘中实时估值，主要跟踪黄金ETF博时，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "018125",
+    "name": "永赢先进制造智选混合发起C",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.8028",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=018125",
+    "navChange": "-7.18%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "301550",
+        "name": "斯菱智驱",
+        "weight": 9.65
+      },
+      {
+        "code": "603179",
+        "name": "新泉股份",
+        "weight": 9.53
+      },
+      {
+        "code": "688322",
+        "name": "奥比中光",
+        "weight": 7.67
+      },
+      {
+        "code": "603009",
+        "name": "北特科技",
+        "weight": 7.04
+      },
+      {
+        "code": "688017",
+        "name": "绿的谐波",
+        "weight": 6.1
+      }
+    ],
+    "summary": "永赢先进制造智选混合发起C（018125）最新单位净值 1.8028 元（2026-11-25，日涨跌 -7.18%）。免费免登录查今日盘中实时估值，重仓涵盖斯菱智驱、新泉股份、奥比中光等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "161725",
+    "name": "招商中证白酒指数(LOF)A",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "0.5721",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=161725",
+    "navChange": "+0.85%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 18.54
+      },
+      {
+        "code": "600809",
+        "name": "山西汾酒",
+        "weight": 17.92
+      },
+      {
+        "code": "000568",
+        "name": "泸州老窖",
+        "weight": 15.37
+      },
+      {
+        "code": "000858",
+        "name": "五粮液",
+        "weight": 9.05
+      },
+      {
+        "code": "002304",
+        "name": "洋河股份",
+        "weight": 7.83
+      }
+    ],
+    "summary": "招商中证白酒指数(LOF)A（161725）最新单位净值 0.5721 元（2026-11-25，日涨跌 +0.85%）。免费免登录查今日盘中实时估值，重仓涵盖贵州茅台、山西汾酒、泸州老窖等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "001875",
+    "name": "前海开源沪港深优势精选混合A",
+    "category": "港股/跨境混合",
+    "navDate": "2026-11-25",
+    "nav": "1.1200",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=001875",
+    "navChange": "-1.67%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "09926",
+        "name": "康方生物",
+        "weight": 9.83
+      },
+      {
+        "code": "00700",
+        "name": "腾讯控股",
+        "weight": 9.42
+      },
+      {
+        "code": "601918",
+        "name": "新集能源",
+        "weight": 9.22
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 8.13
+      },
+      {
+        "code": "000423",
+        "name": "东阿阿胶",
+        "weight": 6.78
+      }
+    ],
+    "summary": "前海开源沪港深优势精选混合A（001875）最新单位净值 1.1200 元（2026-11-25，日涨跌 -1.67%）。免费免登录查今日盘中实时估值，重仓涵盖康方生物、腾讯控股、新集能源等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "320007",
+    "name": "诺安成长混合A",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "2.1570",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=320007",
+    "navChange": "-3.58%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "688981",
+        "name": "中芯国际",
+        "weight": 5.73
+      },
+      {
+        "code": "301269",
+        "name": "华大九天",
+        "weight": 5.52
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight": 5.26
+      },
+      {
+        "code": "002371",
+        "name": "北方华创",
+        "weight": 5.19
+      },
+      {
+        "code": "300661",
+        "name": "圣邦股份",
+        "weight": 5.19
+      }
+    ],
+    "summary": "诺安成长混合A（320007）最新单位净值 2.1570 元（2026-11-25，日涨跌 -3.58%）。免费免登录查今日盘中实时估值，重仓涵盖中芯国际、华大九天、中微公司等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "001594",
+    "name": "天弘中证银行ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.0093",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=001594",
+    "navChange": "+0.08%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "银行ETF天弘",
+    "topHoldings": [
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "weight": 0.32
+      },
+      {
+        "code": "601166",
+        "name": "兴业银行",
+        "weight": 0.19
+      },
+      {
+        "code": "601398",
+        "name": "工商银行",
+        "weight": 0.17
+      },
+      {
+        "code": "601288",
+        "name": "农业银行",
+        "weight": 0.13
+      },
+      {
+        "code": "601328",
+        "name": "交通银行",
+        "weight": 0.13
+      }
+    ],
+    "summary": "天弘中证银行ETF联接A（001594）最新单位净值 2.0093 元（2026-11-25，日涨跌 +0.08%）。免费免登录查今日盘中实时估值，主要跟踪银行ETF天弘，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "011452",
+    "name": "华泰柏瑞质量成长C",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.4268",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=011452",
+    "navChange": "-1.86%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "688808",
+        "name": "联讯仪器",
+        "weight": 9.59
+      },
+      {
+        "code": "688498",
+        "name": "源杰科技",
+        "weight": 9.09
+      },
+      {
+        "code": "06869",
+        "name": "长飞光纤光缆",
+        "weight": 8.56
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight": 8.54
+      },
+      {
+        "code": "300394",
+        "name": "天孚通信",
+        "weight": 6.89
+      }
+    ],
+    "summary": "华泰柏瑞质量成长C（011452）最新单位净值 1.4268 元（2026-11-25，日涨跌 -1.86%）。免费免登录查今日盘中实时估值，重仓涵盖联讯仪器、源杰科技、长飞光纤光缆等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "003095",
+    "name": "中欧医疗健康混合A",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.7657",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=003095",
+    "navChange": "-0.88%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight": 10.15
+      },
+      {
+        "code": "300759",
+        "name": "康龙化成",
+        "weight": 10.06
+      },
+      {
+        "code": "002821",
+        "name": "凯莱英",
+        "weight": 9.83
+      },
+      {
+        "code": "002422",
+        "name": "科伦药业",
+        "weight": 9.09
+      },
+      {
+        "code": "600276",
+        "name": "恒瑞医药",
+        "weight": 8.16
+      }
+    ],
+    "summary": "中欧医疗健康混合A（003095）最新单位净值 1.7657 元（2026-11-25，日涨跌 -0.88%）。免费免登录查今日盘中实时估值，重仓涵盖药明康德、康龙化成、凯莱英等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "008888",
+    "name": "华夏国证半导体芯片ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.3470",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=008888",
+    "navChange": "-6.03%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "芯片ETF华夏",
+    "topHoldings": [
+      {
+        "code": "002371",
+        "name": "北方华创",
+        "weight": 0.23
+      },
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.23
+      },
+      {
+        "code": "603986",
+        "name": "兆易创新",
+        "weight": 0.21
+      },
+      {
+        "code": "688008",
+        "name": "澜起科技",
+        "weight": 0.21
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight": 0.21
+      }
+    ],
+    "summary": "华夏国证半导体芯片ETF联接C（008888）最新单位净值 1.3470 元（2026-11-25，日涨跌 -6.03%）。免费免登录查今日盘中实时估值，主要跟踪芯片ETF华夏，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "012414",
+    "name": "招商中证白酒指数(LOF)C",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "0.5691",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=012414",
+    "navChange": "+0.85%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 18.54
+      },
+      {
+        "code": "600809",
+        "name": "山西汾酒",
+        "weight": 17.92
+      },
+      {
+        "code": "000568",
+        "name": "泸州老窖",
+        "weight": 15.37
+      },
+      {
+        "code": "000858",
+        "name": "五粮液",
+        "weight": 9.05
+      },
+      {
+        "code": "002304",
+        "name": "洋河股份",
+        "weight": 7.83
+      }
+    ],
+    "summary": "招商中证白酒指数(LOF)C（012414）最新单位净值 0.5691 元（2026-11-25，日涨跌 +0.85%）。免费免登录查今日盘中实时估值，重仓涵盖贵州茅台、山西汾酒、泸州老窖等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "017519",
+    "name": "汇添富北证50成份指数A",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "0.7712",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=017519",
+    "navChange": "-4.46%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "920045",
+        "name": "蘅东光",
+        "weight": 9.17
+      },
+      {
+        "code": "920438",
+        "name": "戈碧迦",
+        "weight": 7.12
+      },
+      {
+        "code": "920185",
+        "name": "贝特瑞",
+        "weight": 5.21
+      },
+      {
+        "code": "920982",
+        "name": "锦波生物",
+        "weight": 4.82
+      },
+      {
+        "code": "920599",
+        "name": "同力股份",
+        "weight": 3.56
+      }
+    ],
+    "summary": "汇添富北证50成份指数A（017519）最新单位净值 0.7712 元（2026-11-25，日涨跌 -4.46%）。免费免登录查今日盘中实时估值，重仓涵盖蘅东光、戈碧迦、贝特瑞等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "000248",
+    "name": "汇添富中证主要消费ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.9307",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=000248",
+    "navChange": "+0.19%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "消费ETF汇添富",
+    "topHoldings": [
+      {
+        "code": "600887",
+        "name": "伊利股份",
+        "weight": 0.28
+      },
+      {
+        "code": "002714",
+        "name": "牧原股份",
+        "weight": 0.27
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 0.25
+      },
+      {
+        "code": "000858",
+        "name": "五粮液",
+        "weight": 0.22
+      },
+      {
+        "code": "300498",
+        "name": "温氏股份",
+        "weight": 0.19
+      }
+    ],
+    "summary": "汇添富中证主要消费ETF联接A（000248）最新单位净值 1.9307 元（2026-11-25，日涨跌 +0.19%）。免费免登录查今日盘中实时估值，主要跟踪消费ETF汇添富，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "001618",
+    "name": "天弘中证电子ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.6884",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=001618",
+    "navChange": "-5.12%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "电子ETF天弘",
+    "topHoldings": [
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.15
+      },
+      {
+        "code": "002371",
+        "name": "北方华创",
+        "weight": 0.13
+      },
+      {
+        "code": "002475",
+        "name": "立讯精密",
+        "weight": 0.12
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight": 0.12
+      },
+      {
+        "code": "601138",
+        "name": "工业富联",
+        "weight": 0.11
+      }
+    ],
+    "summary": "天弘中证电子ETF联接C（001618）最新单位净值 1.6884 元（2026-11-25，日涨跌 -5.12%）。免费免登录查今日盘中实时估值，主要跟踪电子ETF天弘，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "110011",
+    "name": "易方达优质精选混合(QDII)",
+    "category": "港股/跨境混合",
+    "navDate": "2026-11-25",
+    "nav": "3.9828",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=110011",
+    "navChange": "+0.14%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "00883",
+        "name": "中国海洋石油",
+        "weight": 9.55
+      },
+      {
+        "code": "01179",
+        "name": "华住集团-S",
+        "weight": 9.35
+      },
+      {
+        "code": "00700",
+        "name": "腾讯控股",
+        "weight": 8.35
+      },
+      {
+        "code": "09988",
+        "name": "阿里巴巴-W",
+        "weight": 8.21
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 6.92
+      }
+    ],
+    "summary": "易方达优质精选混合(QDII)（110011）最新单位净值 3.9828 元（2026-11-25，日涨跌 +0.14%）。免费免登录查今日盘中实时估值，重仓涵盖中国海洋石油、华住集团-S、腾讯控股等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "001630",
+    "name": "天弘中证计算机ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.6043",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=001630",
+    "navChange": "-3.30%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "计算机ETF天弘",
+    "topHoldings": [
+      {
+        "code": "002415",
+        "name": "海康威视",
+        "weight": 0.36
+      },
+      {
+        "code": "603019",
+        "name": "中科曙光",
+        "weight": 0.36
+      },
+      {
+        "code": "300857",
+        "name": "协创数据",
+        "weight": 0.26
+      },
+      {
+        "code": "301308",
+        "name": "江波龙",
+        "weight": 0.23
+      },
+      {
+        "code": "000938",
+        "name": "紫光股份",
+        "weight": 0.22
+      }
+    ],
+    "summary": "天弘中证计算机ETF联接C（001630）最新单位净值 0.6043 元（2026-11-25，日涨跌 -3.30%）。免费免登录查今日盘中实时估值，主要跟踪计算机ETF天弘，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "025491",
+    "name": "平安中证卫星产业ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.6684",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=025491",
+    "navChange": "-4.77%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "卫星ETF平安",
+    "topHoldings": [
+      {
+        "code": "601698",
+        "name": "中国卫通",
+        "weight": 8.58
+      },
+      {
+        "code": "600118",
+        "name": "中国卫星",
+        "weight": 8.18
+      },
+      {
+        "code": "600879",
+        "name": "航天电子",
+        "weight": 7.54
+      },
+      {
+        "code": "300627",
+        "name": "华测导航",
+        "weight": 5.11
+      },
+      {
+        "code": "300593",
+        "name": "新雷能",
+        "weight": 4.38
+      }
+    ],
+    "summary": "平安中证卫星产业ETF联接C（025491）最新单位净值 0.6684 元（2026-11-25，日涨跌 -4.77%）。免费免登录查今日盘中实时估值，主要跟踪卫星ETF平安，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "001180",
+    "name": "广发医药卫生联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.7602",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=001180",
+    "navChange": "-0.54%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "医药ETF广发",
+    "topHoldings": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight": 0.77
+      },
+      {
+        "code": "600276",
+        "name": "恒瑞医药",
+        "weight": 0.39
+      },
+      {
+        "code": "300760",
+        "name": "迈瑞医疗",
+        "weight": 0.18
+      },
+      {
+        "code": "688271",
+        "name": "联影医疗",
+        "weight": 0.1
+      },
+      {
+        "code": "300759",
+        "name": "康龙化成",
+        "weight": 0.09
+      }
+    ],
+    "summary": "广发医药卫生联接A（001180）最新单位净值 0.7602 元（2026-11-25，日涨跌 -0.54%）。免费免登录查今日盘中实时估值，主要跟踪医药ETF广发，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "001156",
+    "name": "申万菱信新能源汽车主题灵活配置混合A",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.6140",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=001156",
+    "navChange": "-6.16%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "002812",
+        "name": "恩捷股份",
+        "weight": 9.21
+      },
+      {
+        "code": "001301",
+        "name": "尚太科技",
+        "weight": 8.54
+      },
+      {
+        "code": "300568",
+        "name": "星源材质",
+        "weight": 8.51
+      },
+      {
+        "code": "300390",
+        "name": "天华新能",
+        "weight": 8.18
+      },
+      {
+        "code": "002240",
+        "name": "盛新锂能",
+        "weight": 8.05
+      }
+    ],
+    "summary": "申万菱信新能源汽车主题灵活配置混合A（001156）最新单位净值 1.6140 元（2026-11-25，日涨跌 -6.16%）。免费免登录查今日盘中实时估值，重仓涵盖恩捷股份、尚太科技、星源材质等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "014193",
+    "name": "汇添富中证芯片产业指数增强发起式A",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "1.2618",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=014193",
+    "navChange": "-6.54%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 8.23
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight": 7.96
+      },
+      {
+        "code": "688041",
+        "name": "海光信息",
+        "weight": 7.32
+      },
+      {
+        "code": "002371",
+        "name": "北方华创",
+        "weight": 6.93
+      },
+      {
+        "code": "688072",
+        "name": "拓荆科技",
+        "weight": 6.89
+      }
+    ],
+    "summary": "汇添富中证芯片产业指数增强发起式A（014193）最新单位净值 1.2618 元（2026-11-25，日涨跌 -6.54%）。免费免登录查今日盘中实时估值，重仓涵盖寒武纪、中微公司、海光信息等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "013841",
+    "name": "银华集成电路混合C",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.9943",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=013841",
+    "navChange": "-8.18%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "688037",
+        "name": "芯源微",
+        "weight": 10.11
+      },
+      {
+        "code": "688072",
+        "name": "拓荆科技",
+        "weight": 9.95
+      },
+      {
+        "code": "688361",
+        "name": "中科飞测",
+        "weight": 9.95
+      },
+      {
+        "code": "002371",
+        "name": "北方华创",
+        "weight": 9.74
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight": 9.72
+      }
+    ],
+    "summary": "银华集成电路混合C（013841）最新单位净值 1.9943 元（2026-11-25，日涨跌 -8.18%）。免费免登录查今日盘中实时估值，重仓涵盖芯源微、拓荆科技、中科飞测等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "161121",
+    "name": "易方达中证银行ETF联接(LOF)A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.8385",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=161121",
+    "navChange": "+0.09%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "银行ETF易方达",
+    "topHoldings": [
+      {
+        "code": "600016",
+        "name": "民生银行",
+        "weight": 0.0
+      },
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "weight": 0.0
+      }
+    ],
+    "summary": "易方达中证银行ETF联接(LOF)A（161121）最新单位净值 1.8385 元（2026-11-25，日涨跌 +0.09%）。免费免登录查今日盘中实时估值，主要跟踪银行ETF易方达，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "018853",
+    "name": "博时标普石油天然气勘探及生产精选行业指数发起(QDII)C人民币",
+    "category": "港股/跨境混合",
+    "navDate": "2026-11-25",
+    "nav": "1.0396",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=018853",
+    "navChange": "+0.92%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "PBF",
+        "name": "PBF Energy Inc-A",
+        "weight": 2.65
+      },
+      {
+        "code": "VLO",
+        "name": "瓦莱罗能源",
+        "weight": 2.63
+      },
+      {
+        "code": "DINO",
+        "name": "HF Sinclair Corp",
+        "weight": 2.62
+      },
+      {
+        "code": "XOM",
+        "name": "埃克森美孚",
+        "weight": 2.62
+      },
+      {
+        "code": "MPC",
+        "name": "马拉松原油",
+        "weight": 2.61
+      }
+    ],
+    "summary": "博时标普石油天然气勘探及生产精选行业指数发起(QDII)C人民币（018853）最新单位净值 1.0396 元（2026-11-25，日涨跌 +0.92%）。免费免登录查今日盘中实时估值，重仓涵盖PBF Energy Inc-A、瓦莱罗能源、HF Sinclair Corp等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "029389",
+    "name": "中银添利债券发起Y",
+    "category": "债券基金",
+    "navDate": "2026-11-25",
+    "nav": "1.4859",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=029389",
+    "navChange": "-0.15%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "601088",
+        "name": "中国神华",
+        "weight": 0.28
+      },
+      {
+        "code": "000333",
+        "name": "美的集团",
+        "weight": 0.27
+      },
+      {
+        "code": "000776",
+        "name": "广发证券",
+        "weight": 0.25
+      },
+      {
+        "code": "601688",
+        "name": "华泰证券",
+        "weight": 0.25
+      },
+      {
+        "code": "601899",
+        "name": "紫金矿业",
+        "weight": 0.24
+      }
+    ],
+    "summary": "中银添利债券发起Y（029389）最新单位净值 1.4859 元（2026-11-25，日涨跌 -0.15%）。免费免登录查今日盘中实时估值，重仓涵盖中国神华、美的集团、广发证券等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "110020",
+    "name": "易方达沪深300ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.6191",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=110020",
+    "navChange": "-1.58%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "沪深300ETF易方达",
+    "topHoldings": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "weight": 0.05
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight": 0.02
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 0.02
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 0.02
+      },
+      {
+        "code": "601088",
+        "name": "中国神华",
+        "weight": 0.02
+      }
+    ],
+    "summary": "易方达沪深300ETF联接A（110020）最新单位净值 1.6191 元（2026-11-25，日涨跌 -1.58%）。免费免登录查今日盘中实时估值，主要跟踪沪深300ETF易方达，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "005918",
+    "name": "天弘沪深300ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.2430",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=005918",
+    "navChange": "-1.58%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "沪深300ETF天弘",
+    "topHoldings": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "weight": 0.14
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight": 0.1
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 0.09
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 0.08
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight": 0.06
+      }
+    ],
+    "summary": "天弘沪深300ETF联接C（005918）最新单位净值 1.2430 元（2026-11-25，日涨跌 -1.58%）。免费免登录查今日盘中实时估值，主要跟踪沪深300ETF天弘，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "160706",
+    "name": "嘉实沪深300ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.0220",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=160706",
+    "navChange": "-1.57%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "沪深300ETF嘉实",
+    "topHoldings": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "weight": 0.13
+      },
+      {
+        "code": "600941",
+        "name": "中国移动",
+        "weight": 0.05
+      },
+      {
+        "code": "002050",
+        "name": "三花智控",
+        "weight": 0.03
+      },
+      {
+        "code": "600028",
+        "name": "中国石化",
+        "weight": 0.03
+      },
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.03
+      }
+    ],
+    "summary": "嘉实沪深300ETF联接A（160706）最新单位净值 1.0220 元（2026-11-25，日涨跌 -1.57%）。免费免登录查今日盘中实时估值，主要跟踪沪深300ETF嘉实，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "000311",
+    "name": "景顺长城沪深300指数增强A",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "2.3770",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=000311",
+    "navChange": "-1.82%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight": 3.12
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 2.29
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 2.29
+      },
+      {
+        "code": "601318",
+        "name": "中国平安",
+        "weight": 1.97
+      },
+      {
+        "code": "601899",
+        "name": "紫金矿业",
+        "weight": 1.65
+      }
+    ],
+    "summary": "景顺长城沪深300指数增强A（000311）最新单位净值 2.3770 元（2026-11-25，日涨跌 -1.82%）。免费免登录查今日盘中实时估值，重仓涵盖中际旭创、宁德时代、贵州茅台等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "161017",
+    "name": "富国中证500指数增强(LOF)A",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "1.9720",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=161017",
+    "navChange": "-3.52%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "688498",
+        "name": "源杰科技",
+        "weight": 1.48
+      },
+      {
+        "code": "002738",
+        "name": "中矿资源",
+        "weight": 1.13
+      },
+      {
+        "code": "688347",
+        "name": "华虹宏力",
+        "weight": 1.13
+      },
+      {
+        "code": "688002",
+        "name": "睿创微纳",
+        "weight": 1.02
+      },
+      {
+        "code": "600601",
+        "name": "方正科技",
+        "weight": 0.98
+      }
+    ],
+    "summary": "富国中证500指数增强(LOF)A（161017）最新单位净值 1.9720 元（2026-11-25，日涨跌 -3.52%）。免费免登录查今日盘中实时估值，重仓涵盖源杰科技、中矿资源、华虹宏力等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "110026",
+    "name": "易方达创业板ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.3055",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=110026",
+    "navChange": "-3.95%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "创业板ETF易方达",
+    "topHoldings": [
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight": 0.09
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 0.09
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight": 0.06
+      },
+      {
+        "code": "300059",
+        "name": "东方财富",
+        "weight": 0.03
+      },
+      {
+        "code": "300394",
+        "name": "天孚通信",
+        "weight": 0.02
+      }
+    ],
+    "summary": "易方达创业板ETF联接A（110026）最新单位净值 2.3055 元（2026-11-25，日涨跌 -3.95%）。免费免登录查今日盘中实时估值，主要跟踪创业板ETF易方达，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "004744",
+    "name": "易方达创业板ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.2528",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=004744",
+    "navChange": "-3.96%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "创业板ETF易方达",
+    "topHoldings": [
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight": 0.09
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 0.09
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight": 0.06
+      },
+      {
+        "code": "300059",
+        "name": "东方财富",
+        "weight": 0.03
+      },
+      {
+        "code": "300394",
+        "name": "天孚通信",
+        "weight": 0.02
+      }
+    ],
+    "summary": "易方达创业板ETF联接C（004744）最新单位净值 2.2528 元（2026-11-25，日涨跌 -3.96%）。免费免登录查今日盘中实时估值，主要跟踪创业板ETF易方达，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "011608",
+    "name": "易方达上证科创50联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.9376",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=011608",
+    "navChange": "-4.77%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "科创50ETF易方达",
+    "topHoldings": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "weight": 0.06
+      },
+      {
+        "code": "688008",
+        "name": "澜起科技",
+        "weight": 0.03
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight": 0.03
+      },
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.03
+      },
+      {
+        "code": "688981",
+        "name": "中芯国际",
+        "weight": 0.03
+      }
+    ],
+    "summary": "易方达上证科创50联接A（011608）最新单位净值 0.9376 元（2026-11-25，日涨跌 -4.77%）。免费免登录查今日盘中实时估值，主要跟踪科创50ETF易方达，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "011609",
+    "name": "易方达上证科创50联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.9322",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=011609",
+    "navChange": "-4.78%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "科创50ETF易方达",
+    "topHoldings": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "weight": 0.06
+      },
+      {
+        "code": "688008",
+        "name": "澜起科技",
+        "weight": 0.03
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight": 0.03
+      },
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.03
+      },
+      {
+        "code": "688981",
+        "name": "中芯国际",
+        "weight": 0.03
+      }
+    ],
+    "summary": "易方达上证科创50联接C（011609）最新单位净值 0.9322 元（2026-11-25，日涨跌 -4.78%）。免费免登录查今日盘中实时估值，主要跟踪科创50ETF易方达，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "022430",
+    "name": "华夏中证A500ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.0063",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=022430",
+    "navChange": "-2.13%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "A500ETF华夏",
+    "topHoldings": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "weight": 0.16
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight": 0.08
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight": 0.07
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 0.06
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight": 0.05
+      }
+    ],
+    "summary": "华夏中证A500ETF联接A（022430）最新单位净值 1.0063 元（2026-11-25，日涨跌 -2.13%）。免费免登录查今日盘中实时估值，主要跟踪A500ETF华夏，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "007467",
+    "name": "华泰柏瑞中证红利低波ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.6646",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=007467",
+    "navChange": "-0.11%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "红利低波ETF华泰柏瑞",
+    "topHoldings": [
+      {
+        "code": "002233",
+        "name": "塔牌集团",
+        "weight": 0.08
+      },
+      {
+        "code": "600757",
+        "name": "长江传媒",
+        "weight": 0.08
+      },
+      {
+        "code": "000001",
+        "name": "平安银行",
+        "weight": 0.07
+      },
+      {
+        "code": "600750",
+        "name": "华润江中",
+        "weight": 0.07
+      },
+      {
+        "code": "000651",
+        "name": "格力电器",
+        "weight": 0.06
+      }
+    ],
+    "summary": "华泰柏瑞中证红利低波ETF联接C（007467）最新单位净值 1.6646 元（2026-11-25，日涨跌 -0.11%）。免费免登录查今日盘中实时估值，主要跟踪红利低波ETF华泰柏瑞，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "270042",
+    "name": "广发纳斯达克100ETF联接人民币(QDII)A",
+    "category": "ETF联接",
+    "navDate": "2026-11-24",
+    "nav": "7.1522",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=270042",
+    "navChange": "-2.01%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "纳指ETF广发",
+    "summary": "广发纳斯达克100ETF联接人民币(QDII)A（270042）最新单位净值 7.1522 元（2026-11-24，日涨跌 -2.01%）。免费免登录查今日盘中实时估值，主要跟踪纳指ETF广发，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "006479",
+    "name": "广发纳斯达克100ETF联接人民币(QDII)C",
+    "category": "ETF联接",
+    "navDate": "2026-11-24",
+    "nav": "7.0241",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=006479",
+    "navChange": "-2.01%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "纳指ETF广发",
+    "summary": "广发纳斯达克100ETF联接人民币(QDII)C（006479）最新单位净值 7.0241 元（2026-11-24，日涨跌 -2.01%）。免费免登录查今日盘中实时估值，主要跟踪纳指ETF广发，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "050025",
+    "name": "博时标普500ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-24",
+    "nav": "5.2203",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=050025",
+    "navChange": "-0.50%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "标普500ETF博时",
+    "summary": "博时标普500ETF联接A（050025）最新单位净值 5.2203 元（2026-11-24，日涨跌 -0.50%）。免费免登录查今日盘中实时估值，主要跟踪标普500ETF博时，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "017436",
+    "name": "华宝纳斯达克精选股票发起式(QDII)A",
+    "category": "港股/跨境混合",
+    "navDate": "2026-11-25",
+    "nav": "1.8397",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=017436",
+    "navChange": "-0.74%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "META",
+        "name": "Meta Platforms Inc-A",
+        "weight": 9.06
+      },
+      {
+        "code": "NVDA",
+        "name": "英伟达",
+        "weight": 8.45
+      },
+      {
+        "code": "MSFT",
+        "name": "微软",
+        "weight": 8.13
+      },
+      {
+        "code": "AAPL",
+        "name": "苹果",
+        "weight": 7.95
+      },
+      {
+        "code": "SMCI",
+        "name": "超微电脑",
+        "weight": 6.85
+      }
+    ],
+    "summary": "华宝纳斯达克精选股票发起式(QDII)A（017436）最新单位净值 1.8397 元（2026-11-25，日涨跌 -0.74%）。免费免登录查今日盘中实时估值，重仓涵盖Meta Platforms Inc-A、英伟达、微软等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "017091",
+    "name": "景顺长城纳斯达克科技ETF联接(QDII)A人民币",
+    "category": "ETF联接",
+    "navDate": "2026-11-24",
+    "nav": "2.3922",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=017091",
+    "navChange": "-2.49%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "纳指科技ETF景顺",
+    "topHoldings": [
+      {
+        "code": "AAPL",
+        "name": "苹果",
+        "weight": 1.37
+      },
+      {
+        "code": "NVDA",
+        "name": "英伟达",
+        "weight": 1.35
+      },
+      {
+        "code": "MSFT",
+        "name": "微软",
+        "weight": 1.28
+      },
+      {
+        "code": "META",
+        "name": "Meta Platforms Inc-A",
+        "weight": 0.7
+      },
+      {
+        "code": "GOOGL",
+        "name": "谷歌-A",
+        "weight": 0.68
+      }
+    ],
+    "summary": "景顺长城纳斯达克科技ETF联接(QDII)A人民币（017091）最新单位净值 2.3922 元（2026-11-24，日涨跌 -2.49%）。免费免登录查今日盘中实时估值，主要跟踪纳指科技ETF景顺，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "164906",
+    "name": "交银中证海外中国互联网指数(LOF)A",
+    "category": "指数基金",
+    "navDate": "2026-11-24",
+    "nav": "0.7562",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=164906",
+    "navChange": "-0.80%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "00700",
+        "name": "腾讯控股",
+        "weight": 9.64
+      },
+      {
+        "code": "09988",
+        "name": "阿里巴巴-W",
+        "weight": 8.0
+      },
+      {
+        "code": "PDD",
+        "name": "拼多多",
+        "weight": 7.46
+      },
+      {
+        "code": "03690",
+        "name": "美团-W",
+        "weight": 6.46
+      },
+      {
+        "code": "09999",
+        "name": "网易",
+        "weight": 6.11
+      }
+    ],
+    "summary": "交银中证海外中国互联网指数(LOF)A（164906）最新单位净值 0.7562 元（2026-11-24，日涨跌 -0.80%）。免费免登录查今日盘中实时估值，重仓涵盖腾讯控股、阿里巴巴-W、拼多多等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "006327",
+    "name": "易方达中证海外互联网50ETF联接(QDII)A",
+    "category": "ETF联接",
+    "navDate": "2026-11-24",
+    "nav": "0.6861",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=006327",
+    "navChange": "-1.17%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "中概互联网ETF易方达",
+    "summary": "易方达中证海外互联网50ETF联接(QDII)A（006327）最新单位净值 0.6861 元（2026-11-24，日涨跌 -1.17%）。免费免登录查今日盘中实时估值，主要跟踪中概互联网ETF易方达，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "012349",
+    "name": "天弘恒生科技ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.4571",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=012349",
+    "navChange": "-2.47%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "天弘恒生科技ETF",
+    "summary": "天弘恒生科技ETF联接C（012349）最新单位净值 0.4571 元（2026-11-25，日涨跌 -2.47%）。免费免登录查今日盘中实时估值，主要跟踪天弘恒生科技ETF，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "013403",
+    "name": "华夏恒生科技ETF发起式联接(QDII)C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.5535",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=013403",
+    "navChange": "-2.55%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "恒生科技ETF华夏",
+    "summary": "华夏恒生科技ETF发起式联接(QDII)C（013403）最新单位净值 0.5535 元（2026-11-25，日涨跌 -2.55%）。免费免登录查今日盘中实时估值，主要跟踪恒生科技ETF华夏，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "000216",
+    "name": "华安黄金ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.6174",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=000216",
+    "navChange": "-2.62%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "黄金ETF华安",
+    "summary": "华安黄金ETF联接A（000216）最新单位净值 2.6174 元（2026-11-25，日涨跌 -2.62%）。免费免登录查今日盘中实时估值，主要跟踪黄金ETF华安，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "000217",
+    "name": "华安黄金ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.5425",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=000217",
+    "navChange": "-2.62%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "黄金ETF华安",
+    "summary": "华安黄金ETF联接C（000217）最新单位净值 2.5425 元（2026-11-25，日涨跌 -2.62%）。免费免登录查今日盘中实时估值，主要跟踪黄金ETF华安，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "004253",
+    "name": "国泰黄金ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.6628",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=004253",
+    "navChange": "-2.62%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "黄金ETF国泰",
+    "summary": "国泰黄金ETF联接C（004253）最新单位净值 2.6628 元（2026-11-25，日涨跌 -2.62%）。免费免登录查今日盘中实时估值，主要跟踪黄金ETF国泰，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "001595",
+    "name": "天弘中证银行ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "1.9600",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=001595",
+    "navChange": "+0.09%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "银行ETF天弘",
+    "topHoldings": [
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "weight": 0.32
+      },
+      {
+        "code": "601166",
+        "name": "兴业银行",
+        "weight": 0.19
+      },
+      {
+        "code": "601398",
+        "name": "工商银行",
+        "weight": 0.17
+      },
+      {
+        "code": "601288",
+        "name": "农业银行",
+        "weight": 0.13
+      },
+      {
+        "code": "601328",
+        "name": "交通银行",
+        "weight": 0.13
+      }
+    ],
+    "summary": "天弘中证银行ETF联接C（001595）最新单位净值 1.9600 元（2026-11-25，日涨跌 +0.09%）。免费免登录查今日盘中实时估值，主要跟踪银行ETF天弘，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "007301",
+    "name": "国联安中证半导体ETF联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.7500",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=007301",
+    "navChange": "-6.60%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "半导体ETF国联安",
+    "summary": "国联安中证半导体ETF联接C（007301）最新单位净值 2.7500 元（2026-11-25，日涨跌 -6.60%）。免费免登录查今日盘中实时估值，主要跟踪半导体ETF国联安，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "019455",
+    "name": "华泰柏瑞中韩半导体ETF发起式联接(QDII)C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "2.5046",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=019455",
+    "navChange": "-7.54%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "中韩半导体ETF华泰柏瑞",
+    "summary": "华泰柏瑞中韩半导体ETF发起式联接(QDII)C（019455）最新单位净值 2.5046 元（2026-11-25，日涨跌 -7.54%）。免费免登录查今日盘中实时估值，主要跟踪中韩半导体ETF华泰柏瑞，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "018124",
+    "name": "永赢先进制造智选混合发起A",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.8283",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=018124",
+    "navChange": "-7.18%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "301550",
+        "name": "斯菱智驱",
+        "weight": 9.65
+      },
+      {
+        "code": "603179",
+        "name": "新泉股份",
+        "weight": 9.53
+      },
+      {
+        "code": "688322",
+        "name": "奥比中光",
+        "weight": 7.67
+      },
+      {
+        "code": "603009",
+        "name": "北特科技",
+        "weight": 7.04
+      },
+      {
+        "code": "688017",
+        "name": "绿的谐波",
+        "weight": 6.1
+      }
+    ],
+    "summary": "永赢先进制造智选混合发起A（018124）最新单位净值 1.8283 元（2026-11-25，日涨跌 -7.18%）。免费免登录查今日盘中实时估值，重仓涵盖斯菱智驱、新泉股份、奥比中光等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "014880",
+    "name": "天弘中证机器人ETF发起联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.9375",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=014880",
+    "navChange": "-4.95%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "机器人ETF天弘",
+    "topHoldings": [
+      {
+        "code": "300124",
+        "name": "汇川技术",
+        "weight": 0.26
+      },
+      {
+        "code": "002050",
+        "name": "三花智控",
+        "weight": 0.25
+      },
+      {
+        "code": "002230",
+        "name": "科大讯飞",
+        "weight": 0.22
+      },
+      {
+        "code": "002008",
+        "name": "大族激光",
+        "weight": 0.21
+      },
+      {
+        "code": "688777",
+        "name": "中控技术",
+        "weight": 0.16
+      }
+    ],
+    "summary": "天弘中证机器人ETF发起联接A（014880）最新单位净值 0.9375 元（2026-11-25，日涨跌 -4.95%）。免费免登录查今日盘中实时估值，主要跟踪机器人ETF天弘，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "012769",
+    "name": "华夏中证动漫游戏ETF发起式联接C",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.9384",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=012769",
+    "navChange": "-2.68%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "游戏ETF华夏",
+    "summary": "华夏中证动漫游戏ETF发起式联接C（012769）最新单位净值 0.9384 元（2026-11-25，日涨跌 -2.68%）。免费免登录查今日盘中实时估值，主要跟踪游戏ETF华夏，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "012831",
+    "name": "南方中证新能源ETF联接A",
+    "category": "ETF联接",
+    "navDate": "2026-11-25",
+    "nav": "0.4320",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=012831",
+    "navChange": "-4.30%",
+    "holdingsDate": "2026-09-30",
+    "linkedETF": "新能源ETF南方",
+    "topHoldings": [
+      {
+        "code": "920157",
+        "name": "宇特光电",
+        "weight": 0.0
+      },
+      {
+        "code": "920162",
+        "name": "莫森泰克",
+        "weight": 0.0
+      },
+      {
+        "code": "920196",
+        "name": "南方乳业",
+        "weight": 0.0
+      }
+    ],
+    "summary": "南方中证新能源ETF联接A（012831）最新单位净值 0.4320 元（2026-11-25，日涨跌 -4.30%）。免费免登录查今日盘中实时估值，主要跟踪新能源ETF南方，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+  },
+  {
+    "code": "003096",
+    "name": "中欧医疗健康混合C",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.6723",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=003096",
+    "navChange": "-0.88%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight": 10.15
+      },
+      {
+        "code": "300759",
+        "name": "康龙化成",
+        "weight": 10.06
+      },
+      {
+        "code": "002821",
+        "name": "凯莱英",
+        "weight": 9.83
+      },
+      {
+        "code": "002422",
+        "name": "科伦药业",
+        "weight": 9.09
+      },
+      {
+        "code": "600276",
+        "name": "恒瑞医药",
+        "weight": 8.16
+      }
+    ],
+    "summary": "中欧医疗健康混合C（003096）最新单位净值 1.6723 元（2026-11-25，日涨跌 -0.88%）。免费免登录查今日盘中实时估值，重仓涵盖药明康德、康龙化成、凯莱英等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "161726",
+    "name": "招商国证生物医药指数(LOF)A",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "0.3507",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=161726",
+    "navChange": "-0.90%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight": 13.01
+      },
+      {
+        "code": "300759",
+        "name": "康龙化成",
+        "weight": 7.62
+      },
+      {
+        "code": "002821",
+        "name": "凯莱英",
+        "weight": 6.69
+      },
+      {
+        "code": "300347",
+        "name": "泰格医药",
+        "weight": 5.31
+      },
+      {
+        "code": "600196",
+        "name": "复星医药",
+        "weight": 5.28
+      }
+    ],
+    "summary": "招商国证生物医药指数(LOF)A（161726）最新单位净值 0.3507 元（2026-11-25，日涨跌 -0.90%）。免费免登录查今日盘中实时估值，重仓涵盖药明康德、康龙化成、凯莱英等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "012417",
+    "name": "招商国证生物医药指数(LOF)C",
+    "category": "指数基金",
+    "navDate": "2026-11-25",
+    "nav": "0.3488",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=012417",
+    "navChange": "-0.91%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight": 13.01
+      },
+      {
+        "code": "300759",
+        "name": "康龙化成",
+        "weight": 7.62
+      },
+      {
+        "code": "002821",
+        "name": "凯莱英",
+        "weight": 6.69
+      },
+      {
+        "code": "300347",
+        "name": "泰格医药",
+        "weight": 5.31
+      },
+      {
+        "code": "600196",
+        "name": "复星医药",
+        "weight": 5.28
+      }
+    ],
+    "summary": "招商国证生物医药指数(LOF)C（012417）最新单位净值 0.3488 元（2026-11-25，日涨跌 -0.91%）。免费免登录查今日盘中实时估值，重仓涵盖药明康德、康龙化成、凯莱英等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  },
+  {
+    "code": "163406",
+    "name": "兴全合润混合A",
+    "category": "主动偏股混合",
+    "navDate": "2026-11-25",
+    "nav": "1.8018",
+    "navSource": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_LSJZ.php?symbol=163406",
+    "navChange": "-4.19%",
+    "holdingsDate": "2026-09-30",
+    "topHoldings": [
+      {
+        "code": "688249",
+        "name": "晶合集成",
+        "weight": 8.55
+      },
+      {
+        "code": "002475",
+        "name": "立讯精密",
+        "weight": 7.36
+      },
+      {
+        "code": "688099",
+        "name": "晶晨股份",
+        "weight": 6.3
+      },
+      {
+        "code": "300347",
+        "name": "泰格医药",
+        "weight": 5.86
+      },
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight": 5.17
+      }
+    ],
+    "summary": "兴全合润混合A（163406）最新单位净值 1.8018 元（2026-11-25，日涨跌 -4.19%）。免费免登录查今日盘中实时估值，重仓涵盖晶合集成、立讯精密、晶晨股份等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+  }
+]

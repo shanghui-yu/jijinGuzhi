@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Refinance Calculator: Break-Even Point and Monthly Savings - Holdings Vista</title>
+<meta name="description" content="Compare your current loan with a refinance to see monthly savings, closing costs, true break-even timing, total interest, and lifetime net savings.">
+<link rel="canonical" href="https://113688.xyz/en/tools/refinance.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/refinance.html">
+<link rel="alternate" hreflang="x-default" href="https://113688.xyz/en/tools/refinance.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23f5f4d8'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/tools/tools.css?v=20261004-7">
+<!--build:jsonld-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/en/tools/refinance.html#app","name":"Refinance Calculator","url":"https://113688.xyz/en/tools/refinance.html","description":"Compare your current loan with a refinance to see monthly savings, closing costs, true break-even timing, total interest, and lifetime net savings.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Holdings Vista","url":"https://113688.xyz/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://113688.xyz/en/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://113688.xyz/en/tools/"},{"@type":"ListItem","position":3,"name":"Refinance Calculator","item":"https://113688.xyz/en/tools/refinance.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/en/tools/refinance.html#faq","mainEntity":[{"@type":"Question","name":"What does the break-even point mean?","acceptedAnswer":{"@type":"Answer","text":"The headline is the first modeled month when cumulative payment savings plus the difference in remaining loan balances covers upfront closing costs. At that point, net advantage reaches zero or becomes positive. It is the first crossing, so net advantage can turn negative again later; the chart shows the full timeline. “Never” means no crossing occurs within the longer of the two loan terms."}},{"@type":"Question","name":"Why are simple and true break-even different?","acceptedAnswer":{"@type":"Answer","text":"Simple break-even divides upfront closing costs by the scheduled monthly payment reduction and rounds up to a whole month. True break-even also counts remaining debt. Resetting a loan to a new 30-year term can reduce the payment while leaving more principal unpaid at the same date, delaying true break-even. The Mortgage Calculator shows how rate and term affect payments and balances."}},{"@type":"Question","name":"What changes when closing costs are added to the loan?","acceptedAnswer":{"@type":"Answer","text":"Paying upfront leaves the new principal equal to the current balance and subtracts closing costs as cash paid at the start. Adding costs to the loan increases the new principal by that amount and sets upfront cash to zero. Those costs are repaid through the new loan and accrue interest at its entered rate. “No upfront cost” describes the simple break-even calculation; it does not mean the refinance has no cost."}},{"@type":"Question","name":"Why can lifetime savings be negative when the monthly payment drops?","acceptedAnswer":{"@type":"Answer","text":"A longer new term can add enough payments and interest to outweigh a lower monthly payment. Lifetime net savings subtracts all new loan payments and upfront closing costs from all remaining current loan payments. A negative result means the refinance costs more over the full modeled loan lives. To compare extra principal payments on the current loan, use the Loan Payoff Calculator."}},{"@type":"Question","name":"How can I use this calculator for an ARM?","acceptedAnswer":{"@type":"Answer","text":"Enter the rates that apply during the fixed periods and compare only months before either rate can change. Keep the actual remaining amortization terms in the inputs; shortening a term to the fixed period would model faster principal repayment. The calculator holds each entered rate constant for the entire schedule, so later break-even points and lifetime totals do not model an ARM’s future adjustments."}}]}]}
+</script>
+<!--/build:jsonld-->
+<!--build:social-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Refinance Calculator: Break-Even Point and Monthly Savings">
+<meta property="og:description" content="Compare your current loan with a refinance to see monthly savings, closing costs, true break-even timing, total interest, and lifetime net savings.">
+<meta property="og:url" content="https://113688.xyz/en/tools/refinance.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Refinance Calculator: Break-Even Point and Monthly Savings">
+<meta name="twitter:description" content="Compare your current loan with a refinance to see monthly savings, closing costs, true break-even timing, total interest, and lifetime net savings.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page tool-page">
+<a class="skip-link" href="#calc">Skip to calculator</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">值</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact active" aria-current="true" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a class="active" aria-current="true" href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/tools/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/tools/">All calculators ↗</a>
+</header>
+<!--/build:header-->
+
+<section class="guide-hero" aria-labelledby="tool-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+<!--build:breadcrumb-->
+    <nav class="guide-eyebrow tool-crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/tools/">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">Refinance Calculator</span></nav>
+<!--/build:breadcrumb-->
+    <h1 id="tool-title">Refinance <span>Calculator</span></h1>
+    <p class="guide-lead">Compare your current loan with a new rate, term, and closing costs to see monthly savings and when the refinance pays for itself.</p>
+    <div class="tool-badges"><span>Runs locally</span><span>No sign-up</span><span>Share links with current inputs</span></div>
+</section>
+
+<main class="guide-main">
+    <section class="tool-shell">
+        <form class="tool-form" id="calc" aria-label="Refinance Calculator inputs">
+            <h2>Refinance inputs</h2>
+            <label class="field"><span>Current loan balance</span><div class="input-unit"><input name="balance" type="number" inputmode="decimal" min="0" step="any" value="300000" required><em>$</em></div></label>
+            <label class="field"><span>Current interest rate</span><div class="input-unit"><input name="currentRate" type="number" inputmode="decimal" min="0" max="30" step="any" value="7.0" required><em>%</em></div></label>
+            <label class="field"><span>Years remaining on current loan<small>Nearest month</small></span><div class="input-unit"><input name="years" type="number" inputmode="decimal" min="0" max="40" step="any" value="27" required><em>years</em></div></label>
+            <label class="field"><span>New interest rate</span><div class="input-unit"><input name="newRate" type="number" inputmode="decimal" min="0" max="30" step="any" value="6.0" required><em>%</em></div></label>
+            <fieldset class="seg"><legend>New loan term</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="newTerm" value="15"><span>15 years</span></label>
+                    <label><input type="radio" name="newTerm" value="20"><span>20 years</span></label>
+                    <label><input type="radio" name="newTerm" value="30" checked><span>30 years</span></label>
+                </div>
+            </fieldset>
+            <label class="field"><span>Closing costs</span><div class="input-unit"><input name="closingCosts" type="number" inputmode="decimal" min="0" step="any" value="6000" required><em>$</em></div></label>
+            <fieldset class="seg"><legend>How closing costs are paid</legend>
+                <div class="seg-options">
+                    <label><input type="radio" name="rollIn" value="false" checked><span>Pay upfront</span></label>
+                    <label><input type="radio" name="rollIn" value="true"><span>Add to loan</span></label>
+                </div>
+            </fieldset>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <p class="form-tip">Rates stay fixed and interest compounds monthly. Taxes, PMI, escrow, and prepayments are excluded. Results are educational estimates, not investment advice.</p>
+            <noscript><p class="form-tip">Enable JavaScript to compare the loans. Calculations run locally in your browser.</p></noscript>
+        </form>
+
+        <div class="tool-output">
+            <div class="kpi-row" aria-live="polite">
+                <div class="kpi main"><small>Monthly savings</small><b id="k-monthly">—</b><em id="k-monthly-note"></em></div>
+                <div class="kpi"><small>Break-even</small><b id="k-break-even" class="kpi-text">—</b><em id="k-break-even-note"></em></div>
+                <div class="kpi"><small>Lifetime net savings</small><b id="k-lifetime">—</b><em id="k-lifetime-note">Across the full lives of both loans</em></div>
+                <div class="kpi"><small>Interest</small><b id="k-interest">—</b><em id="k-interest-note"></em></div>
+            </div>
+            <p class="form-tip" id="term-note" aria-live="polite" hidden></p>
+            <div class="chart-card">
+                <div class="chart-head"><h2>Cumulative net advantage by month</h2><div class="chart-legend"><span><i style="background:#17664b"></i>Net advantage</span><span><i style="background:#d19a4f"></i>Break-even ($0)</span></div></div>
+                <p class="form-tip" id="break-even-note"></p>
+                <div class="chart-host" id="chart"></div>
+            </div>
+            <details class="table-card"><summary>Yearly loan comparison</summary>
+                <div class="table-wrap"><table aria-label="Yearly refinance comparison"><thead><tr><th scope="col">Year</th><th scope="col">Current loan balance</th><th scope="col">New loan balance</th><th scope="col">Payment savings to date</th><th scope="col">Net advantage to date</th></tr></thead><tbody id="rows"></tbody></table></div>
+            </details>
+            <p class="form-tip">Yearly details include the final partial year. Balances stay at zero after payoff; the final payment may be smaller than the scheduled payment.</p>
+        </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="how-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2 id="how-title">Calculation method</h2><p>Compare payments, remaining debt, and closing costs on the same monthly timeline.</p></div></div>
+        <div class="formula-card light"><p class="formula-label">Payments, costs, and break-even</p><code>B = current balance; C = closing costs; n = term in months<br>r = APR ÷ 100 ÷ 12<br>pmt(P, r, n) = P × r ÷ [1 − (1 + r)<sup>−n</sup>]; if r = 0, pmt = P ÷ n<br>P_old = pmt(B, r_old, n_old)<br>B_new = B + C if costs are added to the loan; otherwise B<br>U = 0 if costs are added to the loan; otherwise C paid upfront<br>P_new = pmt(B_new, r_new, n_new)<br>Monthly savings = P_old − P_new<br>Each month: interest = balance × r; payment = min(scheduled payment, balance + interest)<br>Ending balance = balance + interest − payment; final payment clears the balance<br>After payoff: payment = 0 and balance = 0<br>Simple break-even = ceil[U ÷ (P_old − P_new)] when U &gt; 0 and savings &gt; 0<br>If U = 0: “No upfront cost”; if U &gt; 0 and savings ≤ 0: “Never”<br>A(m) = Σ<sub>k=1…m</sub>[pay_old(k) − pay_new(k)] + bal_old(m) − bal_new(m) − U<br>True break-even = first month m ≥ 1 with A(m) ≥ 0, through max(n_old, n_new); otherwise “Never”<br>Total interest old = Σ pay_old − B; total interest new = Σ pay_new − B_new<br>Lifetime net savings = Σ pay_old − (Σ pay_new + U)</code></div>
+        <ul><li>Both loans have fixed rates, equal scheduled monthly payments, and monthly compounding. Interest accrues before each payment.</li><li>Taxes, private mortgage insurance (PMI), escrow, prepayments, and costs beyond the entered closing costs are excluded.</li><li>Years remaining are converted to months and rounded to the nearest month. Calculations retain full precision; displayed amounts are rounded to cents. A balance smaller than $0.0000001 in absolute value is treated as zero.</li><li>Payment savings to date count payments only. Net advantage also counts the difference in remaining balances and subtracts upfront cash. Lifetime totals cover both loans through the later payoff month.</li><li>An adjustable-rate mortgage (ARM)’s later rate changes are not modeled. For an ARM, compare only the fixed period; results after that period continue to assume the entered rate.</li></ul>
+    </section>
+
+    <section class="guide-section faq" aria-labelledby="faq-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>What the comparison includes and how to read the results.</p></div></div>
+        <details><summary>What does the break-even point mean?</summary><p>The headline is the first modeled month when cumulative payment savings plus the difference in remaining loan balances covers upfront closing costs. At that point, net advantage reaches zero or becomes positive. It is the first crossing, so net advantage can turn negative again later; the chart shows the full timeline. “Never” means no crossing occurs within the longer of the two loan terms.</p></details>
+        <details><summary>Why are simple and true break-even different?</summary><p>Simple break-even divides upfront closing costs by the scheduled monthly payment reduction and rounds up to a whole month. True break-even also counts remaining debt. Resetting a loan to a new 30-year term can reduce the payment while leaving more principal unpaid at the same date, delaying true break-even. The <a href="/en/tools/mortgage.html">Mortgage Calculator</a> shows how rate and term affect payments and balances.</p></details>
+        <details><summary>What changes when closing costs are added to the loan?</summary><p>Paying upfront leaves the new principal equal to the current balance and subtracts closing costs as cash paid at the start. Adding costs to the loan increases the new principal by that amount and sets upfront cash to zero. Those costs are repaid through the new loan and accrue interest at its entered rate. “No upfront cost” describes the simple break-even calculation; it does not mean the refinance has no cost.</p></details>
+        <details><summary>Why can lifetime savings be negative when the monthly payment drops?</summary><p>A longer new term can add enough payments and interest to outweigh a lower monthly payment. Lifetime net savings subtracts all new loan payments and upfront closing costs from all remaining current loan payments. A negative result means the refinance costs more over the full modeled loan lives. To compare extra principal payments on the current loan, use the <a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a>.</p></details>
+        <details><summary>How can I use this calculator for an ARM?</summary><p>Enter the rates that apply during the fixed periods and compare only months before either rate can change. Keep the actual remaining amortization terms in the inputs; shortening a term to the fixed period would model faster principal repayment. The calculator holds each entered rate constant for the entire schedule, so later break-even points and lifetime totals do not model an ARM’s future adjustments.</p></details>
+    </section>
+
+<!--build:guides-->
+<section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">Guides</h2><p>Worked examples that use this calculator.</p></div></div>
+        <ul><li><a href="/en/learn/refinance-6-87-to-5-break-even.html">Refinancing From 6.87% to 5%: Break-Even Math on a $288,000 Loan</a></li></ul>
+    </section>
+<!--/build:guides-->
+
+    <!--build:related-tools-->
+<nav class="more-tools" aria-labelledby="more-tools-title">
+        <h2 id="more-tools-title">More calculators</h2>
+        <div class="more-cols">
+        <div class="more-col"><h3>Retirement</h3><ul><li><a href="/en/tools/retirement.html">Retirement Savings Calculator</a></li><li><a href="/en/tools/money-last.html">Retirement Withdrawal Calculator</a></li><li><a href="/en/tools/fire.html">FIRE Calculator</a></li><li><a href="/en/tools/coast-fire.html">Coast FIRE Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Loans &amp; Debt</h3><ul><li><a href="/en/tools/mortgage.html">Mortgage Calculator</a></li><li><a href="/en/tools/loan-payoff.html">Loan Payoff Calculator</a></li><li><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest Calculator</a></li><li><a href="/en/tools/refinance.html" aria-current="page">Refinance Calculator</a></li><li><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff Calculator</a></li><li><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche Calculator</a></li><li><a href="/en/tools/home-affordability.html">Home Affordability Calculator</a></li><li><a href="/en/tools/rent-affordability.html">Rent Affordability Calculator</a></li></ul></div>
+        <div class="more-col"><h3>Saving &amp; Investing</h3><ul><li><a href="/en/tools/dca.html">DCA Calculator</a></li><li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li><li><a href="/en/tools/savings-goal.html">Savings Goal Calculator</a></li><li><a href="/en/tools/emergency-fund.html">Emergency Fund Calculator</a></li><li><a href="/en/tools/return.html">Return Calculator</a></li><li><a href="/en/tools/inflation.html">Inflation Calculator</a></li><li><a href="/en/tools/salary-inflation.html">Salary Inflation Calculator</a></li></ul></div>
+        </div>
+    </nav>
+<!--/build:related-tools-->
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">Results are estimates for reference only and are not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/tools/tool-kit.js?v=20261004-1"></script>
+<script src="/en/tools/refinance-engine.js?v=20261005-1"></script>
+<script>
+(function () {
+    const K = window.ToolKit;
+    const $ = id => document.getElementById(id);
+    const duration = months => `${Math.floor(months / 12)} yrs ${months % 12} mo`;
+
+    K.bind($('calc'), ({ balance, currentRate, years, newRate, newTerm, closingCosts, rollIn }) => {
+        const remainingMonths = Math.round(years * 12), newTermMonths = Number(newTerm) * 12;
+        let result;
+        try {
+            if (!['false', 'true'].includes(rollIn)) throw new Error('Choose whether to pay closing costs upfront or add them to the loan.');
+            result = window.RefinanceCalc.calculate({ balance, currentRate, remainingMonths, newRate, newTermMonths, closingCosts, rollIn: rollIn === 'true' });
+            if (![result.oldPayment, result.newPayment, result.totalPaidOld, result.totalPaidNew, result.lifetimeNetSavings].every(Number.isFinite)) throw new Error('These amounts are too large to calculate. Enter smaller amounts.');
+        } catch (error) {
+            $('form-error').textContent = error.message;
+            return;
+        }
+        $('form-error').textContent = '';
+        K.countTo($('k-monthly'), result.monthlySavings, K.money);
+        $('k-monthly-note').textContent = 'New payment ' + K.money(result.newPayment) + ' vs ' + K.money(result.oldPayment);
+        $('k-break-even').textContent = result.trueBreakEven === null ? 'Never' : duration(result.trueBreakEven);
+        $('k-break-even-note').textContent = 'Simple: ' + (result.upfront === 0 ? 'No upfront cost' : result.simpleBreakEven === null ? 'Never' : result.simpleBreakEven + ' months');
+        $('k-lifetime').className = K.profitClass(result.lifetimeNetSavings);
+        K.countTo($('k-lifetime'), result.lifetimeNetSavings, K.money);
+        K.countTo($('k-interest'), result.interestNew, K.money);
+        $('k-interest-note').textContent = 'New loan vs ' + K.money(result.interestOld) + ' remaining on current loan';
+        const longer = newTermMonths - remainingMonths;
+        $('term-note').hidden = longer <= 0;
+        const extension = longer % 12 === 0 ? longer / 12 + (longer === 12 ? ' year' : ' years') : duration(longer);
+        $('term-note').textContent = longer > 0 ? 'The new loan runs ' + extension + ' longer, so lifetime totals include ' + extension + ' of payments after the current loan ends.' : '';
+        $('break-even-note').textContent = result.trueBreakEven === null
+            ? 'Net advantage does not reach $0 within ' + duration(result.monthly.length) + '.'
+            : 'First reaches $0 or more in month ' + result.trueBreakEven + ' (' + duration(result.trueBreakEven) + '). Net advantage includes the remaining balance difference and closing costs.';
+        const labels = ['Month 0', ...result.monthly.map(row => 'Month ' + row.m)];
+        K.chart($('chart'), { labels, series: [
+            { name: 'Net advantage', values: [-closingCosts, ...result.monthly.map(row => row.cumAdvantage)], color: '#17664b' },
+            { name: 'Break-even ($0)', values: labels.map(() => 0), color: '#d19a4f', area: false }
+        ] });
+        K.table($('rows'), result.yearly.map(row => [row.year, K.money(row.balOld), K.money(row.balNew), K.money(row.cumSavings), K.money(row.cumAdvantage)]));
+    });
+})();
+</script>
+<script type="module" src="/hero-3d.js?v=20261004-1"></script>
+</body></html>
