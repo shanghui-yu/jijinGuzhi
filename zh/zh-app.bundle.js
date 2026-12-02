@@ -4675,6 +4675,190 @@ const PWA_VISIT_COUNT_KEY = 'jijin_pwa_visit_count_v1';
 const PWA_DISMISSED_UNTIL_KEY = 'jijin_pwa_dismissed_until_v1';
 const PWA_INSTALLED_KEY = 'jijin_pwa_installed_v1';
 const PWA_DISMISS_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
+const SYNC_LAST_CODE_KEY = 'jijin_last_sync_code_v1';
+
+// ===== P1-3 纯前端端到端加密（Web Crypto AES-128-GCM）与零依赖 QR SVG =====
+function syncBytesToB64Url(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function syncB64UrlToBytes(str) {
+    const pad = '='.repeat((4 - (str.length % 4)) % 4);
+    const bin = atob((str + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+}
+
+function syncBytesToHex(bytes) {
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function parseSyncCodeString(raw) {
+    const txt = String(raw || '').trim();
+    const m = txt.match(/HV1-([0-9a-f]{16})-([A-Za-z0-9_-]{20,32})/i);
+    if (!m) return null;
+    return { id: m[1].toLowerCase(), keyB64: m[2], code: `HV1-${m[1].toLowerCase()}-${m[2]}` };
+}
+
+async function computeSyncDeleteTokenHash(keyBytes) {
+    const prefix = new TextEncoder().encode(':delete:v1');
+    const buf = new Uint8Array(keyBytes.length + prefix.length);
+    buf.set(keyBytes, 0);
+    buf.set(prefix, keyBytes.length);
+    const digest = await crypto.subtle.digest('SHA-256', buf);
+    return syncBytesToHex(new Uint8Array(digest));
+}
+
+async function encryptSyncPayload(plainObj) {
+    const idBytes = new Uint8Array(8);
+    const keyBytes = new Uint8Array(16);
+    const iv = new Uint8Array(12);
+    crypto.getRandomValues(idBytes);
+    crypto.getRandomValues(keyBytes);
+    crypto.getRandomValues(iv);
+    const id = syncBytesToHex(idBytes);
+    const keyB64 = syncBytesToB64Url(keyBytes);
+    const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['encrypt']);
+    const encoded = new TextEncoder().encode(JSON.stringify(plainObj));
+    const ctBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoKey, encoded);
+    const deleteTokenHash = await computeSyncDeleteTokenHash(keyBytes);
+    return {
+        code: `HV1-${id}-${keyB64}`,
+        id,
+        iv: syncBytesToB64Url(iv),
+        ciphertext: syncBytesToB64Url(new Uint8Array(ctBuf)),
+        deleteTokenHash
+    };
+}
+
+async function decryptSyncPayload(keyB64, ivB64, ciphertextB64) {
+    const keyBytes = syncB64UrlToBytes(keyB64);
+    const iv = syncB64UrlToBytes(ivB64);
+    const ct = syncB64UrlToBytes(ciphertextB64);
+    const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, cryptoKey, ct);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+}
+
+// 极简标准 QR Code Version 5-L Byte-Mode 编码器（支持最长 106 字节 URL，零外部依赖，输出 SVG）
+function renderQrCodeSvg(text, sizePx = 148) {
+    const data = Array.from(new TextEncoder().encode(String(text || '')));
+    if (data.length > 106) return '';
+    // QR Version 5-L: 37x37, 108 data codewords, 26 EC codewords (1 block of 134 total)
+    const V = 5, N = 37, DATA_CW = 108, EC_CW = 26;
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(data.length, 8);
+    for (const b of data) pushBits(b, 8);
+    pushBits(0, Math.min(4, DATA_CW * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+        let v = 0;
+        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        codewords.push(v);
+    }
+    const pads = [0xec, 0x11];
+    let pi = 0;
+    while (codewords.length < DATA_CW) codewords.push(pads[pi++ % 2]);
+
+    // GF(256) Reed-Solomon (poly 0x11d)
+    const exp = new Uint8Array(512), log = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+    const gfMul = (a, b) => (a && b ? exp[log[a] + log[b]] : 0);
+    let gen = [1];
+    for (let i = 0; i < EC_CW; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++) {
+            next[j] ^= gen[j];
+            next[j + 1] ^= gfMul(gen[j], exp[i]);
+        }
+        gen = next;
+    }
+    const rem = new Array(EC_CW).fill(0);
+    for (const cw of codewords) {
+        const factor = cw ^ rem.shift();
+        rem.push(0);
+        for (let i = 0; i < EC_CW; i++) rem[i] ^= gfMul(gen[i + 1], factor);
+    }
+    const full = codewords.concat(rem);
+
+    const mod = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+    const isFn = Array.from({ length: N }, () => new Uint8Array(N));
+    const setFn = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { mod[r][c] = v ? 1 : 0; isFn[r][c] = 1; } };
+
+    // Finder patterns + separators
+    for (const [fr, fc] of [[0, 0], [0, N - 7], [N - 7, 0]]) {
+        for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+                const inside = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                const dark = inside && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+                setFn(fr + r, fc + c, dark ? 1 : 0);
+            }
+        }
+    }
+    // Alignment pattern for V=5 at (30, 30)
+    for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+            setFn(30 + r, 30 + c, Math.max(Math.abs(r), Math.abs(c)) !== 1 ? 1 : 0);
+        }
+    }
+    // Timing patterns
+    for (let i = 8; i < N - 8; i++) { setFn(6, i, i % 2 === 0 ? 1 : 0); setFn(i, 6, i % 2 === 0 ? 1 : 0); }
+    // Dark module + reserve format info
+    setFn(4 * V + 9, 8, 1);
+    for (let i = 0; i < 9; i++) { if (!isFn[8][i]) setFn(8, i, 0); if (!isFn[i][8]) setFn(i, 8, 0); }
+    for (let i = N - 8; i < N; i++) { setFn(8, i, 0); setFn(i, 8, 0); }
+
+    // Place data bits with mask 0 ((r + c) % 2 === 0)
+    let bitIdx = 0;
+    const totalBits = full.length * 8;
+    for (let right = N - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        const upward = (((right + 1) >> 1) & 1) === 1;
+        for (let step = 0; step < N; step++) {
+            const r = upward ? (N - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+                const c = right - dx;
+                if (isFn[r][c]) continue;
+                let b = 0;
+                if (bitIdx < totalBits) {
+                    b = (full[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                    bitIdx++;
+                }
+                if (((r + c) & 1) === 0) b ^= 1;
+                mod[r][c] = b;
+            }
+        }
+    }
+    // Format info for EC Level L (01) + Mask 0 (000) -> 15-bit BCH(15,5) ^ 0x5412 = 0x77c4
+    const fmt = 0x77c4;
+    for (let i = 0; i < 15; i++) {
+        const bit = (fmt >> i) & 1;
+        if (i < 6) mod[i][8] = bit;
+        else if (i < 8) mod[i + 1][8] = bit;
+        else mod[N - 15 + i][8] = bit;
+        if (i < 8) mod[8][N - 1 - i] = bit;
+        else if (i < 9) mod[8][15 - i] = bit;
+        else mod[8][14 - i] = bit;
+    }
+
+    const q = 2;
+    const vb = N + q * 2;
+    let rects = '';
+    for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+            if (mod[r][c] === 1) rects += `<rect x="${c + q}" y="${r + q}" width="1" height="1"/>`;
+        }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges"><rect width="${vb}" height="${vb}" fill="#FFFFFF"/><g fill="#14532D">${rects}</g></svg>`;
+}
 
 function evaluatePwaPromptEligibility({ visitCount, trigger, nowMs, dismissedUntilMs, isInstalled, canPrompt }) {
     if (isInstalled || !canPrompt) return false;
@@ -6050,6 +6234,179 @@ createApp({
 
         function recordPushSubscribe(code = '') {
             return trackEvent('push_subscribe', { code });
+        }
+
+        // ===== P1-3 可选端到端加密同步码（默认关闭，非账号系统） =====
+        const syncModalOpen = ref(false);
+        const syncBusy = ref(false);
+        const syncError = ref('');
+        const syncCodeValue = ref('');
+        const syncExpiresAt = ref('');
+        const syncRestoreInput = ref('');
+        const syncQrSvg = computed(() => {
+            if (!syncCodeValue.value) return '';
+            return renderQrCodeSvg(`https://113688.xyz/zh/#sync=${syncCodeValue.value}`, 136);
+        });
+
+        function openSyncModal(prefillCode = '') {
+            syncError.value = '';
+            if (!syncCodeValue.value) {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(SYNC_LAST_CODE_KEY) || 'null');
+                    if (saved && saved.code) {
+                        syncCodeValue.value = saved.code;
+                        syncExpiresAt.value = saved.expiresAt || '';
+                    }
+                } catch {}
+            }
+            if (prefillCode) syncRestoreInput.value = prefillCode;
+            syncModalOpen.value = true;
+        }
+
+        function closeSyncModal() {
+            syncModalOpen.value = false;
+            syncError.value = '';
+        }
+
+        async function generateEncryptedSyncCode() {
+            if (syncBusy.value || demoMode.value || holdings.value.length === 0) return;
+            syncBusy.value = true;
+            syncError.value = '';
+            try {
+                if (typeof crypto === 'undefined' || !crypto.subtle) {
+                    throw new Error('当前浏览器环境不支持 Web Crypto 端到端加密（需 HTTPS）');
+                }
+                const payload = {
+                    v: 1,
+                    exportedAt: new Date(fundNow()).toISOString(),
+                    holdings: holdings.value.map(h => ({
+                        code: h.code,
+                        name: h.name || '',
+                        shares: safeNum(h.shares),
+                        costPrice: safeNum(h.costPrice),
+                        costAmount: safeNum(h.costAmount),
+                        group: h.group || '',
+                        inputMode: h.inputMode || 'amount',
+                        baselineNAV: h.baselineNAV || 0,
+                        baselineProfit: h.baselineProfit ?? 0,
+                        baselineAt: h.baselineAt || ''
+                    })),
+                    groups: Array.isArray(workspace.groups.value) ? workspace.groups.value.slice() : []
+                };
+                const enc = await encryptSyncPayload(payload);
+                const res = await fetch('/api/sync', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: enc.id,
+                        iv: enc.iv,
+                        ciphertext: enc.ciphertext,
+                        deleteTokenHash: enc.deleteTokenHash
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) throw new Error(data.error || '同步密文保存失败，请重试');
+                syncCodeValue.value = enc.code;
+                syncExpiresAt.value = data.expiresAt || '';
+                try {
+                    localStorage.setItem(SYNC_LAST_CODE_KEY, JSON.stringify({ code: enc.code, expiresAt: syncExpiresAt.value }));
+                } catch {}
+                showToast('加密同步码已生成（仅本机持有密钥，30 天有效）', 'success');
+            } catch (err) {
+                syncError.value = err?.message || '生成同步码失败';
+            } finally {
+                syncBusy.value = false;
+            }
+        }
+
+        async function restoreFromSyncCode() {
+            if (syncBusy.value) return;
+            const parsed = parseSyncCodeString(syncRestoreInput.value);
+            if (!parsed) {
+                syncError.value = '同步码格式无效，应类似 HV1-16位编号-密钥';
+                return;
+            }
+            syncBusy.value = true;
+            syncError.value = '';
+            try {
+                const res = await fetch(`/api/sync/${parsed.id}`, { cache: 'no-store' });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) throw new Error('同步码不存在、已过期或已被删除');
+                const plain = await decryptSyncPayload(parsed.keyB64, data.iv, data.ciphertext);
+                if (!plain || !Array.isArray(plain.holdings) || plain.holdings.length === 0) {
+                    throw new Error('解密后的持仓数据为空');
+                }
+                const restored = plain.holdings.map(normalizeHoldingRecord).filter(h => /^\d{6}$/.test(h.code));
+                if (!restored.length) throw new Error('未识别到有效基金记录');
+                demoMode.value = false;
+                holdings.value = restored;
+                saveHoldings(restored);
+                if (Array.isArray(plain.groups) && plain.groups.length && workspace.groups) {
+                    const mergedGroups = [...new Set([...(workspace.groups.value || []), ...plain.groups])];
+                    workspace.groups.value = mergedGroups;
+                }
+                syncRestoreInput.value = '';
+                syncModalOpen.value = false;
+                showToast(`已端到端解密并恢复 ${restored.length} 只持仓到本机`, 'success');
+                refreshAll(true, true);
+            } catch (err) {
+                syncError.value = err?.message || '解密失败，请核对同步码是否完整';
+            } finally {
+                syncBusy.value = false;
+            }
+        }
+
+        async function deleteEncryptedSyncCode(rawOverride = '') {
+            if (syncBusy.value) return;
+            const parsed = parseSyncCodeString(rawOverride || syncCodeValue.value);
+            if (!parsed) {
+                syncError.value = '请先提供有效的同步码再删除';
+                return;
+            }
+            syncBusy.value = true;
+            syncError.value = '';
+            try {
+                const delHash = await computeSyncDeleteTokenHash(syncB64UrlToBytes(parsed.keyB64));
+                const res = await fetch(`/api/sync/${parsed.id}`, {
+                    method: 'DELETE',
+                    headers: { 'X-Sync-Delete-Token': delHash }
+                });
+                if (!res.ok && res.status !== 404) {
+                    const data = await res.json().catch(() => ({}));
+                    throw new Error(data.error || '删除失败');
+                }
+                if (!rawOverride || parsed.code === syncCodeValue.value) {
+                    syncCodeValue.value = '';
+                    syncExpiresAt.value = '';
+                    try { localStorage.removeItem(SYNC_LAST_CODE_KEY); } catch {}
+                }
+                if (rawOverride) syncRestoreInput.value = '';
+                showToast('已从服务器物理删除该同步码密文', 'success');
+            } catch (err) {
+                syncError.value = err?.message || '删除云端密文失败';
+            } finally {
+                syncBusy.value = false;
+            }
+        }
+
+        async function copySyncCode() {
+            if (!syncCodeValue.value) return;
+            try {
+                await navigator.clipboard.writeText(syncCodeValue.value);
+                showToast('同步码已复制', 'success');
+            } catch {
+                showToast('请手动选中同步码复制', 'info');
+            }
+        }
+
+        async function copySyncLink() {
+            if (!syncCodeValue.value) return;
+            try {
+                await navigator.clipboard.writeText(`https://113688.xyz/zh/#sync=${syncCodeValue.value}`);
+                showToast('加密换机链接已复制（密钥位于 # 片段，不经过服务器日志）', 'success');
+            } catch {
+                showToast('复制失败，请手动复制同步码', 'info');
+            }
         }
 
         // ===== P1-2 PWA 桌面安装引导（仅第 2 次访问或刚录完持仓出现一次，被拒后 30 天内不弹） =====
@@ -8804,6 +9161,14 @@ createApp({
             document.addEventListener('visibilitychange', handleVisibilityChange);
             document.addEventListener('click', handleGlobalDetailsClick);
             syncTabFromHash();
+            try {
+                const hSync = String(window.location?.hash || '');
+                const sm = hSync.match(/#sync=(HV1-[0-9a-f]{16}-[A-Za-z0-9_-]{20,32})/i);
+                if (sm) {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                    nextTick(() => openSyncModal(sm[1]));
+                }
+            } catch {}
             if (typeof window !== 'undefined' && window.addEventListener) {
                 window.addEventListener('paste', handleOcrPaste);
                 window.addEventListener('pagehide', handleMeditationPageHide);
@@ -8946,7 +9311,9 @@ createApp({
             applyDca108Backfill, deleteDca108Record,
             trackEvent, recordPushSubscribe, recentTrackedEvents,
             pushSupported, pushSubscribed, pushBusy, togglePushSubscription, ensureServiceWorkerRegistered,
-            pwaPromptVisible, pwaPromptMode, triggerPwaInstall, dismissPwaPrompt, maybeShowPwaPrompt
+            pwaPromptVisible, pwaPromptMode, triggerPwaInstall, dismissPwaPrompt, maybeShowPwaPrompt,
+            syncModalOpen, syncBusy, syncError, syncCodeValue, syncExpiresAt, syncRestoreInput, syncQrSvg,
+            openSyncModal, closeSyncModal, generateEncryptedSyncCode, restoreFromSyncCode, deleteEncryptedSyncCode, copySyncCode, copySyncLink
         };
     }
 }).mount('#app');

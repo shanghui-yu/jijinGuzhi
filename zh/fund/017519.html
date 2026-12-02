@@ -86,7 +86,7 @@
 <!--/build:zh-jsonld-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e7b24c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
 <!--build:zh-styles-->
-<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=9a94d612a9" fetchpriority="high">
+<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=0c59226d58" fetchpriority="high">
 <!--/build:zh-styles-->
 <script id="zh-prepaint-init">try{var d=document.documentElement;d.classList.add('js-enhanced');var raw=localStorage.getItem('fund_estimate_holdings_v1');if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length>0)d.classList.add('zh-has-holdings');}}catch(e){}</script>
 <style>#app[v-cloak] .fund-profile { visibility: visible; } .fund-profile-meta { font-size: 13px; line-height: 1.65; margin-top: 8px; opacity: .9; } .fund-profile-faq { margin-top: 10px; font-size: 13px; line-height: 1.65; opacity: .88; } .fund-profile-faq summary { cursor: pointer; font-weight: 600; } .fund-profile-faq p { margin: 6px 0 0; }</style>
@@ -739,6 +739,10 @@
                                     <button type="button" class="more-action-item" @click="closeClosestDetails($event); openWorkspaceDialog('groups')">
                                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
                                         <span>管理分组</span>
+                                    </button>
+                                    <button type="button" class="more-action-item" @click="closeClosestDetails($event); openSyncModal()">
+                                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                        <span>加密同步码（换机恢复）</span>
                                     </button>
                                     <button type="button" class="more-action-item" @click="closeClosestDetails($event); openWorkspaceDialog('backup')">
                                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0 3-3m-3 3-3-3"/></svg>
@@ -1651,6 +1655,64 @@
         </section>
     </div>
 
+    <!-- P1-3 可选端到端加密同步码弹窗（默认关闭，非账号系统，明示字段/存储位置/一键删除） -->
+    <div class="modal-backdrop" v-if="syncModalOpen" @click.self="closeSyncModal" @keydown.esc="closeSyncModal">
+        <section class="holding-modal sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">ENCRYPTED SYNC CODE · OPTIONAL</span>
+                    <h2 id="sync-modal-title">加密同步码（免账号换机恢复）</h2>
+                    <p>默认完全关闭。仅在你主动点击生成时，才会在本机加密后暂存密文供换设备恢复。</p>
+                </div>
+                <button type="button" class="modal-close" @click="closeSyncModal" aria-label="关闭加密同步码弹窗">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+
+            <div class="sync-disclosure-box">
+                <strong>开启前隐私与存储明示</strong>
+                <ul>
+                    <li><b>同步字段</b>：仅包含你录入的基金代码、名称、份额、总投入/成本价与自定义分组（不收集手机号、邮箱或任何账号信息）。</li>
+                    <li><b>加密与存储位置</b>：在你的浏览器内用 <code>AES-128-GCM</code> 加密后，仅将不可读密文暂存于本站服务器（最长保留 30 天自动清理）；<b>解密密钥只存在于同步码与二维码片段中，服务器无密钥、无法读取任何金额</b>。</li>
+                    <li><b>如何一键删除</b>：随时点击下方「一键删除云端密文」，立即物理清除服务器上的密文文件。</li>
+                </ul>
+            </div>
+
+            <div class="sync-section">
+                <h3>1. 在当前设备生成同步码</h3>
+                <div class="sync-actions-row">
+                    <button type="button" class="btn btn-primary" :disabled="syncBusy || demoMode || holdings.length === 0" @click="generateEncryptedSyncCode">{{ syncBusy ? '加密上传中…' : (syncCodeValue ? '更新加密同步码' : '我已知晓并生成加密同步码') }}</button>
+                    <button type="button" class="btn btn-danger btn-sm" v-if="syncCodeValue" :disabled="syncBusy" @click="deleteEncryptedSyncCode()">一键删除云端密文</button>
+                </div>
+                <p class="detail-note" v-if="demoMode || holdings.length === 0">请先录入真实持仓后再生成同步码（示例组合不会同步）。</p>
+                <div class="sync-result-card" v-if="syncCodeValue">
+                    <div class="sync-code-row">
+                        <code class="sync-code-text" id="sync-code-output">{{ syncCodeValue }}</code>
+                        <button type="button" class="btn btn-ghost btn-sm" @click="copySyncCode">复制同步码</button>
+                        <button type="button" class="btn btn-ghost btn-sm" @click="copySyncLink">复制换机链接</button>
+                    </div>
+                    <div class="sync-qr-wrap" v-if="syncQrSvg">
+                        <div class="sync-qr-box" v-html="syncQrSvg" aria-label="换机恢复二维码"></div>
+                        <div class="sync-qr-meta">
+                            <span>新设备扫码或粘贴同步码即可恢复全部持仓</span>
+                            <small v-if="syncExpiresAt">云端密文有效期至：{{ syncExpiresAt.slice(0, 16).replace('T', ' ') }}（可随时一键删除）</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sync-section">
+                <h3>2. 在新设备输入同步码恢复（或删除旧密文）</h3>
+                <div class="sync-restore-row">
+                    <input type="text" class="workspace-input" v-model="syncRestoreInput" placeholder="粘贴 HV1-xxxx-xxxx 同步码或完整换机链接" aria-label="输入加密同步码">
+                    <button type="button" class="btn btn-primary btn-sm" :disabled="syncBusy || !syncRestoreInput.trim()" @click="restoreFromSyncCode">本机解密并恢复</button>
+                    <button type="button" class="btn btn-danger btn-sm" :disabled="syncBusy || !syncRestoreInput.trim()" @click="deleteEncryptedSyncCode(syncRestoreInput)">删除该码云端密文</button>
+                </div>
+                <p class="detail-note detail-error" v-if="syncError" role="alert">{{ syncError }}</p>
+            </div>
+        </section>
+    </div>
+
     <!-- Toast -->
     <div class="toast-container" role="status" aria-live="polite" aria-atomic="true">
         <div v-for="t in toasts" :key="t.id" class="toast" :class="t.type">{{ t.message }}</div>
@@ -1659,7 +1721,7 @@
 
 <!--build:zh-scripts-->
 <script src="/assets/vendor/vue-3.4.21.global.prod.js" defer></script>
-<script src="/zh/zh-app.bundle.js?v=23fee49be8" defer></script>
+<script src="/zh/zh-app.bundle.js?v=e3dca67d73" defer></script>
 <!--/build:zh-scripts-->
 </body>
 </html>

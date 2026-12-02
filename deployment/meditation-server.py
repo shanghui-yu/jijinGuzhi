@@ -21,7 +21,9 @@ import urllib.request
 BJ_TZ = timezone(timedelta(hours=8))
 SID_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 ROOM_RE = re.compile(r"^\d{6}$")
-MAX_BODY_BYTES = 8192
+MAX_BODY_BYTES = 32768
+SYNC_ID_RE = re.compile(r"^[0-9a-f]{16}$")
+SYNC_TTL_SECONDS = 30 * 86400
 SESSION_TTL_SECONDS = 75.0
 MAX_ACTIVE_SESSIONS = 2000
 MAX_VISIBLE_SITTERS = 36
@@ -689,15 +691,154 @@ class PushStore:
         return 200, {"ok": True, "removed": existed}
 
 
+class SyncStore:
+    """Zero-knowledge opaque ciphertext blob store for optional Sync Code (P1-3).
+
+    Server NEVER receives decryption keys or plaintext holdings. Stores ONLY
+    opaque AES-GCM ciphertext + IV + SHA-256 delete token hash with 30-day TTL.
+    """
+
+    def __init__(self, sync_dir: str | None = None, now_fn=time.time) -> None:
+        self.sync_dir = sync_dir
+        self.now_fn = now_fn
+        self._lock = threading.Lock()
+        self.memory: dict[str, dict] = {}
+
+    def _blob_path(self, sync_id: str) -> str | None:
+        if not self.sync_dir or not SYNC_ID_RE.fullmatch(sync_id):
+            return None
+        return os.path.join(self.sync_dir, f"{sync_id}.json")
+
+    def _prune_expired_locked(self, now: float) -> None:
+        for k in [sid for sid, rec in self.memory.items() if float(rec.get("expiresAtEpoch") or 0) <= now]:
+            self.memory.pop(k, None)
+        if not self.sync_dir or not os.path.isdir(self.sync_dir):
+            return
+        try:
+            for name in os.listdir(self.sync_dir):
+                if not name.endswith(".json"):
+                    continue
+                fp = os.path.join(self.sync_dir, name)
+                try:
+                    with open(fp, encoding="utf-8") as fh:
+                        rec = json.load(fh)
+                    if float(rec.get("expiresAtEpoch") or 0) <= now:
+                        os.unlink(fp)
+                except Exception:
+                    pass
+        except OSError:
+            pass
+
+    def put(self, payload: dict) -> tuple[int, dict]:
+        # Strictly reject plaintext fields so server never stores unencrypted holdings
+        forbidden = {"holdings", "amount", "costAmount", "shares", "costPrice", "key", "secretKey"}
+        if any(k in payload for k in forbidden):
+            return 400, {"ok": False, "error": "plaintext fields rejected"}
+        sync_id = str(payload.get("id") or "").strip().lower()
+        iv = str(payload.get("iv") or "").strip()
+        ciphertext = str(payload.get("ciphertext") or "").strip()
+        delete_hash = str(payload.get("deleteTokenHash") or "").strip().lower()
+        if (
+            not SYNC_ID_RE.fullmatch(sync_id)
+            or not re.fullmatch(r"^[A-Za-z0-9_-]{12,32}$", iv)
+            or not re.fullmatch(r"^[A-Za-z0-9_-]{16,28000}$", ciphertext)
+            or not re.fullmatch(r"^[0-9a-f]{64}$", delete_hash)
+        ):
+            return 400, {"ok": False, "error": "invalid encrypted sync payload"}
+        now = self.now_fn()
+        expires_epoch = now + SYNC_TTL_SECONDS
+        rec = {
+            "id": sync_id,
+            "v": 1,
+            "alg": "AES-128-GCM",
+            "iv": iv,
+            "ciphertext": ciphertext,
+            "deleteTokenHash": delete_hash,
+            "updatedAt": beijing_iso_str(now),
+            "expiresAt": beijing_iso_str(expires_epoch),
+            "expiresAtEpoch": expires_epoch,
+        }
+        with self._lock:
+            self._prune_expired_locked(now)
+            bp = self._blob_path(sync_id)
+            if bp:
+                atomic_write_json(bp, rec)
+            else:
+                self.memory[sync_id] = rec
+        return 200, {"ok": True, "id": sync_id, "updatedAt": rec["updatedAt"], "expiresAt": rec["expiresAt"]}
+
+    def get(self, sync_id: str) -> tuple[int, dict]:
+        sid = str(sync_id or "").strip().lower()
+        if not SYNC_ID_RE.fullmatch(sid):
+            return 400, {"ok": False, "error": "invalid sync id"}
+        now = self.now_fn()
+        with self._lock:
+            rec = None
+            bp = self._blob_path(sid)
+            if bp and os.path.exists(bp):
+                try:
+                    with open(bp, encoding="utf-8") as fh:
+                        rec = json.load(fh)
+                except Exception:
+                    rec = None
+            elif sid in self.memory:
+                rec = self.memory[sid]
+            if not rec or float(rec.get("expiresAtEpoch") or 0) <= now:
+                if bp and os.path.exists(bp):
+                    try:
+                        os.unlink(bp)
+                    except OSError:
+                        pass
+                self.memory.pop(sid, None)
+                return 404, {"ok": False, "error": "sync code not found or expired"}
+            return 200, {
+                "ok": True,
+                "id": rec["id"],
+                "v": rec.get("v", 1),
+                "alg": rec.get("alg", "AES-128-GCM"),
+                "iv": rec["iv"],
+                "ciphertext": rec["ciphertext"],
+                "updatedAt": rec["updatedAt"],
+                "expiresAt": rec["expiresAt"],
+            }
+
+    def delete(self, sync_id: str, delete_token_hash: str) -> tuple[int, dict]:
+        sid = str(sync_id or "").strip().lower()
+        tok = str(delete_token_hash or "").strip().lower()
+        if not SYNC_ID_RE.fullmatch(sid) or not re.fullmatch(r"^[0-9a-f]{64}$", tok):
+            return 400, {"ok": False, "error": "invalid delete request"}
+        with self._lock:
+            bp = self._blob_path(sid)
+            rec = None
+            if bp and os.path.exists(bp):
+                try:
+                    with open(bp, encoding="utf-8") as fh:
+                        rec = json.load(fh)
+                except Exception:
+                    rec = None
+            elif sid in self.memory:
+                rec = self.memory[sid]
+            if not rec:
+                return 404, {"ok": False, "error": "already deleted or not found"}
+            if rec.get("deleteTokenHash") != tok:
+                return 403, {"ok": False, "error": "delete token mismatch"}
+            if bp and os.path.exists(bp):
+                os.unlink(bp)
+            self.memory.pop(sid, None)
+            return 200, {"ok": True, "deleted": True, "id": sid}
+
+
 def make_handler(
     store: MeditationStore,
     event_store: EventStore | None = None,
     market_cache: MarketUlistCache | None = None,
     push_store: PushStore | None = None,
+    sync_store: SyncStore | None = None,
 ):
     active_events = event_store or EventStore(events_dir=None)
     active_market = market_cache or MarketUlistCache(cache_file=None)
     active_push = push_store or PushStore(subs_file=None, vapid_file=None)
+    active_sync = sync_store or SyncStore(sync_dir=None)
 
     class MeditationHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -753,6 +894,11 @@ def make_handler(
                 sc, body = active_push.get_public_key()
                 self._send_json(sc, body)
                 return
+            msync = re.fullmatch(r"/api/sync/([0-9a-f]{16})", parsed.path)
+            if msync:
+                sc, body = active_sync.get(msync.group(1))
+                self._send_json(sc, body)
+                return
             m = re.fullmatch(r"/api/(market|market-delay)/(ulist|clist)", parsed.path)
             if m:
                 sc, body, hdrs = active_market.get(m.group(1), m.group(2), parsed.query)
@@ -778,8 +924,20 @@ def make_handler(
                 sc, res = active_push.subscribe(payload)
             elif parsed.path == "/api/push/unsubscribe":
                 sc, res = active_push.unsubscribe(payload)
+            elif parsed.path == "/api/sync":
+                sc, res = active_sync.put(payload)
             else:
                 sc, res = 404, {"ok": False, "error": "not found"}
+            self._send_json(sc, res)
+
+        def do_DELETE(self) -> None:
+            parsed = urlparse(self.path)
+            msync = re.fullmatch(r"/api/sync/([0-9a-f]{16})", parsed.path)
+            if not msync:
+                self._send_json(404, {"ok": False, "error": "not found"})
+                return
+            tok = str(self.headers.get("X-Sync-Delete-Token") or "").strip()
+            sc, res = active_sync.delete(msync.group(1), tok)
             self._send_json(sc, res)
 
     return MeditationHandler
@@ -815,7 +973,8 @@ def main() -> int:
         breaker_cooldown_seconds=args.market_breaker_cooldown,
     )
     push_store = PushStore(subs_file=push_subs_file, vapid_file=push_vapid_file)
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(store, event_store, market_cache, push_store))
+    sync_store = SyncStore(sync_dir=os.path.join(base_dir, "sync"))
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(store, event_store, market_cache, push_store, sync_store))
     server.daemon_threads = True
 
     def _stop(signum, frame):  # noqa: ANN001
