@@ -379,6 +379,12 @@ function renderHomeSsrSnapshot(funds, snapshotFunds = {}) {
     return `                        <tr><td><a href="/zh/fund/${p.code}.html">${escapeHtml(p.name)}</a></td><td><code>${p.code}</code></td><td>${escapeHtml(p.category || '')}</td><td class="right">${escapeHtml(p.nav)}</td><td class="right ${chgCls}">${escapeHtml(chg)}</td><td>${focus}</td><td class="right">${maeText}</td></tr>`;
   }).join('\n');
   return [
+    '        <section class="ssr-summary-skeleton" id="zh-firstpaint-skeleton" aria-label="首屏摘要骨架">',
+    '            <div class="ssr-skel-card"><span>今日组合收益</span><strong>准备就绪…</strong></div>',
+    '            <div class="ssr-skel-card"><span>重仓穿透检测</span><strong>2–6 只对比</strong></div>',
+    '            <div class="ssr-skel-card"><span>15:00 定格对账</span><strong>每晚公开复盘</strong></div>',
+    '            <div class="ssr-skel-card"><span>数据隐私存储</span><strong>仅存本机浏览器</strong></div>',
+    '        </section>',
     '        <section class="ssr-board-card" id="fund-screener" aria-labelledby="ssr-board-title">',
     '            <div class="ssr-board-head">',
     `                <h2 id="ssr-board-title">精选 ${funds.length} 只热门场外基金 · 最新净值与模型精度快照（截至 ${escapeHtml(latestDate)}）</h2>`,

@@ -82,7 +82,7 @@
 <!--/build:zh-jsonld-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e7b24c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
 <!--build:zh-styles-->
-<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=632e9ce905" fetchpriority="high">
+<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=8153f19d9a" fetchpriority="high">
 <!--/build:zh-styles-->
 <script id="zh-prepaint-init">try{var d=document.documentElement;d.classList.add('js-enhanced');var raw=localStorage.getItem('fund_estimate_holdings_v1');if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length>0)d.classList.add('zh-has-holdings');}}catch(e){}</script>
 <style>#app[v-cloak] .fund-profile { visibility: visible; } .fund-profile-meta { font-size: 13px; line-height: 1.65; margin-top: 8px; opacity: .9; } .fund-profile-faq { margin-top: 10px; font-size: 13px; line-height: 1.65; opacity: .88; } .fund-profile-faq summary { cursor: pointer; font-weight: 600; } .fund-profile-faq p { margin: 6px 0 0; }</style>
@@ -331,6 +331,7 @@
                 <span class="ix-name">较沪深300</span>
                 <span class="ix-chg" :class="profitClass(vsBenchmark)">{{ (vsBenchmark > 0 ? '跑赢 ' : vsBenchmark < 0 ? '跑输 ' : '持平 ') + formatSignedPercent(vsBenchmark) }}</span>
             </div>
+            <span class="index-cache-badge" v-if="indexCacheBanner" :title="'上游行情超时或波动时自动启用最近缓存兜底'">{{ indexCacheBanner }}</span>
             <span class="index-note" v-if="indexError">{{ indexError }}</span>
         </div>
 
@@ -1638,7 +1639,7 @@
 
 <!--build:zh-scripts-->
 <script src="/assets/vendor/vue-3.4.21.global.prod.js" defer></script>
-<script src="/zh/zh-app.bundle.js?v=39bc58bf33" defer></script>
+<script src="/zh/zh-app.bundle.js?v=d919c4c874" defer></script>
 <!--/build:zh-scripts-->
 </body>
 </html>

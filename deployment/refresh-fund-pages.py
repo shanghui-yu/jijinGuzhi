@@ -760,6 +760,12 @@ def render_home_ssr_snapshot(profiles: list[dict], snapshot_funds: dict[str, dic
             f'<td class="right">{mae_text}</td></tr>'
         )
     return "\n".join([
+        '        <section class="ssr-summary-skeleton" id="zh-firstpaint-skeleton" aria-label="首屏摘要骨架">',
+        '            <div class="ssr-skel-card"><span>今日组合收益</span><strong>准备就绪…</strong></div>',
+        '            <div class="ssr-skel-card"><span>重仓穿透检测</span><strong>2–6 只对比</strong></div>',
+        '            <div class="ssr-skel-card"><span>15:00 定格对账</span><strong>每晚公开复盘</strong></div>',
+        '            <div class="ssr-skel-card"><span>数据隐私存储</span><strong>仅存本机浏览器</strong></div>',
+        '        </section>',
         '        <section class="ssr-board-card" id="fund-screener" aria-labelledby="ssr-board-title">',
         '            <div class="ssr-board-head">',
         f'                <h2 id="ssr-board-title">精选 {len(profiles)} 只热门场外基金 · 最新净值与模型精度快照（截至 {escape_html(latest_date)}）</h2>',

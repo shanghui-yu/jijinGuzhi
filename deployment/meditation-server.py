@@ -15,6 +15,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
+import urllib.error
+import urllib.request
 
 BJ_TZ = timezone(timedelta(hours=8))
 SID_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -454,8 +456,158 @@ class EventStore:
             }
 
 
-def make_handler(store: MeditationStore, event_store: EventStore | None = None):
+class MarketUlistCache:
+    """45s TTL cache + circuit breaker for /api/market(-delay)/(ulist|clist).
+
+    Never returns 5xx to clients: when upstream Eastmoney times out or returns 5xx,
+    serves the most recent valid cached payload (from memory or disk) labeled with
+    cachedAt timestamp, or 204 on cold-start total outage.
+    """
+
+    def __init__(
+        self,
+        cache_file: str | None = None,
+        live_base: str = "https://push2.eastmoney.com/api/qt",
+        delay_base: str = "https://push2delay.eastmoney.com/api/qt",
+        ttl_seconds: float = 45.0,
+        timeout_seconds: float = 2.5,
+        breaker_threshold: int = 2,
+        breaker_cooldown_seconds: float = 60.0,
+        now_fn=time.time,
+    ) -> None:
+        self.cache_file = cache_file
+        self.live_base = live_base.rstrip("/")
+        self.delay_base = delay_base.rstrip("/")
+        self.ttl_seconds = max(30.0, min(60.0, float(ttl_seconds)))
+        self.timeout_seconds = max(0.2, float(timeout_seconds))
+        self.breaker_threshold = max(1, int(breaker_threshold))
+        self.breaker_cooldown_seconds = max(5.0, float(breaker_cooldown_seconds))
+        self.now_fn = now_fn
+        self._lock = threading.Lock()
+        self.entries: dict[str, dict] = {}
+        self.failures: dict[str, int] = {}
+        self.breaker_until: dict[str, float] = {}
+        self._load_disk()
+
+    def _load_disk(self) -> None:
+        if not self.cache_file or not os.path.exists(self.cache_file):
+            return
+        try:
+            with open(self.cache_file, encoding="utf-8") as fh:
+                loaded = json.load(fh)
+            if isinstance(loaded, dict) and isinstance(loaded.get("entries"), dict):
+                for k, v in loaded["entries"].items():
+                    if isinstance(v, dict) and isinstance(v.get("payload"), dict):
+                        self.entries[str(k)] = v
+        except Exception:
+            pass
+
+    def _save_disk_locked(self) -> None:
+        if not self.cache_file:
+            return
+        try:
+            # Keep most recent 40 keys on disk
+            ordered = sorted(self.entries.items(), key=lambda kv: float(kv[1].get("cachedAtEpoch") or 0), reverse=True)[:40]
+            atomic_write_json(self.cache_file, {"entries": dict(ordered)})
+        except Exception:
+            pass
+
+    def _upstream_url(self, channel: str, endpoint: str, query: str) -> str:
+        base = self.delay_base if channel == "market-delay" else self.live_base
+        sub = "ulist.np/get" if endpoint == "ulist" else "clist/get"
+        return f"{base}/{sub}" + (f"?{query}" if query else "")
+
+    def _fetch_upstream(self, url: str) -> dict:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; HoldingsVistaCache/1.0)",
+                "Referer": "https://quote.eastmoney.com/",
+                "Accept": "application/json, text/plain, */*",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+            if resp.status != 200:
+                raise RuntimeError(f"upstream status {resp.status}")
+            raw = resp.read(262144)
+        payload = json.loads(raw.decode("utf-8"))
+        if not isinstance(payload, dict) or not isinstance((payload.get("data") or {}).get("diff"), list):
+            raise ValueError("invalid upstream market payload")
+        return payload
+
+    def _make_response(self, entry: dict, cache_state: str, circuit_state: str, reason: str = "") -> tuple[int, dict, dict]:
+        payload = dict(entry["payload"])
+        cached_iso = str(entry.get("cachedAt") or beijing_iso_str(self.now_fn()))
+        display_hm = cached_iso[11:16] if len(cached_iso) >= 16 else ""
+        payload["_cache"] = {
+            "state": cache_state,
+            "stale": cache_state == "STALE",
+            "cachedAt": cached_iso,
+            "displayTime": display_hm,
+            "circuit": circuit_state,
+            "reason": reason,
+        }
+        headers = {
+            "X-Market-Cache-State": cache_state,
+            "X-Market-Cached-At": cached_iso,
+            "X-Market-Circuit": circuit_state,
+        }
+        return 200, payload, headers
+
+    def get(self, channel: str, endpoint: str, query: str) -> tuple[int, dict | None, dict]:
+        if channel not in ("market", "market-delay") or endpoint not in ("ulist", "clist"):
+            return 404, {"ok": False, "error": "not found"}, {}
+        cache_key = f"{channel}:{endpoint}:{query}"
+        now = self.now_fn()
+
+        with self._lock:
+            entry = self.entries.get(cache_key)
+            if entry and (now - float(entry.get("cachedAtEpoch") or 0)) < self.ttl_seconds:
+                return self._make_response(entry, "HIT", "CLOSED")
+            open_until = float(self.breaker_until.get(channel) or 0)
+            if open_until > now:
+                if entry:
+                    return self._make_response(entry, "STALE", "OPEN", "circuit_open")
+                return 204, None, {"X-Market-Upstream": "error", "X-Market-Circuit": "OPEN"}
+
+        url = self._upstream_url(channel, endpoint, query)
+        try:
+            fresh_payload = self._fetch_upstream(url)
+            now_ok = self.now_fn()
+            new_entry = {
+                "payload": fresh_payload,
+                "cachedAtEpoch": now_ok,
+                "cachedAt": beijing_iso_str(now_ok),
+            }
+            with self._lock:
+                self.entries[cache_key] = new_entry
+                self.failures[channel] = 0
+                self.breaker_until.pop(channel, None)
+                self._save_disk_locked()
+            return self._make_response(new_entry, "MISS", "CLOSED")
+        except Exception as exc:
+            now_fail = self.now_fn()
+            reason = type(exc).__name__
+            with self._lock:
+                fails = int(self.failures.get(channel, 0)) + 1
+                self.failures[channel] = fails
+                circuit = "CLOSED"
+                if fails >= self.breaker_threshold:
+                    self.breaker_until[channel] = now_fail + self.breaker_cooldown_seconds
+                    circuit = "OPEN"
+                fallback = self.entries.get(cache_key)
+                if fallback:
+                    return self._make_response(fallback, "STALE", circuit, reason)
+            return 204, None, {"X-Market-Upstream": "error", "X-Market-Circuit": circuit}
+
+
+def make_handler(
+    store: MeditationStore,
+    event_store: EventStore | None = None,
+    market_cache: MarketUlistCache | None = None,
+):
     active_events = event_store or EventStore(events_dir=None)
+    active_market = market_cache or MarketUlistCache(cache_file=None)
 
     class MeditationHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -463,12 +615,19 @@ def make_handler(store: MeditationStore, event_store: EventStore | None = None):
         def log_message(self, format: str, *args) -> None:  # noqa: A002
             return
 
-        def _send_json(self, code: int, obj: dict) -> None:
-            raw = (json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        def _send_json(self, code: int, obj: dict | None, extra_headers: dict | None = None) -> None:
             self.send_response(code)
+            if extra_headers:
+                for hk, hv in extra_headers.items():
+                    self.send_header(hk, str(hv))
+            self.send_header("Cache-Control", "no-store")
+            if code == 204 or obj is None:
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            raw = (json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
-            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(raw)
 
@@ -500,6 +659,11 @@ def make_handler(store: MeditationStore, event_store: EventStore | None = None):
                     days = 7
                 self._send_json(200, active_events.summary(days))
                 return
+            m = re.fullmatch(r"/api/(market|market-delay)/(ulist|clist)", parsed.path)
+            if m:
+                sc, body, hdrs = active_market.get(m.group(1), m.group(2), parsed.query)
+                self._send_json(sc, body, hdrs)
+                return
             self._send_json(404, {"ok": False, "error": "not found"})
 
         def do_POST(self) -> None:
@@ -524,17 +688,33 @@ def make_handler(store: MeditationStore, event_store: EventStore | None = None):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Anonymous presence & core event service")
+    parser = argparse.ArgumentParser(description="Anonymous presence, core events & market cache service")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8788)
     parser.add_argument("--stats-file", default="/var/lib/jijinGuzhi/meditation/stats.json")
     parser.add_argument("--events-dir", default="")
+    parser.add_argument("--market-cache-file", default="")
+    parser.add_argument("--market-live-base", default="https://push2.eastmoney.com/api/qt")
+    parser.add_argument("--market-delay-base", default="https://push2delay.eastmoney.com/api/qt")
+    parser.add_argument("--market-ttl", type=float, default=45.0)
+    parser.add_argument("--market-timeout", type=float, default=2.5)
+    parser.add_argument("--market-breaker-cooldown", type=float, default=60.0)
     args = parser.parse_args()
 
-    events_dir = args.events_dir or os.path.join(os.path.dirname(os.path.abspath(args.stats_file)), "events")
+    base_dir = os.path.dirname(os.path.abspath(args.stats_file))
+    events_dir = args.events_dir or os.path.join(base_dir, "events")
+    market_cache_file = args.market_cache_file or os.path.join(base_dir, "market-cache.json")
     store = MeditationStore(stats_file=args.stats_file)
     event_store = EventStore(events_dir=events_dir)
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(store, event_store))
+    market_cache = MarketUlistCache(
+        cache_file=market_cache_file,
+        live_base=args.market_live_base,
+        delay_base=args.market_delay_base,
+        ttl_seconds=args.market_ttl,
+        timeout_seconds=args.market_timeout,
+        breaker_cooldown_seconds=args.market_breaker_cooldown,
+    )
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(store, event_store, market_cache))
     server.daemon_threads = True
 
     def _stop(signum, frame):  # noqa: ANN001

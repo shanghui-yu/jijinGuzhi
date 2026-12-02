@@ -31,6 +31,7 @@ const INDEX_DEFINITIONS = [
     { secid: '0.399006', tx: 's_sz399006', name: '创业板指' },
     { secid: '1.000300', tx: 's_sh000300', name: '沪深300', benchmark: true }
 ];
+const INDEX_CACHE_KEY = 'jijin_index_quotes_cache_v1';
 const HISTORY_KEY = 'portfolio_history_v1';
 const HISTORY_MAX_DAYS = 180;
 const FETCH_TIMEOUT = 8000;
@@ -229,6 +230,19 @@ async function fetchEastmoneyList(params, apiBases) {
                     }
                     const payload = await response.json();
                     if (!Array.isArray(payload?.data?.diff)) throw new Error('东方财富行情接口数据格式异常');
+                    const cacheState = (response.headers && typeof response.headers.get === 'function'
+                        ? (response.headers.get('x-market-cache-state') || response.headers.get('x-market-cache') || '')
+                        : '').toUpperCase();
+                    const cachedAtHeader = response.headers && typeof response.headers.get === 'function'
+                        ? (response.headers.get('x-market-cached-at') || '')
+                        : '';
+                    if (cacheState === 'STALE' || payload?._cache?.stale) {
+                        payload._cacheMeta = {
+                            stale: true,
+                            cachedAt: payload?._cache?.cachedAt || cachedAtHeader || '',
+                            displayTime: payload?._cache?.displayTime || (cachedAtHeader.length >= 16 ? cachedAtHeader.slice(11, 16) : '')
+                        };
+                    }
                     marketProxyCooldownUntil.delete(apiBases[i]);
                     return payload;
                 } finally {
@@ -744,7 +758,7 @@ async function fetchEastmoneyIndexQuotes() {
     const rows = payload && payload.data && payload.data.diff;
     if (!Array.isArray(rows)) throw new Error('大盘指数接口数据格式异常');
     const rowMap = Object.fromEntries(rows.map(row => [`${row.f13}.${row.f12}`, row]));
-    return INDEX_DEFINITIONS.map(def => {
+    const quotes = INDEX_DEFINITIONS.map(def => {
         const row = rowMap[def.secid];
         if (!row) return { ...def, price: 0, changePercent: 0, hasData: false };
         return {
@@ -755,14 +769,54 @@ async function fetchEastmoneyIndexQuotes() {
             hasData: true
         };
     });
+    if (payload._cacheMeta?.stale) {
+        quotes._stale = true;
+        quotes._cachedAt = payload._cacheMeta.cachedAt || '';
+        quotes._displayTime = payload._cacheMeta.displayTime || '';
+    }
+    return quotes;
+}
+
+function saveIndexQuotesCache(quotes, nowMs = fundNow()) {
+    try {
+        if (!Array.isArray(quotes) || !quotes.some(q => q && q.hasData)) return;
+        const clean = quotes.map(q => ({
+            secid: q.secid, tx: q.tx, name: q.name, benchmark: Boolean(q.benchmark),
+            price: q.price, changePercent: q.changePercent, hasData: Boolean(q.hasData)
+        }));
+        localStorage.setItem(INDEX_CACHE_KEY, JSON.stringify({ quotes: clean, cachedAtMs: nowMs }));
+    } catch {}
+}
+
+function loadIndexQuotesCache() {
+    try {
+        const raw = localStorage.getItem(INDEX_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.quotes) || !parsed.quotes.some(q => q && q.hasData)) return null;
+        const arr = parsed.quotes.slice();
+        arr._stale = true;
+        arr._cachedAtMs = Number(parsed.cachedAtMs || 0);
+        return arr;
+    } catch { return null; }
 }
 
 async function fetchIndexQuotes() {
     try {
-        return await fetchTencentIndexQuotes();
+        const live = await fetchTencentIndexQuotes();
+        saveIndexQuotesCache(live);
+        return live;
     } catch (err) {
         console.warn('腾讯指数获取失败，改用东方财富:', err);
-        return fetchEastmoneyIndexQuotes();
+        try {
+            const em = await fetchEastmoneyIndexQuotes();
+            if (!em._stale) saveIndexQuotesCache(em);
+            return em;
+        } catch (emErr) {
+            const cached = loadIndexQuotesCache();
+            if (cached) return cached;
+            throw emErr;
+        }
     }
 }
 
@@ -1244,6 +1298,7 @@ createApp({
         const indexQuotes = ref(INDEX_DEFINITIONS.map(item => ({ ...item, price: 0, changePercent: 0, hasData: false })));
         const indexUpdatedAt = ref(null);
         const indexError = ref('');
+        const indexCacheBanner = ref('');
         const history = ref(loadHistory());
         const formOpen = ref(false);
         const editingIndex = ref(-1);
@@ -3034,9 +3089,26 @@ createApp({
                 indexQuotes.value = quotes;
                 indexUpdatedAt.value = new Date(fundNow());
                 indexError.value = '';
+                if (quotes && quotes._stale) {
+                    const labelTime = quotes._displayTime
+                        || (quotes._cachedAt && quotes._cachedAt.length >= 16 ? quotes._cachedAt.slice(11, 16) : '')
+                        || (quotes._cachedAtMs ? formatTime(new Date(quotes._cachedAtMs)) : '');
+                    indexCacheBanner.value = labelTime ? `行情缓存兜底 ${labelTime}` : '行情缓存兜底';
+                } else {
+                    indexCacheBanner.value = '';
+                }
                 return { ok: true };
             }).catch(err => {
                 console.warn('大盘指数获取失败:', err);
+                const cached = loadIndexQuotesCache();
+                if (cached) {
+                    indexQuotes.value = cached;
+                    indexError.value = '';
+                    indexCacheBanner.value = cached._cachedAtMs
+                        ? `行情缓存兜底 ${formatTime(new Date(cached._cachedAtMs))}`
+                        : '行情缓存兜底';
+                    return { ok: true };
+                }
                 indexError.value = '指数暂不可用';
                 return { ok: false };
             });
@@ -3933,7 +4005,18 @@ createApp({
             if (!clockTimer) return;
             fetchMeditationStatus();
             if (holdings.value.length > 0) refreshAll();
-            refreshMarket(true);
+            // P0-4: 首屏先完成搜索框与汇总骨架渲染，60 只大表与大盘行情异步补齐
+            const scheduleBoardHydration = () => {
+                if (!clockTimer) return;
+                refreshMarket(true);
+            };
+            if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(scheduleBoardHydration, { timeout: 350 });
+            } else if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(() => setTimeout(scheduleBoardHydration, 0));
+            } else {
+                scheduleBoardHydration();
+            }
             startAutoRefresh();
             tradingCheckTimer = setInterval(async () => {
                 if (!document.hidden) await syncServerTime();
@@ -3968,7 +4051,7 @@ createApp({
             tradingStatusLabel, marketFreshnessLabel, snapshotLatestDate, hotBoardInitialLoading,
             toasts, metrics, summary, isPortfolioCoverageComplete, staleCount, quoteFreshness, suspiciousHoldings, insights, holdingWeight,
             isMarketUpdating, isMarketInitialFetching, hotBoardDataSource, hotBoardSyncProgress, hotBoard, hotBoardUpdatedAt, hotBoardError, hotBoardExpanded, hotBoardStats,
-            indexQuotes, indexUpdatedAt, indexError, benchmark, vsBenchmark, history, maxDrawdown, curve,
+            indexQuotes, indexUpdatedAt, indexError, indexCacheBanner, benchmark, vsBenchmark, history, maxDrawdown, curve,
             submitForm, onCostInput, onProfitInput, onRateInput, openCreateForm, startEdit, resetForm, recalculateHoldings, editFirstSuspicious, clearSuspiciousHoldings, deleteFund, refreshAll, refreshMarket, refreshDashboard, formatTime,
             formatMoney, formatSignedMoney,
             formatNAV, formatShares, formatSignedPercent, formatIndexValue, profitClass, showToast,
