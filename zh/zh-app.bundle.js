@@ -4671,6 +4671,17 @@ const INDEX_DEFINITIONS = [
     { secid: '1.000300', tx: 's_sh000300', name: '沪深300', benchmark: true }
 ];
 const INDEX_CACHE_KEY = 'jijin_index_quotes_cache_v1';
+const PWA_VISIT_COUNT_KEY = 'jijin_pwa_visit_count_v1';
+const PWA_DISMISSED_UNTIL_KEY = 'jijin_pwa_dismissed_until_v1';
+const PWA_INSTALLED_KEY = 'jijin_pwa_installed_v1';
+const PWA_DISMISS_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
+
+function evaluatePwaPromptEligibility({ visitCount, trigger, nowMs, dismissedUntilMs, isInstalled, canPrompt }) {
+    if (isInstalled || !canPrompt) return false;
+    if (Number.isFinite(dismissedUntilMs) && nowMs < dismissedUntilMs) return false;
+    if (trigger === 'holding_added') return true;
+    return Number(visitCount) === 2;
+}
 const HISTORY_KEY = 'portfolio_history_v1';
 const HISTORY_MAX_DAYS = 180;
 const FETCH_TIMEOUT = 8000;
@@ -6041,6 +6052,94 @@ createApp({
             return trackEvent('push_subscribe', { code });
         }
 
+        // ===== P1-2 PWA 桌面安装引导（仅第 2 次访问或刚录完持仓出现一次，被拒后 30 天内不弹） =====
+        const pwaPromptVisible = ref(false);
+        const pwaPromptMode = ref('native'); // 'native' | 'ios'
+        let pwaDeferredPrompt = null;
+        let pwaShownThisSession = false;
+        let pwaVisitCount = 0;
+
+        function isPwaStandalone() {
+            try {
+                if (typeof window === 'undefined') return false;
+                if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+                if (typeof navigator !== 'undefined' && navigator.standalone === true) return true;
+                return localStorage.getItem(PWA_INSTALLED_KEY) === '1';
+            } catch { return false; }
+        }
+
+        function isIosSafariBrowser() {
+            try {
+                if (typeof navigator === 'undefined') return false;
+                const ua = navigator.userAgent || '';
+                return /iPhone|iPad|iPod/i.test(ua) && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+            } catch { return false; }
+        }
+
+        function readPwaDismissedUntil() {
+            try { return Number(localStorage.getItem(PWA_DISMISSED_UNTIL_KEY) || '0') || 0; } catch { return 0; }
+        }
+
+        function maybeShowPwaPrompt(trigger = 'visit') {
+            if (pwaShownThisSession) return false;
+            const hasNative = Boolean(pwaDeferredPrompt);
+            const hasIos = !hasNative && isIosSafariBrowser();
+            const eligible = evaluatePwaPromptEligibility({
+                visitCount: pwaVisitCount,
+                trigger,
+                nowMs: fundNow(),
+                dismissedUntilMs: readPwaDismissedUntil(),
+                isInstalled: isPwaStandalone(),
+                canPrompt: hasNative || hasIos
+            });
+            if (!eligible) return false;
+            pwaPromptMode.value = hasNative ? 'native' : 'ios';
+            pwaPromptVisible.value = true;
+            pwaShownThisSession = true;
+            return true;
+        }
+
+        function dismissPwaPrompt() {
+            pwaPromptVisible.value = false;
+            try {
+                localStorage.setItem(PWA_DISMISSED_UNTIL_KEY, String(fundNow() + PWA_DISMISS_COOLDOWN_MS));
+            } catch {}
+        }
+
+        async function triggerPwaInstall() {
+            if (!pwaDeferredPrompt) {
+                dismissPwaPrompt();
+                return;
+            }
+            const promptEvent = pwaDeferredPrompt;
+            pwaDeferredPrompt = null;
+            try {
+                await promptEvent.prompt();
+                const choice = await promptEvent.userChoice;
+                if (choice && choice.outcome === 'accepted') {
+                    pwaPromptVisible.value = false;
+                    try { localStorage.setItem(PWA_INSTALLED_KEY, '1'); } catch {}
+                    showToast('已添加到桌面，可随时全屏打开持仓视界', 'success');
+                } else {
+                    dismissPwaPrompt();
+                }
+            } catch {
+                dismissPwaPrompt();
+            }
+        }
+
+        function handleBeforeInstallPrompt(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            pwaDeferredPrompt = e;
+            maybeShowPwaPrompt('visit');
+        }
+
+        function handleAppInstalled() {
+            pwaPromptVisible.value = false;
+            pwaDeferredPrompt = null;
+            try { localStorage.setItem(PWA_INSTALLED_KEY, '1'); } catch {}
+        }
+
         // ===== P1-1 Web Push 双触点订阅（交易日 14:30 / 20:45 · 仅传代码不传金额） =====
         const pushSupported = ref(typeof window !== 'undefined' && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window);
         const pushSubscribed = ref(false);
@@ -6845,6 +6944,7 @@ createApp({
             });
             saveHoldings(holdings.value);
             trackEvent('holding_add', { code, isDemo: false });
+            maybeShowPwaPrompt('holding_added');
             showToast(`已将 ${name} 加入自选列表`, 'success');
             refreshAll();
         }
@@ -7510,6 +7610,7 @@ createApp({
                 } else {
                     holdings.value.push({ ...nextHolding, createdAt: savedAt, updatedAt: savedAt });
                     trackEvent('holding_add', { code, isDemo: false });
+                    maybeShowPwaPrompt('holding_added');
                     showToast(replacedDemo ? ('已一键替换示例组合并保存: ' + code) : ('已添加: ' + code), 'success');
                 }
             }
@@ -8272,7 +8373,10 @@ createApp({
                         updated++;
                     } else {
                         holdings.value.push({ ...nextRec, group: '', createdAt: nextRec.baselineAt, updatedAt: nextRec.baselineAt });
-                        if (added === 0) trackEvent('holding_add', { code: item.code, isDemo: false });
+                        if (added === 0) {
+                            trackEvent('holding_add', { code: item.code, isDemo: false });
+                            maybeShowPwaPrompt('holding_added');
+                        }
                         added++;
                     }
                 }
@@ -8704,7 +8808,14 @@ createApp({
                 window.addEventListener('paste', handleOcrPaste);
                 window.addEventListener('pagehide', handleMeditationPageHide);
                 window.addEventListener('hashchange', syncTabFromHash);
+                window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+                window.addEventListener('appinstalled', handleAppInstalled);
             }
+            try {
+                pwaVisitCount = (Number(localStorage.getItem(PWA_VISIT_COUNT_KEY) || '0') || 0) + 1;
+                localStorage.setItem(PWA_VISIT_COUNT_KEY, String(pwaVisitCount));
+                maybeShowPwaPrompt('visit');
+            } catch {}
             const snapshotUrl = typeof document !== 'undefined' && document.getElementById
                 ? document.getElementById('app')?.getAttribute?.('data-snapshot-url')
                 : '';
@@ -8787,6 +8898,8 @@ createApp({
                 window.removeEventListener('paste', handleOcrPaste);
                 window.removeEventListener('pagehide', handleMeditationPageHide);
                 window.removeEventListener('hashchange', syncTabFromHash);
+                window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+                window.removeEventListener('appinstalled', handleAppInstalled);
             }
         });
 
@@ -8832,7 +8945,8 @@ createApp({
             dca108BackfillCount, dca108BackfillAmount, submitDca108Checkin, toggleDca108Sound,
             applyDca108Backfill, deleteDca108Record,
             trackEvent, recordPushSubscribe, recentTrackedEvents,
-            pushSupported, pushSubscribed, pushBusy, togglePushSubscription, ensureServiceWorkerRegistered
+            pushSupported, pushSubscribed, pushBusy, togglePushSubscription, ensureServiceWorkerRegistered,
+            pwaPromptVisible, pwaPromptMode, triggerPwaInstall, dismissPwaPrompt, maybeShowPwaPrompt
         };
     }
 }).mount('#app');

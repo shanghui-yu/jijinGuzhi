@@ -1,0 +1,26 @@
+{
+  "name": "持仓视界 · 场外基金实时估值与对账",
+  "short_name": "持仓视界",
+  "description": "每天公开对账、估错了摆出来 · 免费免登录查盘中实时估值、重仓穿透与本机持仓账本。",
+  "lang": "zh-CN",
+  "start_url": "/zh/?source=pwa",
+  "scope": "/zh/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F5EF",
+  "theme_color": "#14532D",
+  "icons": [
+    {
+      "src": "/assets/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
