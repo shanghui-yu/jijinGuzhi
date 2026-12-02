@@ -1628,6 +1628,190 @@ function renderEveningRevealCanvas(canvas, report, { theme = 'dark', hideAmounts
     }
 }
 
+function buildSingleFundCardData({
+    code = '',
+    name = '',
+    date = '',
+    estPct = null,
+    officialPct = null,
+    deviationPct = null,
+    mae30d = null,
+    hitRate05 = null,
+    modelLabel = '盘中穿透估值',
+    topHoldings = [],
+    isPostClose = false
+} = {}) {
+    const cleanCode = String(code || '').trim();
+    const cleanName = String(name || '').trim() || `基金 ${cleanCode}`;
+    const cleanDate = String(date || '').trim() || new Date().toISOString().slice(0, 10);
+    const estNum = p1NullableNum(estPct);
+    const offNum = p1NullableNum(officialPct);
+    const devNum = p1NullableNum(deviationPct);
+    const maeNum = p1NullableNum(mae30d);
+    const hitNum = p1NullableNum(hitRate05);
+    const primaryPct = offNum !== null ? offNum : estNum;
+    const holdings = Array.isArray(topHoldings)
+        ? topHoldings.slice(0, 5).map(h => ({
+            name: String(h?.name || h?.code || '').trim(),
+            weight: p1NullableNum(h?.weight)
+        })).filter(h => h.name)
+        : [];
+    return {
+        code: cleanCode,
+        name: cleanName,
+        date: cleanDate,
+        estPct: estNum,
+        officialPct: offNum,
+        primaryPct,
+        deviationPct: devNum,
+        mae30d: maeNum,
+        hitRate05: hitNum,
+        modelLabel: String(modelLabel || '盘中穿透估值'),
+        topHoldings: holdings,
+        isPostClose: Boolean(isPostClose),
+        siteName: '持仓视界',
+        siteDomain: '113688.xyz'
+    };
+}
+
+function formatSingleFundCardText(data) {
+    if (!data) return '';
+    const pctStr = data.primaryPct !== null ? p1FormatSignedPct(data.primaryPct) : '待更新';
+    const parts = [
+        `【持仓视界 · 今日估值卡】${data.date}`,
+        `${data.name}（${data.code}）`,
+        `${data.officialPct !== null ? '官方净值涨跌' : '盘中预估涨跌'}：${pctStr}`
+    ];
+    if (data.deviationPct !== null) {
+        parts.push(`最新日对账偏差：${p1FormatSignedPct(data.deviationPct)}`);
+    }
+    if (data.mae30d !== null) {
+        parts.push(`近 30 日模型 MAE：${Number(data.mae30d).toFixed(2)}%${data.hitRate05 !== null ? `（≤0.5% 命中率 ${Number(data.hitRate05).toFixed(1)}%）` : ''}`);
+    }
+    if (data.topHoldings && data.topHoldings.length) {
+        parts.push('前五大重仓：' + data.topHoldings.map(h => `${h.name}${h.weight !== null ? ` ${h.weight.toFixed(1)}%` : ''}`).join('、'));
+    }
+    parts.push('仅展示涨跌与偏差比例，不含任何个人金额 · 估值仅供参考，以官方净值为准');
+    parts.push('来源：持仓视界 113688.xyz');
+    return parts.join('\n');
+}
+
+function renderSingleFundCardCanvas(canvas, data, { theme = 'dark' } = {}) {
+    if (!canvas || !data) return;
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const ctx = canvas.getContext('2d');
+    const { W, p, fontSans, fontMono } = drawTicketShell(ctx, {
+        theme,
+        badgeChar: '估',
+        title: '持仓视界 · 单基今日估值卡',
+        subtitle: `${data.date} · 113688.xyz · NO AMOUNTS`,
+        pillText: data.officialPct !== null ? '已对账' : (data.isPostClose ? '收盘定格' : '盘中估值'),
+        serialDate: data.date,
+        serialTag: data.code || 'FUND',
+        stubFootnote: '仅展示涨跌与偏差%，不露任何持仓金额 · 估值仅供参考，以官方净值为准'
+    });
+
+    // 主涨跌区
+    drawRoundedRect(ctx, 72, 174, W - 144, 390, 24);
+    ctx.fillStyle = p.card;
+    ctx.fill();
+    ctx.strokeStyle = p.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = p.muted;
+    ctx.font = `600 24px ${fontSans}`;
+    ctx.fillText(`${data.code} · ${data.modelLabel}`, 112, 232);
+
+    ctx.fillStyle = p.text;
+    ctx.font = `700 38px ${fontSans}`;
+    const titleLines = wrapCanvasText(ctx, data.name, W - 224, 2);
+    titleLines.forEach((ln, idx) => ctx.fillText(ln, 112, 290 + idx * 48));
+
+    const pct = data.primaryPct;
+    ctx.fillStyle = pct > 0 ? p.gain : (pct < 0 ? p.loss : p.text);
+    ctx.font = `800 108px ${fontMono}`;
+    ctx.fillText(pct !== null ? p1FormatSignedPct(pct) : '--', 108, 470);
+
+    ctx.fillStyle = p.muted;
+    ctx.font = `600 23px ${fontSans}`;
+    ctx.fillText(
+        data.officialPct !== null ? '当日官方净值涨跌（仅百分比，无金额）' : '今日盘中实时预估涨跌（估值仅供参考）',
+        112,
+        526
+    );
+
+    // 对账偏差与 30 日精度双卡
+    const colW = (W - 144 - 24) / 2;
+    const statCards = [
+        {
+            label: '最新日对账偏差',
+            val: data.deviationPct !== null ? p1FormatSignedPct(data.deviationPct) : '待晚间揭晓',
+            sub: '每天公开对账、估错了摆出来',
+            x: 72
+        },
+        {
+            label: '近 30 日模型平均偏差 MAE',
+            val: data.mae30d !== null ? `${Number(data.mae30d).toFixed(2)}%` : '样本积累中',
+            sub: data.hitRate05 !== null ? `偏差 ≤0.5% 命中率 ${Number(data.hitRate05).toFixed(1)}%` : '基于季报重仓穿透复盘',
+            x: 72 + colW + 24
+        }
+    ];
+    for (const sc of statCards) {
+        drawRoundedRect(ctx, sc.x, 590, colW, 210, 22);
+        ctx.fillStyle = p.card;
+        ctx.fill();
+        ctx.strokeStyle = p.borderSoft;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = p.muted;
+        ctx.font = `600 22px ${fontSans}`;
+        ctx.fillText(sc.label, sc.x + 30, 640);
+        ctx.fillStyle = p.accent;
+        ctx.font = `800 44px ${fontMono}`;
+        ctx.fillText(sc.val, sc.x + 30, 718);
+        ctx.fillStyle = p.muted;
+        ctx.font = `500 21px ${fontSans}`;
+        ctx.fillText(sc.sub, sc.x + 30, 768);
+    }
+
+    // 季报前五大披露重仓（纯权重%）
+    drawRoundedRect(ctx, 72, 828, W - 144, 336, 22);
+    ctx.fillStyle = p.card;
+    ctx.fill();
+    ctx.strokeStyle = p.borderSoft;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = p.muted;
+    ctx.font = `600 23px ${fontSans}`;
+    ctx.fillText('最新披露重仓权重（仅百分比 · 持仓视界 113688.xyz）', 108, 880);
+
+    if (data.topHoldings && data.topHoldings.length) {
+        data.topHoldings.slice(0, 5).forEach((h, idx) => {
+            const y = 934 + idx * 46;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = p.text;
+            ctx.font = `600 24px ${fontSans}`;
+            ctx.fillText(`${idx + 1}. ${h.name}`, 108, y);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = p.accent;
+            ctx.font = `700 24px ${fontMono}`;
+            ctx.fillText(h.weight !== null ? `${h.weight.toFixed(2)}%` : '—', W - 108, y);
+        });
+    } else {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = p.muted;
+        ctx.font = `500 24px ${fontSans}`;
+        ctx.fillText('ETF 联接基金或暂未披露个股前十明细，盘中跟踪目标 ETF 估算。', 108, 960);
+    }
+}
+
 const FundP1 = {
     normalizeOcrFundName,
     normalizeOcrNumber,
@@ -1648,6 +1832,9 @@ const FundP1 = {
     renderClosingReportCanvas,
     buildEveningRevealReport,
     formatEveningRevealText,
-    renderEveningRevealCanvas
+    renderEveningRevealCanvas,
+    buildSingleFundCardData,
+    formatSingleFundCardText,
+    renderSingleFundCardCanvas
 };
 if (typeof globalThis !== 'undefined') globalThis.FundP1 = FundP1;

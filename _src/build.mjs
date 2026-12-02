@@ -576,7 +576,7 @@ function renderFundProfile(home, fund, url, site, snapshotFund = null, allFunds 
       return `            <div class="fund-profile" v-if="detailCode === '${code}'">
                 <h1 id="toolsite-title">${escapeHtml(name)}（${code}）</h1>
                 <p>${description}</p>
-                <p><time datetime="${navDate}">${navDate}</time> 单位净值快照 <strong>${nav} 元</strong>${navChangeHtml} · <a href="${escapeHtml(navSource)}" style="color:inherit;text-decoration:underline">净值来源</a> · <span>估值仅供参考，以官方净值为准</span></p>${holdingsLine}
+                <p><time datetime="${navDate}">${navDate}</time> 单位净值快照 <strong>${nav} 元</strong>${navChangeHtml} · <a href="${escapeHtml(navSource)}" style="color:inherit;text-decoration:underline">净值来源</a> · <span>估值仅供参考，以官方净值为准</span> <button type="button" class="btn btn-primary btn-sm fund-today-card-btn" id="fund-profile-today-card" @click="openSingleFundTodayCard('${code}')">生成今日卡</button></p>${holdingsLine}
                 <details class="fund-profile-faq">
                     <summary>${escapeHtml(name)}（${code}）估值偏差与净值更新说明</summary>
                     <p>${escapeHtml(navAnswerText)}</p>

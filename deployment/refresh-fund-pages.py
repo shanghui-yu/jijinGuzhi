@@ -1006,7 +1006,8 @@ def render_fund_profile(home_html: str, fund: dict, site_url: str = SITE_URL, sn
             f'                <h1 id="toolsite-title">{escape_html(name)}（{code}）</h1>\n'
             f"                <p>{description}</p>\n"
             f'                <p><time datetime="{nav_date}">{nav_date}</time> 单位净值快照 <strong>{nav} 元</strong>{nav_change_html} · '
-            f'<a href="{escape_html(nav_source)}" style="color:inherit;text-decoration:underline">净值来源</a> · <span>估值仅供参考，以官方净值为准</span></p>{holdings_line}\n'
+            f'<a href="{escape_html(nav_source)}" style="color:inherit;text-decoration:underline">净值来源</a> · <span>估值仅供参考，以官方净值为准</span> '
+            f'<button type="button" class="btn btn-primary btn-sm fund-today-card-btn" id="fund-profile-today-card" @click="openSingleFundTodayCard(\'{code}\')">生成今日卡</button></p>{holdings_line}\n'
             f'                <details class="fund-profile-faq">\n'
             f"                    <summary>{escape_html(name)}（{code}）估值偏差与净值更新说明</summary>\n"
             f"                    <p>{escape_html(nav_answer_text)}</p>\n"

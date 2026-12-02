@@ -2008,7 +2008,8 @@ createApp({
         const reportCardOpen = ref(false);
         const reportCardTab = ref('closing');
         const reportCardTheme = ref('dark');
-        const reportCardHideAmounts = ref(false);
+        const reportCardHideAmounts = ref(true);
+        const singleFundCardCode = ref('');
         const reportCanvas = ref(null);
         const reportOverlapLoading = ref(false);
 
@@ -3049,7 +3050,38 @@ createApp({
             });
         });
 
+        const singleFundCardData = computed(() => {
+            if (!p1 || !singleFundCardCode.value) return null;
+            const code = singleFundCardCode.value;
+            const est = fundEstimates[code] || boardEstimates[code] || officialFundNAVs[code] || null;
+            const srv = typeof getServerFundReview === 'function' ? getServerFundReview(code) : null;
+            const bt = srv?.backtestReview || null;
+            const liveRows = Array.isArray(srv?.liveReview) ? srv.liveReview : [];
+            const latestLive = liveRows.find(r => r && r.deviation !== null && r.deviation !== undefined) || null;
+            const latestBt = bt && Array.isArray(bt.days) && bt.days.length ? bt.days[0] : null;
+            const profile = workspace.detailCache[code]?.disclosure || getCachedStructuralProfile(code)?.disclosure || null;
+            const estPct = est && est.source !== 'official' ? nullableNum(est.gszzl) : (latestBt ? nullableNum(latestBt.estPct) : null);
+            const offPct = est && est.source === 'official' ? nullableNum(est.gszzl) : (officialFundNAVs[code] ? nullableNum(officialFundNAVs[code].gszzl) : null);
+            const devPct = latestLive ? nullableNum(latestLive.deviation) : (latestBt ? nullableNum(latestBt.deviation) : null);
+            return p1.buildSingleFundCardData({
+                code,
+                name: (est && est.name) || resolveFundName(code),
+                date: formatDate(currentTime.value),
+                estPct,
+                officialPct: offPct,
+                deviationPct: devPct,
+                mae30d: bt ? bt.mae : null,
+                hitRate05: bt ? bt.hitRate05 : null,
+                modelLabel: est?.modelLabel || (est?.source === 'official' ? '官方最新净值' : '盘中穿透估值'),
+                topHoldings: profile?.rows || [],
+                isPostClose: isPostCloseSession.value
+            });
+        });
+
         const activeReportText = computed(() => {
+            if (reportCardTab.value === 'fund') {
+                return p1 && singleFundCardData.value ? p1.formatSingleFundCardText(singleFundCardData.value) : '';
+            }
             if (reportCardTab.value === 'meditation') {
                 return p2 ? p2.formatMeditationShareText({
                     date: formatDate(currentTime.value),
@@ -4147,6 +4179,14 @@ createApp({
 
         function redrawReportCanvas() {
             if (!reportCardOpen.value || !reportCanvas.value) return;
+            if (reportCardTab.value === 'fund') {
+                if (p1 && singleFundCardData.value) {
+                    p1.renderSingleFundCardCanvas(reportCanvas.value, singleFundCardData.value, {
+                        theme: reportCardTheme.value
+                    });
+                }
+                return;
+            }
             if (reportCardTab.value === 'meditation') {
                 if (p2) {
                     p2.renderMeditationCardCanvas(reportCanvas.value, {
@@ -4211,17 +4251,30 @@ createApp({
         }
 
         function openReportCard(tab = 'closing') {
-            const validTabs = ['closing', 'evening', 'meditation', 'dca108'];
+            const validTabs = ['fund', 'closing', 'evening', 'meditation', 'dca108'];
             const nextTab = validTabs.includes(tab) ? tab : 'closing';
             if ((nextTab === 'closing' || nextTab === 'evening') && !holdings.value.length) {
-                showToast('请先添加持仓或载入示例持仓后再生成收盘/对账卡片', 'info');
+                showToast('请先添加持仓或载入示例持仓后再生成估值/对账卡片', 'info');
                 return;
             }
             reportCardTab.value = nextTab;
             reportCardOpen.value = true;
-            trackEvent('share_click', { code: workspace.detailCode.value || '' });
+            trackEvent('share_click', { code: nextTab === 'fund' ? singleFundCardCode.value : (workspace.detailCode.value || '') });
             nextTick(redrawReportCanvas);
             if (nextTab === 'closing') hydratePortfolioOverlapForCard();
+        }
+
+        function openTodayCard(tab = 'closing') {
+            reportCardHideAmounts.value = true;
+            openReportCard(tab === 'evening' ? 'evening' : 'closing');
+        }
+
+        function openSingleFundTodayCard(code) {
+            const clean = String(code || workspace.detailCode.value || '').trim();
+            if (!/^\d{6}$/.test(clean)) return;
+            singleFundCardCode.value = clean;
+            reportCardHideAmounts.value = true;
+            openReportCard('fund');
         }
 
         function closeReportCard() {
@@ -4233,8 +4286,9 @@ createApp({
             redrawReportCanvas();
             const link = document.createElement('a');
             const prefixMap = {
-                closing: isPostCloseSession.value ? '持仓视界-收盘日报' : '持仓视界-盘中快报',
-                evening: '持仓视界-净值对账',
+                fund: `持仓视界-今日卡-${singleFundCardCode.value || '单基'}`,
+                closing: isPostCloseSession.value ? '持仓视界-收盘估值卡' : '持仓视界-盘中估值卡',
+                evening: '持仓视界-今日对账卡',
                 meditation: '持仓视界-静坐留念',
                 dca108: '持仓视界-定投108挑战'
             };
@@ -4512,7 +4566,7 @@ createApp({
             if (meditationOpen.value) sendMeditationLeave(true);
         }
 
-        watch([reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, closingReportData, eveningReveal, meditationPresence, calmThreeLines, dca108Stats], () => {
+        watch([reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, singleFundCardCode, singleFundCardData, closingReportData, eveningReveal, meditationPresence, calmThreeLines, dca108Stats], () => {
             if (reportCardOpen.value) nextTick(redrawReportCanvas);
         });
         watch(holdings, () => {
@@ -4688,8 +4742,8 @@ createApp({
             parsePastedHoldingsText, clearOcrRows, addBlankOcrRow, removeOcrRow, onOcrCodeInput, applyOcrCandidate,
             isHoldingDuplicate, previewOcrRowStatus, confirmOcrImport,
             eveningReveal, eveningRevealExpanded, summaryMode, tableDensity, setTableDensity, shortFundName, portfolioOverlapReport, isPostCloseSession, closingReportData, activeReportText,
-            reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, reportCanvas, reportOverlapLoading,
-            openReportCard, closeReportCard, downloadReportCard, copyReportCardImage, copyReportCardText,
+            reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, singleFundCardCode, singleFundCardData, reportCanvas, reportOverlapLoading,
+            openReportCard, openTodayCard, openSingleFundTodayCard, closeReportCard, downloadReportCard, copyReportCardImage, copyReportCardText,
             zenProfile, zenSelfAvatar, calmBanner, calmBannerShortReason, calmThresholdPct, setCalmThreshold, meditationOtherLiveCount,
             meditationOpen, meditationRoomCode, meditationRoomOptions,
             meditationRoomName, meditationSecondsLeft, meditationRunning, meditationCompleted, meditationSoundEnabled,

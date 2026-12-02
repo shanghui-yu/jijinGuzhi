@@ -3736,6 +3736,190 @@ function renderEveningRevealCanvas(canvas, report, { theme = 'dark', hideAmounts
     }
 }
 
+function buildSingleFundCardData({
+    code = '',
+    name = '',
+    date = '',
+    estPct = null,
+    officialPct = null,
+    deviationPct = null,
+    mae30d = null,
+    hitRate05 = null,
+    modelLabel = '盘中穿透估值',
+    topHoldings = [],
+    isPostClose = false
+} = {}) {
+    const cleanCode = String(code || '').trim();
+    const cleanName = String(name || '').trim() || `基金 ${cleanCode}`;
+    const cleanDate = String(date || '').trim() || new Date().toISOString().slice(0, 10);
+    const estNum = p1NullableNum(estPct);
+    const offNum = p1NullableNum(officialPct);
+    const devNum = p1NullableNum(deviationPct);
+    const maeNum = p1NullableNum(mae30d);
+    const hitNum = p1NullableNum(hitRate05);
+    const primaryPct = offNum !== null ? offNum : estNum;
+    const holdings = Array.isArray(topHoldings)
+        ? topHoldings.slice(0, 5).map(h => ({
+            name: String(h?.name || h?.code || '').trim(),
+            weight: p1NullableNum(h?.weight)
+        })).filter(h => h.name)
+        : [];
+    return {
+        code: cleanCode,
+        name: cleanName,
+        date: cleanDate,
+        estPct: estNum,
+        officialPct: offNum,
+        primaryPct,
+        deviationPct: devNum,
+        mae30d: maeNum,
+        hitRate05: hitNum,
+        modelLabel: String(modelLabel || '盘中穿透估值'),
+        topHoldings: holdings,
+        isPostClose: Boolean(isPostClose),
+        siteName: '持仓视界',
+        siteDomain: '113688.xyz'
+    };
+}
+
+function formatSingleFundCardText(data) {
+    if (!data) return '';
+    const pctStr = data.primaryPct !== null ? p1FormatSignedPct(data.primaryPct) : '待更新';
+    const parts = [
+        `【持仓视界 · 今日估值卡】${data.date}`,
+        `${data.name}（${data.code}）`,
+        `${data.officialPct !== null ? '官方净值涨跌' : '盘中预估涨跌'}：${pctStr}`
+    ];
+    if (data.deviationPct !== null) {
+        parts.push(`最新日对账偏差：${p1FormatSignedPct(data.deviationPct)}`);
+    }
+    if (data.mae30d !== null) {
+        parts.push(`近 30 日模型 MAE：${Number(data.mae30d).toFixed(2)}%${data.hitRate05 !== null ? `（≤0.5% 命中率 ${Number(data.hitRate05).toFixed(1)}%）` : ''}`);
+    }
+    if (data.topHoldings && data.topHoldings.length) {
+        parts.push('前五大重仓：' + data.topHoldings.map(h => `${h.name}${h.weight !== null ? ` ${h.weight.toFixed(1)}%` : ''}`).join('、'));
+    }
+    parts.push('仅展示涨跌与偏差比例，不含任何个人金额 · 估值仅供参考，以官方净值为准');
+    parts.push('来源：持仓视界 113688.xyz');
+    return parts.join('\n');
+}
+
+function renderSingleFundCardCanvas(canvas, data, { theme = 'dark' } = {}) {
+    if (!canvas || !data) return;
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const ctx = canvas.getContext('2d');
+    const { W, p, fontSans, fontMono } = drawTicketShell(ctx, {
+        theme,
+        badgeChar: '估',
+        title: '持仓视界 · 单基今日估值卡',
+        subtitle: `${data.date} · 113688.xyz · NO AMOUNTS`,
+        pillText: data.officialPct !== null ? '已对账' : (data.isPostClose ? '收盘定格' : '盘中估值'),
+        serialDate: data.date,
+        serialTag: data.code || 'FUND',
+        stubFootnote: '仅展示涨跌与偏差%，不露任何持仓金额 · 估值仅供参考，以官方净值为准'
+    });
+
+    // 主涨跌区
+    drawRoundedRect(ctx, 72, 174, W - 144, 390, 24);
+    ctx.fillStyle = p.card;
+    ctx.fill();
+    ctx.strokeStyle = p.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = p.muted;
+    ctx.font = `600 24px ${fontSans}`;
+    ctx.fillText(`${data.code} · ${data.modelLabel}`, 112, 232);
+
+    ctx.fillStyle = p.text;
+    ctx.font = `700 38px ${fontSans}`;
+    const titleLines = wrapCanvasText(ctx, data.name, W - 224, 2);
+    titleLines.forEach((ln, idx) => ctx.fillText(ln, 112, 290 + idx * 48));
+
+    const pct = data.primaryPct;
+    ctx.fillStyle = pct > 0 ? p.gain : (pct < 0 ? p.loss : p.text);
+    ctx.font = `800 108px ${fontMono}`;
+    ctx.fillText(pct !== null ? p1FormatSignedPct(pct) : '--', 108, 470);
+
+    ctx.fillStyle = p.muted;
+    ctx.font = `600 23px ${fontSans}`;
+    ctx.fillText(
+        data.officialPct !== null ? '当日官方净值涨跌（仅百分比，无金额）' : '今日盘中实时预估涨跌（估值仅供参考）',
+        112,
+        526
+    );
+
+    // 对账偏差与 30 日精度双卡
+    const colW = (W - 144 - 24) / 2;
+    const statCards = [
+        {
+            label: '最新日对账偏差',
+            val: data.deviationPct !== null ? p1FormatSignedPct(data.deviationPct) : '待晚间揭晓',
+            sub: '每天公开对账、估错了摆出来',
+            x: 72
+        },
+        {
+            label: '近 30 日模型平均偏差 MAE',
+            val: data.mae30d !== null ? `${Number(data.mae30d).toFixed(2)}%` : '样本积累中',
+            sub: data.hitRate05 !== null ? `偏差 ≤0.5% 命中率 ${Number(data.hitRate05).toFixed(1)}%` : '基于季报重仓穿透复盘',
+            x: 72 + colW + 24
+        }
+    ];
+    for (const sc of statCards) {
+        drawRoundedRect(ctx, sc.x, 590, colW, 210, 22);
+        ctx.fillStyle = p.card;
+        ctx.fill();
+        ctx.strokeStyle = p.borderSoft;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = p.muted;
+        ctx.font = `600 22px ${fontSans}`;
+        ctx.fillText(sc.label, sc.x + 30, 640);
+        ctx.fillStyle = p.accent;
+        ctx.font = `800 44px ${fontMono}`;
+        ctx.fillText(sc.val, sc.x + 30, 718);
+        ctx.fillStyle = p.muted;
+        ctx.font = `500 21px ${fontSans}`;
+        ctx.fillText(sc.sub, sc.x + 30, 768);
+    }
+
+    // 季报前五大披露重仓（纯权重%）
+    drawRoundedRect(ctx, 72, 828, W - 144, 336, 22);
+    ctx.fillStyle = p.card;
+    ctx.fill();
+    ctx.strokeStyle = p.borderSoft;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = p.muted;
+    ctx.font = `600 23px ${fontSans}`;
+    ctx.fillText('最新披露重仓权重（仅百分比 · 持仓视界 113688.xyz）', 108, 880);
+
+    if (data.topHoldings && data.topHoldings.length) {
+        data.topHoldings.slice(0, 5).forEach((h, idx) => {
+            const y = 934 + idx * 46;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = p.text;
+            ctx.font = `600 24px ${fontSans}`;
+            ctx.fillText(`${idx + 1}. ${h.name}`, 108, y);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = p.accent;
+            ctx.font = `700 24px ${fontMono}`;
+            ctx.fillText(h.weight !== null ? `${h.weight.toFixed(2)}%` : '—', W - 108, y);
+        });
+    } else {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = p.muted;
+        ctx.font = `500 24px ${fontSans}`;
+        ctx.fillText('ETF 联接基金或暂未披露个股前十明细，盘中跟踪目标 ETF 估算。', 108, 960);
+    }
+}
+
 const FundP1 = {
     normalizeOcrFundName,
     normalizeOcrNumber,
@@ -3756,7 +3940,10 @@ const FundP1 = {
     renderClosingReportCanvas,
     buildEveningRevealReport,
     formatEveningRevealText,
-    renderEveningRevealCanvas
+    renderEveningRevealCanvas,
+    buildSingleFundCardData,
+    formatSingleFundCardText,
+    renderSingleFundCardCanvas
 };
 if (typeof globalThis !== 'undefined') globalThis.FundP1 = FundP1;
 ;
@@ -6647,7 +6834,8 @@ createApp({
         const reportCardOpen = ref(false);
         const reportCardTab = ref('closing');
         const reportCardTheme = ref('dark');
-        const reportCardHideAmounts = ref(false);
+        const reportCardHideAmounts = ref(true);
+        const singleFundCardCode = ref('');
         const reportCanvas = ref(null);
         const reportOverlapLoading = ref(false);
 
@@ -7688,7 +7876,38 @@ createApp({
             });
         });
 
+        const singleFundCardData = computed(() => {
+            if (!p1 || !singleFundCardCode.value) return null;
+            const code = singleFundCardCode.value;
+            const est = fundEstimates[code] || boardEstimates[code] || officialFundNAVs[code] || null;
+            const srv = typeof getServerFundReview === 'function' ? getServerFundReview(code) : null;
+            const bt = srv?.backtestReview || null;
+            const liveRows = Array.isArray(srv?.liveReview) ? srv.liveReview : [];
+            const latestLive = liveRows.find(r => r && r.deviation !== null && r.deviation !== undefined) || null;
+            const latestBt = bt && Array.isArray(bt.days) && bt.days.length ? bt.days[0] : null;
+            const profile = workspace.detailCache[code]?.disclosure || getCachedStructuralProfile(code)?.disclosure || null;
+            const estPct = est && est.source !== 'official' ? nullableNum(est.gszzl) : (latestBt ? nullableNum(latestBt.estPct) : null);
+            const offPct = est && est.source === 'official' ? nullableNum(est.gszzl) : (officialFundNAVs[code] ? nullableNum(officialFundNAVs[code].gszzl) : null);
+            const devPct = latestLive ? nullableNum(latestLive.deviation) : (latestBt ? nullableNum(latestBt.deviation) : null);
+            return p1.buildSingleFundCardData({
+                code,
+                name: (est && est.name) || resolveFundName(code),
+                date: formatDate(currentTime.value),
+                estPct,
+                officialPct: offPct,
+                deviationPct: devPct,
+                mae30d: bt ? bt.mae : null,
+                hitRate05: bt ? bt.hitRate05 : null,
+                modelLabel: est?.modelLabel || (est?.source === 'official' ? '官方最新净值' : '盘中穿透估值'),
+                topHoldings: profile?.rows || [],
+                isPostClose: isPostCloseSession.value
+            });
+        });
+
         const activeReportText = computed(() => {
+            if (reportCardTab.value === 'fund') {
+                return p1 && singleFundCardData.value ? p1.formatSingleFundCardText(singleFundCardData.value) : '';
+            }
             if (reportCardTab.value === 'meditation') {
                 return p2 ? p2.formatMeditationShareText({
                     date: formatDate(currentTime.value),
@@ -8786,6 +9005,14 @@ createApp({
 
         function redrawReportCanvas() {
             if (!reportCardOpen.value || !reportCanvas.value) return;
+            if (reportCardTab.value === 'fund') {
+                if (p1 && singleFundCardData.value) {
+                    p1.renderSingleFundCardCanvas(reportCanvas.value, singleFundCardData.value, {
+                        theme: reportCardTheme.value
+                    });
+                }
+                return;
+            }
             if (reportCardTab.value === 'meditation') {
                 if (p2) {
                     p2.renderMeditationCardCanvas(reportCanvas.value, {
@@ -8850,17 +9077,30 @@ createApp({
         }
 
         function openReportCard(tab = 'closing') {
-            const validTabs = ['closing', 'evening', 'meditation', 'dca108'];
+            const validTabs = ['fund', 'closing', 'evening', 'meditation', 'dca108'];
             const nextTab = validTabs.includes(tab) ? tab : 'closing';
             if ((nextTab === 'closing' || nextTab === 'evening') && !holdings.value.length) {
-                showToast('请先添加持仓或载入示例持仓后再生成收盘/对账卡片', 'info');
+                showToast('请先添加持仓或载入示例持仓后再生成估值/对账卡片', 'info');
                 return;
             }
             reportCardTab.value = nextTab;
             reportCardOpen.value = true;
-            trackEvent('share_click', { code: workspace.detailCode.value || '' });
+            trackEvent('share_click', { code: nextTab === 'fund' ? singleFundCardCode.value : (workspace.detailCode.value || '') });
             nextTick(redrawReportCanvas);
             if (nextTab === 'closing') hydratePortfolioOverlapForCard();
+        }
+
+        function openTodayCard(tab = 'closing') {
+            reportCardHideAmounts.value = true;
+            openReportCard(tab === 'evening' ? 'evening' : 'closing');
+        }
+
+        function openSingleFundTodayCard(code) {
+            const clean = String(code || workspace.detailCode.value || '').trim();
+            if (!/^\d{6}$/.test(clean)) return;
+            singleFundCardCode.value = clean;
+            reportCardHideAmounts.value = true;
+            openReportCard('fund');
         }
 
         function closeReportCard() {
@@ -8872,8 +9112,9 @@ createApp({
             redrawReportCanvas();
             const link = document.createElement('a');
             const prefixMap = {
-                closing: isPostCloseSession.value ? '持仓视界-收盘日报' : '持仓视界-盘中快报',
-                evening: '持仓视界-净值对账',
+                fund: `持仓视界-今日卡-${singleFundCardCode.value || '单基'}`,
+                closing: isPostCloseSession.value ? '持仓视界-收盘估值卡' : '持仓视界-盘中估值卡',
+                evening: '持仓视界-今日对账卡',
                 meditation: '持仓视界-静坐留念',
                 dca108: '持仓视界-定投108挑战'
             };
@@ -9151,7 +9392,7 @@ createApp({
             if (meditationOpen.value) sendMeditationLeave(true);
         }
 
-        watch([reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, closingReportData, eveningReveal, meditationPresence, calmThreeLines, dca108Stats], () => {
+        watch([reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, singleFundCardCode, singleFundCardData, closingReportData, eveningReveal, meditationPresence, calmThreeLines, dca108Stats], () => {
             if (reportCardOpen.value) nextTick(redrawReportCanvas);
         });
         watch(holdings, () => {
@@ -9327,8 +9568,8 @@ createApp({
             parsePastedHoldingsText, clearOcrRows, addBlankOcrRow, removeOcrRow, onOcrCodeInput, applyOcrCandidate,
             isHoldingDuplicate, previewOcrRowStatus, confirmOcrImport,
             eveningReveal, eveningRevealExpanded, summaryMode, tableDensity, setTableDensity, shortFundName, portfolioOverlapReport, isPostCloseSession, closingReportData, activeReportText,
-            reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, reportCanvas, reportOverlapLoading,
-            openReportCard, closeReportCard, downloadReportCard, copyReportCardImage, copyReportCardText,
+            reportCardOpen, reportCardTab, reportCardTheme, reportCardHideAmounts, singleFundCardCode, singleFundCardData, reportCanvas, reportOverlapLoading,
+            openReportCard, openTodayCard, openSingleFundTodayCard, closeReportCard, downloadReportCard, copyReportCardImage, copyReportCardText,
             zenProfile, zenSelfAvatar, calmBanner, calmBannerShortReason, calmThresholdPct, setCalmThreshold, meditationOtherLiveCount,
             meditationOpen, meditationRoomCode, meditationRoomOptions,
             meditationRoomName, meditationSecondsLeft, meditationRunning, meditationCompleted, meditationSoundEnabled,

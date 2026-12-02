@@ -239,7 +239,7 @@ test('Fund profiles have distinct first-response content and are reachable from 
     const page = outputs.get(`zh/fund/${code}.html`);
     assert.ok(page.includes(`<link rel="canonical" href="${url}">`));
     assert.ok(page.includes(`<meta property="og:image" content="https://113688.xyz/assets/og-default.png">`));
-    assert.ok(page.includes(`<h1 id="toolsite-title" class="toolsite-heading">${name}（${code}）</h1>`));
+    assert.ok(page.includes(`<h1 id="toolsite-title">${name}（${code}）</h1>`));
     assert.ok(page.includes(`<time datetime="${navDate}">${navDate}</time> 单位净值快照 <strong>${nav} 元</strong>`));
     assert.ok(page.includes('估值仅供参考，以官方净值为准'));
     if (linkedETF) assert.ok(page.includes(linkedETF), `${code}: linkedETF rendered`);

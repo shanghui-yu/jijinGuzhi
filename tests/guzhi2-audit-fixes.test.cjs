@@ -134,10 +134,10 @@ test('A3: 盘中时段快报与收盘后日报口径完全统一，盘中零“�
     assert.equal(middayText.includes('收盘日报'), false);
     assert.match(middayText, /盘中实时快报/);
 
-    // 模板按钮与弹窗标题由 isPostCloseSession 动态控制
+    // 模板按钮与弹窗标题由 isPostCloseSession 动态控制（持仓摘要区统一为「生成今日卡 →」）
     assert.match(zhHtml, /isPostCloseSession \? '收盘日报卡' : '盘中快报卡'/);
-    assert.match(zhHtml, /isPostCloseSession \? '生成日报卡 →' : '生成快报卡 →'/);
-    assert.match(zhHtml, /isPostCloseSession \? '每日收盘日报卡' : '盘中实时快报卡'/);
+    assert.match(zhHtml, /生成今日卡 →/);
+    assert.match(zhHtml, /isPostCloseSession \? '今日收盘估值卡' : '今日盘中估值卡'/);
 });
 
 test('A4: 静坐室单人诚实人数文案与静室代号刷新持久化', () => {
