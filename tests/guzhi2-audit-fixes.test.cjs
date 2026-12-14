@@ -15,7 +15,7 @@ const zhHtml = fs.readFileSync(path.join(root, 'zh/index.html'), 'utf8');
 const inlineScript = fs.readFileSync(path.join(root, 'zh/zh-app.js'), 'utf8');
 const fundIndexPayload = JSON.parse(fs.readFileSync(path.join(root, 'zh/fund-name-index.json'), 'utf8'));
 
-function createAuditHarness(isoTime = '2026-11-26T13:37:00+08:00', { initialStorage = {} } = {}) {
+function createAuditHarness(isoTime = '2026-11-26T13:37:00+08:00', { initialStorage = {}, location = null } = {}) {
     const now = Date.parse(isoTime);
     const storage = new Map(Object.entries(initialStorage));
     let app;
@@ -38,7 +38,7 @@ function createAuditHarness(isoTime = '2026-11-26T13:37:00+08:00', { initialStor
             setItem: (k, v) => storage.set(k, String(v)),
             removeItem: k => storage.delete(k)
         },
-        window: { addEventListener() {}, removeEventListener() {}, history: { pushState() {} } },
+        window: { location, addEventListener() {}, removeEventListener() {}, history: { pushState() {} } },
         document: {
             hidden: false, title: '',
             addEventListener() {}, removeEventListener() {},
@@ -474,4 +474,33 @@ test('P0-P2 性能与 SEO 回归：favicon、Nginx 缓存/重定向、CLS 锁高
     assert.match(pyScript, /进入 3D 东方水镜回撤静坐室/);
     const valGap = fs.readFileSync(path.join(root, 'learn/valuation-gap.html'), 'utf8');
     assert.match(valGap, /href="\/zh\/calm\.html"/);
+});
+
+test('CLS 回归防护：首屏预判 zh-fund-route、作用域护栏、固定 PWA 横幅与同步 detailCode 水合', () => {
+    const fund012414 = fs.readFileSync(path.join(root, 'zh/fund/012414.html'), 'utf8');
+    const minimalCss = fs.readFileSync(path.join(root, 'zh-minimal.css'), 'utf8');
+
+    assert.match(zhHtml, /<script id="zh-prepaint-init">[^<]*zh-fund-route/);
+    assert.match(fund012414, /<script id="zh-prepaint-init">[^<]*zh-fund-route/);
+
+    assert.match(minimalCss, /html:not\(\.zh-has-holdings\)\s+\.tool-hero:not\(\.is-compact\)\s+\.tool-hero-inner/);
+    assert.match(minimalCss, /html\.zh-has-holdings\s+\.tool-hero\s+\.fund-profile-faq/);
+    assert.match(minimalCss, /html\.zh-has-holdings\s+\.tool-hero\s+\.fund-profile-meta/);
+    assert.match(minimalCss, /html\.zh-fund-route\s+\.hero-activation-bar\s*\{[^}]*display:\s*none\s*!important/);
+    assert.match(minimalCss, /\.pwa-install-banner\s*\{[^}]*position:\s*fixed\s*;/);
+
+    const staticFundApp = createAuditHarness('2026-12-07T14:00:00+08:00', {
+        location: { pathname: '/zh/fund/012414.html', search: '', hash: '' }
+    }).app;
+    assert.equal(staticFundApp.detailCode.value, '012414', '静态基金页 setup() 应同步初始化 detailCode');
+
+    const queryFundApp = createAuditHarness('2026-12-07T14:00:00+08:00', {
+        location: { pathname: '/zh/', search: '?code=005827', hash: '' }
+    }).app;
+    assert.equal(queryFundApp.detailCode.value, '005827', '查询参数路由 setup() 应同步初始化 detailCode');
+
+    const homeApp = createAuditHarness('2026-12-07T14:00:00+08:00', {
+        location: { pathname: '/zh/', search: '', hash: '' }
+    }).app;
+    assert.equal(homeApp.detailCode.value, '', '首页无基金代码时 detailCode 应保持为空');
 });

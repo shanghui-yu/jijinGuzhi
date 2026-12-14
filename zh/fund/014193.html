@@ -86,9 +86,9 @@
 <!--/build:zh-jsonld-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e7b24c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
 <!--build:zh-styles-->
-<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=e5d8a81c4c" fetchpriority="high">
+<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=6afec88523" fetchpriority="high">
 <!--/build:zh-styles-->
-<script id="zh-prepaint-init">try{var d=document.documentElement;d.classList.add('js-enhanced');var raw=localStorage.getItem('fund_estimate_holdings_v1');if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length>0)d.classList.add('zh-has-holdings');}}catch(e){}</script>
+<script id="zh-prepaint-init">try{var d=document.documentElement;d.classList.add('js-enhanced');var raw=localStorage.getItem('fund_estimate_holdings_v1');if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length>0)d.classList.add('zh-has-holdings');}if(/\/zh\/fund\/\d{6}\.html$/.test(location.pathname)||/[?&]code=\d{6}(?:&|$)/.test(location.search))d.classList.add('zh-fund-route');}catch(e){}</script>
 <style>#app[v-cloak] .fund-profile { visibility: visible; } .fund-profile-meta { font-size: 13px; line-height: 1.65; margin-top: 8px; opacity: .9; } .fund-profile-faq { margin-top: 10px; font-size: 13px; line-height: 1.65; opacity: .88; } .fund-profile-faq summary { cursor: pointer; font-weight: 600; } .fund-profile-faq p { margin: 6px 0 0; }</style>
 </head>
 <body>
@@ -112,10 +112,11 @@
             <a class="nav-ext" href="/learn/">理财知识</a>
         </nav>
         <div class="header-right">
-            <div class="header-portfolio-pill" v-if="holdings.length > 0" :class="isPortfolioCoverageComplete ? profitClass(summary.totalDailyReturn) : ''" :title="isPortfolioCoverageComplete ? '我的持仓今日预估/实际收益' : '持仓估值同步中'">
+            <div class="header-portfolio-pill" v-if="holdings.length > 0" :class="isPortfolioCoverageComplete ? profitClass(summary.displayDailyReturn) : ''" :title="isPortfolioCoverageComplete ? (summary.isWatchlistOnly ? '自选关注今日均涨' : '我的持仓今日预估/实际收益') : '持仓估值同步中'">
                 <span>今日</span>
-                <strong v-if="isPortfolioCoverageComplete" v-text="formatSignedMoney(summary.totalDailyProfit) + ' (' + formatSignedPercent(summary.totalDailyReturn) + ')'"></strong>
-                <strong v-else v-text="'同步 ' + summary.pricedCount + '/' + holdings.length"></strong>
+                <strong v-if="isPortfolioCoverageComplete && summary.isWatchlistOnly" v-text="'自选 ' + formatSignedPercent(summary.displayDailyReturn)"></strong>
+                <strong v-else-if="isPortfolioCoverageComplete" v-text="formatSignedMoney(summary.totalDailyProfit) + ' (' + formatSignedPercent(summary.totalDailyReturn) + ')'"></strong>
+                <strong v-else v-text="'同步 ' + summary.valuedCount + '/' + holdings.length"></strong>
             </div>
             <div class="freshness-status">
                 <span class="last-update" v-if="hotBoardSyncProgress.refining" v-text="'实时接入 ' + hotBoardSyncProgress.done + '/' + hotBoardSyncProgress.total"></span>
@@ -169,9 +170,13 @@
                 <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                 <span>一键体验示例组合（15 只各 ¥10）</span>
             </button>
-            <button type="button" class="hero-secondary-cta" id="hero-ocr-cta" @click="openOcrImport">
+            <button type="button" class="hero-secondary-cta" id="hero-ocr-cta" @click="openOcrImport('screenshot')">
                 <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
                 <span>截图导入持仓</span>
+            </button>
+            <button type="button" class="hero-secondary-cta" id="hero-batch-paste-cta" @click="openOcrImport('text')">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg>
+                <span>批量粘贴代码</span>
             </button>
             <button type="button" class="hero-secondary-cta" @click="openCreateForm">+ 录入我的持仓</button>
             <span class="hero-demo-note">支付宝/天天基金截图本机识别不上传 · 或 1 键体验示例组合秒看穿透与对账</span>
@@ -343,13 +348,20 @@
         <!-- Benchmark ticker: 大盘基准对照 -->
         <div class="index-bar" aria-label="大盘基准对照">
             <div class="index-chip portfolio" v-if="insights.count > 0">
-                <span class="ix-name">我的组合</span>
-                <span class="ix-chg" :class="profitClass(summary.totalDailyReturn)">{{ formatSignedPercent(summary.totalDailyReturn) }}</span>
+                <span class="ix-name">{{ summary.isWatchlistOnly ? '我的自选' : '我的组合' }}</span>
+                <span class="ix-chg" :class="profitClass(summary.displayDailyReturn)">{{ formatSignedPercent(summary.displayDailyReturn) }}</span>
             </div>
             <div class="index-chip" v-for="ix in indexQuotes" :key="ix.secid" :data-ix-name="ix.name">
                 <span class="ix-name">{{ ix.name }}</span>
                 <span class="ix-price">{{ ix.hasData ? formatIndexValue(ix.price) : '--' }}</span>
                 <span class="ix-chg" :class="profitClass(ix.changePercent)">{{ ix.hasData ? formatSignedPercent(ix.changePercent) : '-' }}</span>
+            </div>
+            <div class="index-chip index-turnover" v-if="marketTurnover" :title="marketTurnover.tooltip">
+                <span class="ix-name">两市成交</span>
+                <span class="ix-price">{{ marketTurnover.totalText }}</span>
+                <span class="ix-chg ix-vol-diff" v-if="marketTurnover.hasComparison" :class="profitClass(marketTurnover.diffYuan)">
+                    <span class="ix-vol-tag">{{ marketTurnover.compareLabel }}</span>{{ marketTurnover.diffText }}<span class="ix-vol-pct" v-if="marketTurnover.diffPctText"> ({{ marketTurnover.diffPctText }})</span>
+                </span>
             </div>
             <div class="index-vs" v-if="vsBenchmark !== null" :class="vsBenchmark > 0 ? 'is-up' : (vsBenchmark < 0 ? 'is-down' : '')" :title="'组合今日收益率 − 沪深300涨跌'">
                 <span class="ix-name">较沪深300</span>
@@ -552,7 +564,7 @@
                 <section class="summary-card-shell" v-if="holdings.length > 0" v-show="activeWorkspaceTab === 'portfolio'" aria-label="资产概览">
                     <div class="coverage-warning-banner" v-if="summaryMode === 'today' && !isPortfolioCoverageComplete">
                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
-                        <span>估值覆盖 {{ summary.pricedCount }} / {{ holdings.length }} 只 · 其余持仓同步中，总资产与集中度待补齐后展示</span>
+                        <span>估值覆盖 {{ summary.valuedCount }} / {{ holdings.length }} 只 · 其余持仓同步中，总资产与集中度待补齐后展示</span>
                     </div>
                     <div class="summary-body-wrap">
                         <div class="summary-corner-bar">
@@ -562,19 +574,20 @@
                             </div>
                             <button type="button" class="summary-card-cta" id="portfolio-today-card-btn" @click="openTodayCard(summaryMode === 'reconcile' ? 'evening' : 'closing')">生成今日卡 →</button>
                         </div>
-                        <div class="summary-grid" v-if="summaryMode === 'today'">
+                        <template v-if="summaryMode === 'today'">
+                        <div class="summary-grid">
                         <div class="summary-card summary-primary">
-                            <div class="label">今日收益</div>
-                            <div class="value" :class="isPortfolioCoverageComplete ? profitClass(summary.totalDailyProfit) : ''">{{ isPortfolioCoverageComplete ? formatSignedMoney(summary.totalDailyProfit) : '同步中…' }}</div>
-                            <div class="sub" :class="vsBenchmark !== null ? profitClass(vsBenchmark) : (isPortfolioCoverageComplete ? profitClass(summary.totalDailyReturn) : '')">{{ vsBenchmark !== null ? ('较沪深300 ' + (vsBenchmark > 0 ? '跑赢 ' : vsBenchmark < 0 ? '跑输 ' : '持平 ') + formatSignedPercent(vsBenchmark)) : (isPortfolioCoverageComplete ? (formatSignedPercent(summary.totalDailyReturn) + ' · 覆盖 ' + summary.dailyPricedCount + '/' + holdings.length + ' 只') : ('已估值 ' + summary.pricedCount + ' / ' + holdings.length + ' 只')) }}</div>
+                            <div class="label">{{ summary.isWatchlistOnly ? '自选今日均涨' : '今日收益' }}</div>
+                            <div class="value" :class="isPortfolioCoverageComplete ? profitClass(summary.isWatchlistOnly ? summary.displayDailyReturn : summary.totalDailyProfit) : ''">{{ isPortfolioCoverageComplete ? (summary.isWatchlistOnly ? formatSignedPercent(summary.displayDailyReturn) : formatSignedMoney(summary.totalDailyProfit)) : '同步中…' }}</div>
+                            <div class="sub" :class="vsBenchmark !== null ? profitClass(vsBenchmark) : (isPortfolioCoverageComplete ? profitClass(summary.displayDailyReturn) : '')">{{ vsBenchmark !== null ? ('较沪深300 ' + (vsBenchmark > 0 ? '跑赢 ' : vsBenchmark < 0 ? '跑输 ' : '持平 ') + formatSignedPercent(vsBenchmark)) : (isPortfolioCoverageComplete ? (summary.isWatchlistOnly ? ('已关注 ' + holdings.length + ' 只 · 补录金额看元数盈亏') : (formatSignedPercent(summary.totalDailyReturn) + ' · 覆盖 ' + summary.dailyPricedCount + '/' + summary.positionCount + ' 只')) : ('已估值 ' + summary.valuedCount + ' / ' + holdings.length + ' 只')) }}</div>
                         </div>
                         <div class="summary-card summary-cost summary-asset">
                             <div class="summary-asset-main">
                                 <div class="label">总资产</div>
-                                <div class="value">{{ isPortfolioCoverageComplete ? formatMoney(summary.totalValue) : '待补齐' }}</div>
-                                <div class="sub">{{ isPortfolioCoverageComplete ? ('覆盖 ' + summary.pricedCount + '/' + holdings.length + ' 只基金') : ('已估值 ' + summary.pricedCount + '/' + holdings.length + ' 只') }}</div>
+                                <div class="value">{{ summary.isWatchlistOnly ? '仅自选' : (isPortfolioCoverageComplete ? formatMoney(summary.totalValue) : '待补齐') }}</div>
+                                <div class="sub">{{ summary.isWatchlistOnly ? ('共关注 ' + holdings.length + ' 只基金') : (isPortfolioCoverageComplete ? ('覆盖 ' + summary.pricedCount + '/' + summary.positionCount + ' 只持仓') : ('已估值 ' + summary.valuedCount + '/' + holdings.length + ' 只')) }}</div>
                             </div>
-                            <div class="summary-asset-chart">
+                            <div class="summary-asset-chart" :class="{ 'is-clickable': !demoMode }" @click="!demoMode && (pnlCalendarExpanded = !pnlCalendarExpanded)" :title="demoMode ? '' : '点击展开或收起收益月历'">
                                 <div class="summary-spark-box">
                                     <svg class="spark" v-if="curve" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
                                         <path class="spark-area" :d="curve.area"/>
@@ -583,22 +596,40 @@
                                     <div class="spark-empty-box" v-else>累积中</div>
                                 </div>
                                 <div class="summary-dd-text">
-                                    <span v-if="history.length >= 2" :title="'基于累计收益率快照折算 · ' + history.length + ' 个交易日快照'">最大回撤 -{{ maxDrawdown.toFixed(2) }}%</span>
-                                    <span v-else>收益曲线累积中</span>
+                                    <span v-if="curve && history.length >= 2" :title="'基于累计收益率快照折算 · ' + curve.count + ' 个交易日快照'">最大回撤 -{{ maxDrawdown.toFixed(2) }}%</span>
+                                    <span v-else>{{ summary.isWatchlistOnly ? '收益月历累积中' : '收益曲线累积中' }}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="summary-card">
-                            <div class="label">累计收益</div>
-                            <div class="value" :class="isPortfolioCoverageComplete ? profitClass(summary.totalCumProfit) : ''">{{ isPortfolioCoverageComplete ? formatSignedMoney(summary.totalCumProfit) : '待补齐' }}</div>
-                            <div class="sub" :class="isPortfolioCoverageComplete ? profitClass(summary.totalCumReturn) : ''">{{ isPortfolioCoverageComplete ? formatSignedPercent(summary.totalCumReturn) : ('覆盖 ' + summary.pricedCount + '/' + holdings.length) }}</div>
+                            <div class="label">持有收益</div>
+                            <div class="value" :class="!summary.isWatchlistOnly && isPortfolioCoverageComplete ? profitClass(summary.totalCumProfit) : ''">{{ summary.isWatchlistOnly ? '—' : (isPortfolioCoverageComplete ? formatSignedMoney(summary.totalCumProfit) : '待补齐') }}</div>
+                            <div class="sub" :class="!summary.isWatchlistOnly && isPortfolioCoverageComplete ? profitClass(summary.totalCumReturn) : ''">
+                                <template v-if="summary.isWatchlistOnly">点下方编辑补录金额</template>
+                                <template v-else-if="isPortfolioCoverageComplete">
+                                    <span>{{ formatSignedPercent(summary.totalCumReturn) }}</span>
+                                    <button type="button" class="summary-realized-link" id="open-cleared-ledger-btn" v-if="realizedSummary.count > 0 && !demoMode" @click="openClearedModal" :title="'已落袋 ' + formatSignedMoney(realizedSummary.totalRealizedProfit) + '（' + realizedSummary.count + ' 笔清仓）'"> · 含落袋 {{ formatSignedMoney(totalCumulativeAllProfit) }}</button>
+                                </template>
+                                <template v-else>{{ '覆盖 ' + summary.valuedCount + '/' + holdings.length }}</template>
+                            </div>
                         </div>
                         <div class="summary-card">
                             <div class="label">总投入</div>
                             <div class="value">{{ formatMoney(summary.totalCost) }}</div>
-                            <div class="sub">当前持仓成本</div>
+                            <div class="sub">{{ summary.isWatchlistOnly ? '0 金额关注模式' : '当前持仓成本' }}</div>
                         </div>
                     </div>
+                    <div class="yesterday-recap-strip" id="yesterday-recap-strip" v-if="showYesterdayRecapStrip">
+                        <div class="yesterday-recap-copy">
+                            <span class="yesterday-recap-tag">昨日对账</span>
+                            <span>{{ eveningReveal.previousDay.date }} 已配对 <b>{{ eveningReveal.previousDay.pairedCount }}/{{ eveningReveal.totalCount }} 只</b><template v-if="eveningReveal.previousDay.avgAbsDeviation !== null"> · 平均估值偏差 <b>{{ eveningReveal.previousDay.avgAbsDeviation.toFixed(2) }}%</b></template></span>
+                        </div>
+                        <div class="yesterday-recap-actions">
+                            <button type="button" class="btn-link-subtle" @click="openYesterdayRecap">查看昨日明细 →</button>
+                            <button type="button" class="yesterday-recap-close" @click="dismissYesterdayRecap" aria-label="今日隐藏昨日对账提示">×</button>
+                        </div>
+                    </div>
+                    </template>
                     <section class="evening-reveal-panel" v-else-if="eveningReveal" aria-label="晚间净值揭晓自动对账">
                         <div class="evening-reveal-bar">
                             <div class="evening-reveal-main">
@@ -692,13 +723,18 @@
                         <div class="empty-portfolio-copy">
                             <strong>我的本机持仓账本</strong>
                             <span>免登录、持仓数据仅存本机浏览器 localStorage · 先一键体验 15 只示例组合，或录入自己的基金</span>
+                            <div class="empty-realized-note" v-if="realizedSummary.count > 0 && !demoMode">
+                                <span>历史已清仓 <b>{{ realizedSummary.count }}</b> 笔 · 已落袋累计收益 <b :class="profitClass(realizedSummary.totalRealizedProfit)">{{ formatSignedMoney(realizedSummary.totalRealizedProfit) }}</b></span>
+                                <button type="button" class="btn-link-subtle" @click="openClearedModal">查看清仓账本 →</button>
+                            </div>
                         </div>
                         <div class="empty-portfolio-actions">
                             <button type="button" class="btn btn-primary btn-sm" @click="loadDemoHoldings">一键体验示例组合（15 只各 ¥10）</button>
-                            <button type="button" class="btn btn-ghost btn-sm" @click="openOcrImport">
+                            <button type="button" class="btn btn-ghost btn-sm" @click="openOcrImport('screenshot')">
                                 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
                                 <span>截图导入（不上传）</span>
                             </button>
+                            <button type="button" class="btn btn-ghost btn-sm" @click="openOcrImport('text')">批量粘贴代码</button>
                             <button type="button" class="btn btn-ghost btn-sm" @click="openCreateForm">+ 录入基金</button>
                             <button type="button" class="btn-link-subtle" @click="switchWorkspaceTab('board')">查看完整 60 只热门榜 →</button>
                         </div>
@@ -724,7 +760,11 @@
                                 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                                 <span>{{ pushSubscribed ? '已开启 14:30/20:45 提醒' : '开启交易日提醒' }}</span>
                             </button>
-                            <button type="button" class="btn btn-ghost" @click="openOcrImport">
+                            <button type="button" class="btn btn-ghost" @click="openOcrImport('text')">
+                                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg>
+                                <span>批量粘贴</span>
+                            </button>
+                            <button type="button" class="btn btn-ghost" @click="openOcrImport('screenshot')">
                                 <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
                                 <span>截图导入</span>
                             </button>
@@ -743,6 +783,10 @@
                                     <button type="button" class="more-action-item" @click="closeClosestDetails($event); openReportCard('closing')">
                                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="10" rx="0.5"/><rect x="15" y="9" width="3" height="8" rx="0.5"/></svg>
                                         <span>{{ isPostCloseSession ? '收盘日报卡' : '盘中快报卡' }}</span>
+                                    </button>
+                                    <button type="button" class="more-action-item" @click="closeClosestDetails($event); openClearedModal()">
+                                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+                                        <span>已清仓账本（{{ realizedSummary.count }}）</span>
                                     </button>
                                     <button type="button" class="more-action-item" @click="closeClosestDetails($event); openWorkspaceDialog('groups')">
                                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
@@ -771,13 +815,13 @@
                             <span class="ins-label">今日涨跌</span>
                             <span class="ins-val"><b class="gain">{{ insights.gainers }}</b> 涨 · <b class="loss">{{ insights.losers }}</b> 跌</span>
                         </div>
-                        <div class="insight-cell" v-if="insights.best" :title="'今日贡献最大：' + insights.best.name">
-                            <span class="ins-label">贡献最大</span>
-                            <span class="ins-val"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.best.name).length > 10 }" :title="insights.best.name">{{ shortFundName(insights.best.name) }}</span> <b :class="profitClass(insights.best.dailyProfit)">{{ formatSignedMoney(insights.best.dailyProfit) }}</b></span>
+                        <div class="insight-cell" v-if="insights.best" :title="(insights.isWatchlistOnly ? '今日领涨：' : '今日贡献最大：') + insights.best.name">
+                            <span class="ins-label">{{ insights.isWatchlistOnly ? '今日领涨' : '贡献最大' }}</span>
+                            <span class="ins-val"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.best.name).length > 10 }" :title="insights.best.name">{{ shortFundName(insights.best.name) }}</span> <b :class="profitClass(insights.isWatchlistOnly ? insights.best.estChangePercent : insights.best.dailyProfit)">{{ insights.isWatchlistOnly ? formatSignedPercent(insights.best.estChangePercent) : formatSignedMoney(insights.best.dailyProfit) }}</b></span>
                         </div>
-                        <div class="insight-cell" v-if="insights.worst" :title="'今日拖累最大：' + insights.worst.name">
-                            <span class="ins-label">拖累最大</span>
-                            <span class="ins-val"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.worst.name).length > 10 }" :title="insights.worst.name">{{ shortFundName(insights.worst.name) }}</span> <b :class="profitClass(insights.worst.dailyProfit)">{{ formatSignedMoney(insights.worst.dailyProfit) }}</b></span>
+                        <div class="insight-cell" v-if="insights.worst" :title="(insights.isWatchlistOnly ? '今日领跌：' : '今日拖累最大：') + insights.worst.name">
+                            <span class="ins-label">{{ insights.isWatchlistOnly ? '今日领跌' : '拖累最大' }}</span>
+                            <span class="ins-val"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.worst.name).length > 10 }" :title="insights.worst.name">{{ shortFundName(insights.worst.name) }}</span> <b :class="profitClass(insights.isWatchlistOnly ? insights.worst.estChangePercent : insights.worst.dailyProfit)">{{ insights.isWatchlistOnly ? formatSignedPercent(insights.worst.estChangePercent) : formatSignedMoney(insights.worst.dailyProfit) }}</b></span>
                         </div>
                         <div class="insight-cell" v-if="insights.top && isPortfolioCoverageComplete" :title="'头号持仓：' + insights.top.name">
                             <span class="ins-label">头号持仓</span>
@@ -826,7 +870,7 @@
                             <th class="right">净值 · 涨跌</th>
                             <th class="right">当前市值</th>
                             <th class="right">今日收益</th>
-                            <th class="right">累计收益率</th>
+                            <th class="right">持有收益率</th>
                             <th class="actions-cell">操作</th>
                         </tr>
                     </thead>
@@ -844,7 +888,7 @@
                                     <span class="fmeta-drift" v-if="m.driftSuspected" title="近10日估值残差明显放大，基金经理季中可能已调仓">· 疑似调仓</span>
                                 </div>
                             </td>
-                            <td class="right">{{ m.hasPosition ? formatMoney(m.costAmount) : '-' }}</td>
+                            <td class="right"><template v-if="m.hasPosition">{{ formatMoney(m.costAmount) }}</template><span class="watchlist-only-tag" v-else>自选关注</span></td>
                             <td class="right nav-cell">
                                 <strong>{{ m.currentNAV ? formatNAV(m.currentNAV) : '-' }}</strong>
                                 <span class="sub-pct" :class="profitClass(m.estChangePercent)">{{ m.hasValuation ? formatSignedPercent(m.estChangePercent) : '-' }}</span>
@@ -900,7 +944,7 @@
                                 <div class="quote-time" v-if="m.sourceName === '基金速查' && m.displayDailyProfit !== null">{{ m.isStale ? '延迟估算' : '盘中估算' }} · {{ m.estTime.slice(11, 16) }}</div>
                             </div>
                             <div class="fund-card-stat">
-                                <div class="label">累计收益</div>
+                                <div class="label">持有收益</div>
                                 <div class="val" :class="[profitClass(m.cumulativeProfit), m.cumulativeProfit > 0 ? 'gain-glow' : m.cumulativeProfit < 0 ? 'loss-glow' : '']">{{ m.hasPosition && m.currentValue ? formatSignedMoney(m.cumulativeProfit) : '-' }}</div>
                             </div>
                         </div>
@@ -911,7 +955,77 @@
                         </div>
                     </div>
                     </div>
+                    <div class="retention-nudge-bar" id="retention-nudge-bar" v-if="activeRetentionNudge">
+                        <template v-if="activeRetentionNudge === 'backup'">
+                            <div class="retention-nudge-copy">
+                                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                                <span>已在本机记录 <b>{{ holdings.length }}</b> 只基金 · 清理浏览器缓存可能丢失，建议 5 秒生成跨设备加密同步码或导出 JSON 备份。</span>
+                            </div>
+                            <div class="retention-nudge-actions">
+                                <button type="button" class="btn btn-primary btn-sm" @click="openSyncModal()">生成加密同步码</button>
+                                <button type="button" class="btn btn-ghost btn-sm" @click="exportHoldingsJsonDirect">导出 JSON</button>
+                                <button type="button" class="btn btn-ghost btn-sm" @click="dismissBackupHint">暂不提示</button>
+                            </div>
+                        </template>
+                        <template v-else-if="activeRetentionNudge === 'bookmark'">
+                            <div class="retention-nudge-copy">
+                                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>
+                                <span>常看持仓？按 <kbd class="kbd-key">{{ bookmarkShortcutLabel }}</kbd> 收藏本页，明天 <b>14:30</b> 估值窗与 <b>20:30</b> 净值揭晓一点直达。</span>
+                            </div>
+                            <div class="retention-nudge-actions">
+                                <button type="button" class="btn btn-ghost btn-sm" @click="dismissBookmarkHint">已收藏</button>
+                            </div>
+                        </template>
+                    </div>
                     </template>
+                </section>
+
+                <!-- 收益月历（默认紧凑单行，零 CLS，点击展开月度红绿账本） -->
+                <section class="pnl-calendar-section" id="pnl-calendar" v-if="holdings.length > 0 && !demoMode" v-show="activeWorkspaceTab === 'portfolio'" aria-label="收益月历">
+                    <div class="pnl-calendar-compact-bar">
+                        <div class="pnl-calendar-compact-left">
+                            <h2 class="pnl-calendar-title">
+                                <svg class="ui-icon ui-icon-18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                                <span>收益月历</span>
+                            </h2>
+                            <span class="pnl-cal-month-pill">{{ monthlyCalendar.label }}</span>
+                            <span class="pnl-cal-summary-text">
+                                本月记录 <b>{{ monthlyCalendar.recordedDays }}</b> 天
+                                <template v-if="monthlyCalendar.recordedDays > 0">
+                                    · <b class="gain">{{ monthlyCalendar.upDays }} 涨</b> / <b class="loss">{{ monthlyCalendar.downDays }} 跌</b>
+                                    <template v-if="monthlyCalendar.hasProfitSum"> · 累计 <b :class="profitClass(monthlyCalendar.monthProfitSum)">{{ formatSignedMoney(monthlyCalendar.monthProfitSum) }}</b></template>
+                                </template>
+                            </span>
+                        </div>
+                        <div class="pnl-calendar-compact-actions">
+                            <button type="button" class="btn btn-ghost btn-sm" @click="pnlCalendarExpanded = !pnlCalendarExpanded" :aria-expanded="pnlCalendarExpanded">{{ pnlCalendarExpanded ? '收起月历 ▴' : '展开月历 ▾' }}</button>
+                        </div>
+                    </div>
+                    <div class="pnl-calendar-body" v-if="pnlCalendarExpanded">
+                        <div class="pnl-cal-toolbar">
+                            <div class="pnl-cal-nav">
+                                <button type="button" class="btn btn-ghost btn-sm" @click="shiftPnlCalendarMonth(-1)" aria-label="上个月">‹ 上月</button>
+                                <strong>{{ monthlyCalendar.label }}</strong>
+                                <button type="button" class="btn btn-ghost btn-sm" :disabled="!monthlyCalendar.canNextMonth" @click="shiftPnlCalendarMonth(1)" aria-label="下个月">下月 ›</button>
+                            </div>
+                            <span class="pnl-cal-legend">
+                                <span><i class="cal-dot gain"></i> 红涨</span>
+                                <span><i class="cal-dot loss"></i> 绿跌</span>
+                            </span>
+                        </div>
+                        <div class="pnl-cal-weekdays" aria-hidden="true">
+                            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="is-weekend">六</span><span class="is-weekend">日</span>
+                        </div>
+                        <div class="pnl-cal-grid">
+                            <div v-for="cell in monthlyCalendar.cells" :key="cell.date" class="pnl-cal-cell"
+                                 :class="[cell.trendClass, { 'is-out': !cell.inMonth, 'is-weekend': cell.isWeekend, 'is-today': cell.isToday, 'has-data': cell.hasData }]"
+                                 :title="cell.hasData ? (cell.date + ' · 日涨跌 ' + (cell.dailyReturn !== null ? formatSignedPercent(cell.dailyReturn) : '—') + (cell.dailyProfit !== null ? (' · 盈亏 ' + formatSignedMoney(cell.dailyProfit)) : '')) : (cell.inMonth ? cell.date : '')">
+                                <span class="cal-day-num">{{ cell.day }}</span>
+                                <span class="cal-day-val" v-if="cell.hasData">{{ cell.dailyReturn !== null ? formatSignedPercent(cell.dailyReturn) : formatSignedMoney(cell.dailyProfit) }}</span>
+                            </div>
+                        </div>
+                        <p class="pnl-cal-footnote" v-if="monthlyCalendar.recordedDays <= 1">每天打开本页会自动记录当日净值快照（仅存本机浏览器），持续使用即可自动累积红绿收益月历。</p>
+                    </div>
                 </section>
 
                 <!-- 定投 108 挑战（默认单行紧凑进度条 <= 80px） -->
@@ -1090,7 +1204,10 @@
                         <span v-if="!row.hasData && hotBoardInitialLoading" class="hb-skeleton-pct" aria-hidden="true"></span>
                         <span v-else class="hb-pct" :class="row.hasData ? profitClass(row.percent) : ''">{{ row.hasData ? formatSignedPercent(row.percent) : '--' }}</span>
                     </div>
-                    <button type="button" class="hb-compare-btn" :class="{ selected: isInOverlap(row.code) }" @click="toggleOverlapFund(row.code)" :aria-pressed="isInOverlap(row.code)">{{ isInOverlap(row.code) ? '已选' : '+ 对比' }}</button>
+                    <span class="hb-row-actions">
+                        <button type="button" class="hb-watch-btn" :class="{ selected: isInWatchlist(row.code) }" @click.stop="toggleWatchlistFund(row.code, row.name)" :aria-pressed="isInWatchlist(row.code)">{{ isInWatchlist(row.code) ? '已自选' : '+ 自选' }}</button>
+                        <button type="button" class="hb-compare-btn" :class="{ selected: isInOverlap(row.code) }" @click="toggleOverlapFund(row.code)" :aria-pressed="isInOverlap(row.code)">{{ isInOverlap(row.code) ? '已选' : '+ 对比' }}</button>
+                    </span>
                 </li>
             </ol>
             <div class="screener-empty" v-else>
@@ -1142,11 +1259,14 @@
             </div>
 
             <div class="form-ocr-tip" v-if="editingIndex < 0">
-                <span>持仓较多？用本机截图 OCR 10 秒批量建账（图片绝不上传服务器）。</span>
-                <button type="button" class="btn btn-ghost btn-sm" @click="switchFormToOcrImport">
-                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
-                    <span>截图导入</span>
-                </button>
+                <span>持仓较多？支持本机截图 OCR 或直接粘贴一串 6 位代码秒建自选。</span>
+                <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-ghost btn-sm" @click="switchFormToOcrImport('text')">批量粘贴代码</button>
+                    <button type="button" class="btn btn-ghost btn-sm" @click="switchFormToOcrImport('screenshot')">
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
+                        <span>截图导入</span>
+                    </button>
+                </div>
             </div>
 
             <form class="modal-form" @submit.prevent="submitForm">
@@ -1160,12 +1280,12 @@
                     <input id="fund-cost" name="costAmount" ref="costInput" :value="form.costAmount" @input="onCostInput($event.target.value)" type="number" min="0" step="0.01" autocomplete="off" placeholder="例如 10000"/>
                 </div>
                 <div class="form-group">
-                    <label for="fund-profit">累计收益（元，可选）</label>
+                    <label for="fund-profit">持有收益（元，可选）</label>
                     <input id="fund-profit" name="cumulativeProfit" :value="form.cumulativeProfit" @input="onProfitInput($event.target.value)" type="number" step="0.01" autocomplete="off" placeholder="盈利填正数，亏损填负数，默认 0"/>
                 </div>
                 <div class="form-group">
-                    <label for="fund-profit-rate">累计收益率（%，可选）</label>
-                    <input id="fund-profit-rate" name="cumulativeRate" :value="form.cumulativeRate" @input="onRateInput($event.target.value)" type="number" step="0.01" autocomplete="off" placeholder="与累计收益联动，填 -8.5 表示亏损 8.5%"/>
+                    <label for="fund-profit-rate">持有收益率（%，可选）</label>
+                    <input id="fund-profit-rate" name="cumulativeRate" :value="form.cumulativeRate" @input="onRateInput($event.target.value)" type="number" step="0.01" autocomplete="off" placeholder="与持有收益联动，填 -8.5 表示亏损 8.5%"/>
                 </div>
                 <label class="workspace-field" for="fund-group">所属分组
                     <select id="fund-group" class="workspace-select" v-model="form.group">
@@ -1178,11 +1298,88 @@
                 </details>
                 <div class="modal-actions">
                     <button type="button" class="btn btn-ghost" @click="resetForm">取消</button>
+                    <button type="button" class="btn btn-ghost" v-if="editingIndex < 0" :disabled="isUpdating || !/^\d{6}$/.test(form.code.trim())" @click="addFormCodeAsWatchlist">仅自选关注（不填金额）</button>
                     <button type="submit" class="btn btn-primary" :disabled="isUpdating">
                         {{ isUpdating ? '处理中…' : (editingIndex >= 0 ? '保存修改' : '确认添加') }}
                     </button>
                 </div>
             </form>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" v-if="removeModalOpen" @click.self="closeRemoveModal" @keydown.esc="closeRemoveModal" @keydown="trapFundDialog">
+        <section class="holding-modal workspace-modal" id="remove-holding-modal" role="dialog" aria-modal="true" aria-labelledby="remove-holding-title">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">CLEAR OR DELETE POSITION</span>
+                    <h2 id="remove-holding-title">移出持仓：{{ removeTarget.name }}</h2>
+                    <p>{{ removeTarget.code }} · 当前总投入 {{ formatMoney(removeTarget.costAmount) }}</p>
+                </div>
+                <button type="button" class="modal-close" aria-label="关闭移出持仓弹窗" @click="closeRemoveModal">×</button>
+            </div>
+            <div class="detail-body">
+                <div class="remove-choice-box">
+                    <p class="detail-note" style="margin:0 0 10px">请选择移出方式：<strong>清仓落袋</strong>会收回当前投入并把收益永久保留至历史累计；<strong>彻底删除</strong>适用于录错或测试数据，不计入历史收益。</p>
+                    <label class="workspace-field" for="remove-realized-profit" style="margin:0">实际落袋收益（元，亏损填负数）
+                        <input id="remove-realized-profit" type="number" step="0.01" class="workspace-input" v-model="removeTarget.realizedProfitInput" placeholder="例如 1280 或 -320">
+                    </label>
+                    <div class="remove-preview-line">
+                        <span>默认按当前持仓收益带出：<b :class="profitClass(removeTarget.estimatedProfit)">{{ formatSignedMoney(removeTarget.estimatedProfit) }}</b></span>
+                        <span v-if="removePreviewRedeemAmount !== null">预计赎回到账：<b>{{ formatMoney(removePreviewRedeemAmount) }}</b></span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" @click="closeRemoveModal">取消</button>
+                    <button type="button" class="btn btn-danger" id="confirm-hard-delete-btn" @click="confirmHardDeletePosition">彻底删除（误录）</button>
+                    <button type="button" class="btn btn-primary" id="confirm-clear-position-btn" @click="confirmClearPosition">清仓落袋（保留收益）</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" v-if="clearedModalOpen" @click.self="closeClearedModal" @keydown.esc="closeClearedModal" @keydown="trapFundDialog">
+        <section class="holding-modal workspace-modal" id="cleared-ledger-modal" role="dialog" aria-modal="true" aria-labelledby="cleared-ledger-title">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">REALIZED LEDGER</span>
+                    <h2 id="cleared-ledger-title">已清仓账本（已落袋收益）</h2>
+                    <p>清仓卖出的基金盈亏仅保存在本机浏览器，已包含在 JSON 备份与加密同步码中。</p>
+                </div>
+                <button type="button" class="modal-close" aria-label="关闭已清仓账本" @click="closeClearedModal">×</button>
+            </div>
+            <div class="detail-body">
+                <div class="cleared-summary-bar">
+                    <span>已清仓 <b>{{ realizedSummary.count }}</b> 笔</span>
+                    <span>累计落袋收益 <b :class="profitClass(realizedSummary.totalRealizedProfit)">{{ formatSignedMoney(realizedSummary.totalRealizedProfit) }}</b></span>
+                    <span v-if="holdings.length > 0 && !summary.isWatchlistOnly">含当前持有总计 <b :class="profitClass(totalCumulativeAllProfit)">{{ formatSignedMoney(totalCumulativeAllProfit) }}</b></span>
+                </div>
+                <div class="detail-table-wrap" v-if="clearedPositions.length > 0">
+                    <table class="cleared-ledger-table">
+                        <thead>
+                            <tr>
+                                <th>基金名称</th>
+                                <th>清仓日期</th>
+                                <th class="right">原总投入</th>
+                                <th class="right">已落袋收益</th>
+                                <th class="right">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="rec in clearedPositions" :key="rec.id">
+                                <td><strong>{{ rec.name }}</strong><small>{{ rec.code }}</small></td>
+                                <td>{{ rec.clearedDate || '—' }}</td>
+                                <td class="right">{{ formatMoney(rec.costAmount) }}</td>
+                                <td class="right" :class="profitClass(rec.realizedProfit)"><b>{{ formatSignedMoney(rec.realizedProfit) }}</b></td>
+                                <td class="right">
+                                    <button type="button" class="btn btn-ghost btn-sm" v-if="rec.snapshot" @click="restoreClearedPosition(rec.id)">撤销恢复</button>
+                                    <button type="button" class="btn btn-danger btn-sm" @click="deleteClearedRecord(rec.id)">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="cleared-empty-state" v-else>暂无已清仓记录。当你在持仓列表中移除带金额的基金并选择「清仓落袋」后，历史收益会沉淀在这里。</p>
+            </div>
         </section>
     </div>
 
@@ -1406,8 +1603,8 @@
             <div class="modal-header">
                 <div>
                     <span class="modal-kicker">LOCAL OCR IMPORT · ZERO UPLOAD</span>
-                    <h2 id="ocr-modal-title">截图导入持仓（本机识别）</h2>
-                    <p>支持支付宝、天天基金持仓截图识别，或批量粘贴基金列表，核对后一键导入。</p>
+                    <h2 id="ocr-modal-title">截图 / 批量代码导入持仓（本机处理）</h2>
+                    <p>支持支付宝/天天基金持仓截图识别，或直接粘贴多个 6 位基金代码一键建自选，核对后导入。</p>
                 </div>
                 <button type="button" class="modal-close" aria-label="关闭截图导入" @click="closeOcrImport">×</button>
             </div>
@@ -1438,8 +1635,8 @@
                 </div>
 
                 <div v-else>
-                    <label class="workspace-field" for="ocr-paste-input">每行一只基金（支持：代码或简称 + 当前金额 + 持有收益，空格或逗号分隔）
-                        <textarea id="ocr-paste-input" class="workspace-textarea" v-model="ocrPasteText" placeholder="例如：&#10;005827 10000 +1280&#10;易方达蓝筹精选混合 8500 -420.50&#10;161725 5000 0"></textarea>
+                    <label class="workspace-field" for="ocr-paste-input">支持直接粘贴一串 6 位基金代码（不填金额即一键自选），或每行按「代码/简称 金额 收益」录入
+                        <textarea id="ocr-paste-input" class="workspace-textarea" v-model="ocrPasteText" placeholder="纯代码批量自选（空格/逗号/换行分隔均可）：&#10;005827 012414, 000216 008888&#10;&#10;或带金额建账（每行一只）：&#10;005827 10000 +1280&#10;易方达蓝筹精选混合 8500 -420.50"></textarea>
                     </label>
                     <div class="modal-actions" style="justify-content:flex-start;margin-top:6px">
                         <button type="button" class="btn btn-primary btn-sm" :disabled="!ocrPasteText.trim()" @click="parsePastedHoldingsText">解析文本到核对表</button>
@@ -1745,7 +1942,7 @@
 
 <!--build:zh-scripts-->
 <script src="/assets/vendor/vue-3.4.21.global.prod.js" defer></script>
-<script src="/zh/zh-app.bundle.js?v=1253c9c2a7" defer></script>
+<script src="/zh/zh-app.bundle.js?v=da429181e5" defer></script>
 <!--/build:zh-scripts-->
 </body>
 </html>

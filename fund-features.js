@@ -1,5 +1,6 @@
 // 分组、备份与真实采样档案；继续使用浏览器本地存储，不改变持仓计算口径。
 const FUND_WORKSPACE_KEY = 'fund_workspace_v1';
+const CLEARED_POSITIONS_KEY = 'fund_cleared_positions_v1';
 const FUND_ARCHIVE_DAYS = 90;
 const TX_DIRECT_QUOTE_BASE = 'https://qt.gtimg.cn/q=';
 const TX_KLINE_API_BASE = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get';
@@ -242,6 +243,37 @@ function mergeFundReviewRows(localEntry, serverLiveRows = []) {
     return [...byDate.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
+function validateClearedPositions(list) {
+    if (list === undefined || list === null) return [];
+    if (!Array.isArray(list) || list.length > 200) throw new Error('已清仓记录格式无效，最多支持 200 条');
+    return list.map((item, idx) => {
+        if (!item || !/^\d{6}$/.test(String(item.code || ''))) throw new Error('已清仓记录包含无效基金代码');
+        const costAmount = Number(item.costAmount);
+        const realizedProfit = Number(item.realizedProfit);
+        if (!Number.isFinite(costAmount) || costAmount < 0 || !Number.isFinite(realizedProfit)) {
+            throw new Error(`${item.code} 的已清仓金额无效`);
+        }
+        const redeemAmount = Number.isFinite(Number(item.redeemAmount))
+            ? Number(item.redeemAmount)
+            : Math.round((costAmount + realizedProfit) * 100) / 100;
+        const rec = {
+            id: String(item.id || `clr-${idx}-${item.code}`).slice(0, 80),
+            code: String(item.code),
+            name: String(item.name || '').slice(0, 120),
+            costAmount,
+            realizedProfit,
+            redeemAmount,
+            clearedDate: validFundDate(item.clearedDate) ? item.clearedDate : '',
+            clearedAt: typeof item.clearedAt === 'string' ? item.clearedAt.slice(0, 40) : '',
+            group: typeof item.group === 'string' ? item.group.slice(0, 40) : ''
+        };
+        if (item.snapshot && typeof item.snapshot === 'object' && /^\d{6}$/.test(String(item.snapshot.code || ''))) {
+            rec.snapshot = { ...item.snapshot, code: String(item.snapshot.code) };
+        }
+        return rec;
+    });
+}
+
 function parseFundBackup(text) {
     if (text.length > 5 * 1024 * 1024) throw new Error('备份文件超过 5 MB');
     let data;
@@ -280,6 +312,10 @@ function parseFundBackup(text) {
         }
         return { date: p.date, value: p.value, cost: p.cost, cumProfit: p.cumProfit, cumReturn: p.cumReturn };
     });
+    if (data.clearedPositions !== undefined) {
+        const clearedPositions = validateClearedPositions(data.clearedPositions);
+        return { groups, holdings, archive, history, clearedPositions };
+    }
     return { groups, holdings, archive, history };
 }
 
@@ -299,7 +335,18 @@ function mergeFundBackup(current, incoming, overwrite = false) {
     }
     if (Object.keys(archive).length > 200) throw new Error('合并后的行情档案超过 200 只');
     // 组合不同不能拼接收益曲线；仅在空组合恢复时恢复备份中的组合快照。
-    return { holdings, groups, archive, history: current.holdings.length ? current.history : incoming.history };
+    const merged = { holdings, groups, archive, history: current.holdings.length ? current.history : incoming.history };
+    if (Array.isArray(current.clearedPositions) || Array.isArray(incoming.clearedPositions)) {
+        const byId = new Map();
+        (Array.isArray(current.clearedPositions) ? current.clearedPositions : []).forEach(r => { if (r && r.id) byId.set(r.id, { ...r }); });
+        (Array.isArray(incoming.clearedPositions) ? incoming.clearedPositions : []).forEach(r => {
+            if (r && r.id && (!byId.has(r.id) || overwrite)) byId.set(r.id, { ...r });
+        });
+        merged.clearedPositions = [...byId.values()]
+            .sort((a, b) => String(b.clearedAt || b.clearedDate || '').localeCompare(String(a.clearedAt || a.clearedDate || '')))
+            .slice(0, 200);
+    }
+    return merged;
 }
 
 // 导入多项本地数据时失败回滚，不能显示“成功”却只保存了一半。
@@ -307,6 +354,9 @@ function commitFundBackup(state) {
     const writes = [[STORAGE_KEY, JSON.stringify(state.holdings)],
         [FUND_WORKSPACE_KEY, JSON.stringify({ groups: state.groups, archive: state.archive })],
         [HISTORY_KEY, JSON.stringify(state.history)]];
+    if (Array.isArray(state.clearedPositions)) {
+        writes.push([CLEARED_POSITIONS_KEY, JSON.stringify(state.clearedPositions)]);
+    }
     const previous = writes.map(([key]) => [key, localStorage.getItem(key)]);
     try { writes.forEach(([key, value]) => localStorage.setItem(key, value)); }
     catch (error) {
@@ -1853,7 +1903,7 @@ function analyzeFundOverlap(fundItems) {
     };
 }
 
-function createFundWorkspace(holdings, history, showToast, currentTime, isTradingTime) {
+function createFundWorkspace(holdings, history, showToast, currentTime, isTradingTime, initialDetailCode = '', clearedPositions = null) {
     let initial = { groups: [], archive: {} }, storageReadable = true;
     const workspaceError = ref('');
     try { initial = readFundWorkspace(); }
@@ -1861,7 +1911,8 @@ function createFundWorkspace(holdings, history, showToast, currentTime, isTradin
     const groups = ref(initial.groups), fundArchive = ref(initial.archive), activeGroup = ref('*');
     const groupEditorOpen = ref(false), groupName = ref(''), renameGroupFrom = ref(null);
     const backupOpen = ref(false), backupText = ref(''), importPreview = ref(null), importOverwrite = ref(false), importError = ref('');
-    const detailCode = ref(''), detailTab = ref('trend'), chartMode = ref('history');
+    const normalizedInitialDetailCode = /^\d{6}$/.test(String(initialDetailCode || '').trim()) ? String(initialDetailCode).trim() : '';
+    const detailCode = ref(normalizedInitialDetailCode), detailTab = ref('trend'), chartMode = ref('history');
     const snapshotRevision = ref(0);
     const detailCache = reactive({});
     let saveTimer = null, returnFocus = null;
@@ -1915,7 +1966,8 @@ function createFundWorkspace(holdings, history, showToast, currentTime, isTradin
     }
     function exportBackup() {
         const data = { format: 'fund-portfolio', version: 1, exportedAt: new Date(fundNow()).toISOString(),
-            holdings: holdings.value, groups: groups.value, archive: fundArchive.value, history: history.value };
+            holdings: holdings.value, groups: groups.value, archive: fundArchive.value, history: history.value,
+            clearedPositions: clearedPositions ? clearedPositions.value : [] };
         const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
         const link = document.createElement('a');
         link.href = url; link.download = `持仓视界备份-${formatDate()}.json`;
@@ -1946,9 +1998,12 @@ function createFundWorkspace(holdings, history, showToast, currentTime, isTradin
         if (!importPreview.value) return false;
         try {
             if (!storageReadable) throw new Error(workspaceError.value);
-            const merged = mergeFundBackup({ holdings: holdings.value, groups: groups.value, archive: fundArchive.value, history: history.value }, importPreview.value, importOverwrite.value);
+            const currentState = { holdings: holdings.value, groups: groups.value, archive: fundArchive.value, history: history.value };
+            if (clearedPositions) currentState.clearedPositions = clearedPositions.value;
+            const merged = mergeFundBackup(currentState, importPreview.value, importOverwrite.value);
             commitFundBackup(merged);
             holdings.value = merged.holdings; groups.value = merged.groups; fundArchive.value = merged.archive; history.value = merged.history;
+            if (clearedPositions && Array.isArray(merged.clearedPositions)) clearedPositions.value = merged.clearedPositions;
             importPreview.value = null; backupText.value = ''; backupOpen.value = false;
             showToast('备份已合并，已有基金按预览设置处理', 'success');
             return true;

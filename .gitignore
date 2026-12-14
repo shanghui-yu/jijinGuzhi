@@ -9,3 +9,6 @@ _src/node_modules/
 zh/.fund-pages/
 __pycache__/
 *.pyc
+.env
+.env.local
+.env.*.local

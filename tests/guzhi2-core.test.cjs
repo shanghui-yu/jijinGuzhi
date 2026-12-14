@@ -29,6 +29,12 @@ globalThis.__core = {
     resolveBaselineProfit,
     buildHotFundBoard,
     parseTencentIndexQuotes,
+    formatTurnoverAmount,
+    formatSignedTurnoverDiff,
+    formatSignedTurnoverPct,
+    parseTencentMarketTurnoverDays,
+    shouldRefreshMarketTurnoverHistory,
+    computeMarketTurnoverSummary,
     calculateFundMetrics,
     computeMaxDrawdown,
     formatAgeLabel,
@@ -237,9 +243,13 @@ test('腾讯指数行情按定义顺序解析，缺失或无效行标记为无�
     assert.equal(quotes[0].hasData, true);
     assert.equal(quotes[0].price, 3842.19);
     assert.equal(quotes[0].changePercent, 0.31);
+    assert.equal(quotes[0].turnoverYuan, 67939899 * 10000);
     assert.equal(quotes[1].hasData, false, '深证成指缺失');
+    assert.equal(quotes[1].turnoverYuan, null);
     assert.equal(quotes[2].changePercent, -0.23);
+    assert.equal(quotes[2].turnoverYuan, 36623872 * 10000);
     assert.equal(quotes[3].hasData, false, '价格为 0 视为无效');
+    assert.equal(quotes[3].turnoverYuan, null);
     assert.equal(quotes[3].benchmark, true);
 });
 
@@ -328,4 +338,172 @@ test('正式净值即使尚未到今日也应按净值日期更新', () => {
     const older = { source: 'official', valueDate: '2026-09-03', fetchedAt: 200 };
     const newer = { source: 'official', valueDate: '2026-09-04', fetchedAt: 100 };
     assert.equal(core.selectPreferredFundEstimate(older, newer, '2026-09-07'), newer);
+});
+
+test('两市成交量能格式化函数边界覆盖正确', () => {
+    assert.equal(core.formatTurnoverAmount(1.6087e12), '1.61万亿');
+    assert.equal(core.formatTurnoverAmount(856.4e8), '856亿');
+    assert.equal(core.formatTurnoverAmount(8.54e8), '8.5亿');
+    assert.equal(core.formatTurnoverAmount(0), '--');
+    assert.equal(core.formatTurnoverAmount(null), '--');
+
+    assert.equal(core.formatSignedTurnoverDiff(5.4e10), '+540亿');
+    assert.equal(core.formatSignedTurnoverDiff(-1.982e11), '-1,982亿');
+    assert.equal(core.formatSignedTurnoverDiff(1.05e12), '+1.05万亿');
+    assert.equal(core.formatSignedTurnoverDiff(4e7), '持平');
+    assert.equal(core.formatSignedTurnoverDiff(null), '');
+
+    assert.equal(core.formatSignedTurnoverPct(9.04), '+9.0%');
+    assert.equal(core.formatSignedTurnoverPct(-10.86), '-10.9%');
+    assert.equal(core.formatSignedTurnoverPct(0.02), '0.0%');
+    assert.equal(core.formatSignedTurnoverPct(null), '');
+});
+
+test('解析腾讯 5 日分时累计成交额：合并沪深、单边缺失前向沿用并按日期降序', () => {
+    const shPayload = {
+        data: {
+            sh000001: {
+                data: [
+                    { date: '20261202', data: ['0930 3655 100 10000000000', '1030 3660 200 250000000000', '1031 3661 210 260000000000', '1130 3665 300 400000000000', '1500 3667 500 835400000000'] },
+                    { date: '20261203', data: ['0930 3657 100 6200000000', '1030 3662 200 270000000000'] }
+                ]
+            }
+        }
+    };
+    const szPayload = {
+        data: {
+            sz399001: {
+                data: [
+                    { date: '20261203', data: ['0930 11010 100 10600000000', '1030 11020 200 330000000000'] },
+                    { date: '20261202', data: ['0930 11046 100 12000000000', '1030 11050 200 350000000000', '1130 11060 300 500000000000', '1500 11062 500 982800000000'] }
+                ]
+            }
+        }
+    };
+    const hist = core.parseTencentMarketTurnoverDays(shPayload, szPayload, 123456);
+    assert.ok(hist);
+    assert.equal(hist.latestDate, '20261203');
+    assert.equal(hist.prevDate, '20261202');
+    assert.equal(hist.prevFullDayYuan, 835400000000 + 982800000000);
+    assert.equal(hist.prevByMinute['1030'], 600000000000);
+    // 1031 仅上证有记录，深成指沿用 1030 的 3500亿
+    assert.equal(hist.prevByMinute['1031'], 260000000000 + 350000000000);
+    assert.equal(hist.prevByMinute['1130'], 900000000000);
+
+    // 仅一天数据时返回 null
+    const oneDaySh = { data: { sh000001: { data: [shPayload.data.sh000001.data[1]] } } };
+    assert.equal(core.parseTencentMarketTurnoverDays(oneDaySh, szPayload), null);
+});
+
+test('computeMarketTurnoverSummary 覆盖盘中同期、午休钳制、收盘、非交易日与集合竞价保护', () => {
+    const mkQuotes = (shYuan, szYuan) => ([
+        { secid: '1.000001', tx: 's_sh000001', hasData: shYuan !== null, turnoverYuan: shYuan },
+        { secid: '0.399001', tx: 's_sz399001', hasData: szYuan !== null, turnoverYuan: szYuan }
+    ]);
+    const hist = {
+        latestDate: '20261203',
+        latestFullDayYuan: 1.6087e12,
+        prevDate: '20261202',
+        prevFullDayYuan: 1.80e12,
+        prevByMinute: { '0930': 2e10, '1030': 6.00e11, '1130': 9.00e11, '1500': 1.80e12 }
+    };
+
+    // 1. 盘中同期 10:30（放量 +540亿 / +9.0%）
+    const intraday = core.computeMarketTurnoverSummary(
+        mkQuotes(2.94e11, 3.60e11),
+        hist,
+        Date.parse('2026-12-03T10:30:00+08:00')
+    );
+    assert.equal(intraday.totalText, '6,540亿');
+    assert.equal(intraday.hasComparison, true);
+    assert.equal(intraday.isIntraday, true);
+    assert.equal(intraday.compareLabel, '较昨同期');
+    assert.equal(intraday.compareMinute, '1030');
+    assert.equal(intraday.diffText, '+540亿');
+    assert.equal(intraday.diffPctText, '+9.0%');
+    assert.ok(Math.abs(intraday.estimatedFullDayYuan - 1.962e12) < 1e8);
+    assert.match(intraday.tooltip, /预计全天约 1\.96万亿/);
+
+    // 2. 午休 12:15 钳制到 11:30
+    const lunch = core.computeMarketTurnoverSummary(
+        mkQuotes(4.00e11, 4.10e11),
+        hist,
+        Date.parse('2026-12-03T12:15:00+08:00')
+    );
+    assert.equal(lunch.compareMinute, '1130');
+    assert.equal(lunch.diffText, '-900亿');
+    assert.equal(lunch.diffPctText, '-10.0%');
+
+    // 3. 当日收盘后 15:05
+    const postClose = core.computeMarketTurnoverSummary(
+        mkQuotes(7.186e11, 8.901e11),
+        hist,
+        Date.parse('2026-12-03T15:05:00+08:00')
+    );
+    assert.equal(postClose.totalText, '1.61万亿');
+    assert.equal(postClose.isIntraday, false);
+    assert.equal(postClose.compareLabel, '较昨');
+    assert.equal(postClose.diffText, '-1,913亿');
+    assert.equal(postClose.diffPctText, '-10.6%');
+
+    // 4. 周末非交易日（2026-12-05 周六）对比最新交易日与上日
+    const weekend = core.computeMarketTurnoverSummary(
+        mkQuotes(7.186e11, 8.901e11),
+        hist,
+        Date.parse('2026-12-05T14:00:00+08:00')
+    );
+    assert.equal(weekend.hasComparison, true);
+    assert.equal(weekend.compareLabel, '较上日');
+
+    // 5. 次日 09:26 集合竞价保护（实时刚清零为 180亿 < 25% 昨日全天，且 day/query 尚为昨日）
+    const auction = core.computeMarketTurnoverSummary(
+        mkQuotes(8.0e9, 1.0e10),
+        hist,
+        Date.parse('2026-12-04T09:26:00+08:00')
+    );
+    assert.equal(auction.totalText, '180亿');
+    assert.equal(auction.hasComparison, false);
+    assert.match(auction.tooltip, /集合竞价/);
+
+    // 6. 无历史数据时降级仅显示实时总额
+    const noHist = core.computeMarketTurnoverSummary(
+        mkQuotes(7.186e11, 8.901e11),
+        null,
+        Date.parse('2026-12-03T15:05:00+08:00')
+    );
+    assert.equal(noHist.totalText, '1.61万亿');
+    assert.equal(noHist.hasComparison, false);
+
+    // 7. 缺失沪或深时返回 null
+    assert.equal(core.computeMarketTurnoverSummary(mkQuotes(7e11, null), hist), null);
+});
+
+test('shouldRefreshMarketTurnoverHistory 遵循当日锁定、开盘重试与冷却规则', () => {
+    const tIntraday = Date.parse('2026-12-03T10:00:00+08:00');
+    assert.equal(core.shouldRefreshMarketTurnoverHistory(null, tIntraday, 0), true);
+    assert.equal(core.shouldRefreshMarketTurnoverHistory(null, tIntraday, tIntraday - 60 * 1000), false);
+    assert.equal(core.shouldRefreshMarketTurnoverHistory(null, tIntraday, tIntraday - 6 * 60 * 1000), true);
+
+    // 已拿到今日 latestDate=20261203 后当日不再请求
+    assert.equal(
+        core.shouldRefreshMarketTurnoverHistory({ latestDate: '20261203', fetchedAtMs: tIntraday - 3600 * 1000 }, tIntraday, 0),
+        false
+    );
+
+    // 工作日 09:30 后若缓存仍为昨日，超过冷却应刷新
+    assert.equal(
+        core.shouldRefreshMarketTurnoverHistory({ latestDate: '20261202', fetchedAtMs: tIntraday - 3600 * 1000 }, tIntraday, 0),
+        true
+    );
+
+    // 周末 6 小时内不重复刷新，超过 6 小时刷新
+    const tWeekend = Date.parse('2026-12-05T14:00:00+08:00');
+    assert.equal(
+        core.shouldRefreshMarketTurnoverHistory({ latestDate: '20261204', fetchedAtMs: tWeekend - 2 * 3600 * 1000 }, tWeekend, 0),
+        false
+    );
+    assert.equal(
+        core.shouldRefreshMarketTurnoverHistory({ latestDate: '20261204', fetchedAtMs: tWeekend - 7 * 3600 * 1000 }, tWeekend, 0),
+        true
+    );
 });

@@ -297,7 +297,8 @@ function finalizeParsedHoldingRow(fields, matcher, rowIdx) {
         amount: amount !== null ? p1Round2(amount) : '',
         profit: profit !== null ? p1Round2(profit) : (amount !== null ? 0 : ''),
         rate: rate !== null ? p1Round2(rate) : null,
-        selected: Boolean(matched.code && (amount !== null && amount > 0))
+        watchlistOnly: Boolean(matched.code && amount === null && profit === null),
+        selected: Boolean(matched.code && ((amount !== null && amount > 0) || (amount === null && profit === null)))
     };
 }
 
@@ -374,6 +375,18 @@ function parseTextHoldings(rawText, matcher) {
     for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line || /^#/.test(line)) continue;
+        const multiTokens = line.replace(/[，,;；、|\t]+/g, ' ').split(/\s+/).filter(Boolean);
+        if (multiTokens.length >= 2 && multiTokens.every(t => /^\d{6}$/.test(t))) {
+            const isMultiCodeLine = multiTokens.length >= 3
+                || /^0/.test(multiTokens[1])
+                || Boolean(matcher && typeof matcher.get === 'function' && matcher.get(multiTokens[1]));
+            if (isMultiCodeLine) {
+                for (const tok of multiTokens) {
+                    staged.push({ isNumericOnly: false, rawName: '', explicitCode: tok, amount: null, profit: null, rate: null });
+                }
+                continue;
+            }
+        }
         const parsed = parseOcrTextLine(line, matcher);
         if (!parsed) continue;
         if (parsed.isNumericOnly) {
@@ -583,9 +596,13 @@ function parseOcrHoldings(ocrInput, matcher) {
     return deduplicateParsedRows(items);
 }
 
-function deriveHoldingAmounts(row, amountMode = 'value') {
+function deriveHoldingAmounts(row, amountMode = 'value', options = {}) {
     const amount = p1NullableNum(row?.amount);
     const profit = p1NullableNum(row?.profit) ?? 0;
+    const allowWatchlist = Boolean(options && options.allowWatchlist);
+    if (allowWatchlist && (amount === null || amount === 0) && profit === 0) {
+        return { costAmount: 0, cumulativeProfit: 0, isWatchlistOnly: true, valid: true, error: '' };
+    }
     if (amount === null || !(amount > 0)) {
         return { costAmount: 0, cumulativeProfit: p1Round2(profit), valid: false, error: '金额需大于 0' };
     }

@@ -672,12 +672,15 @@ html.zh-has-holdings .tool-hero {
   height: 44px !important;
   min-height: 44px !important;
   max-height: 48px !important;
+  overflow: hidden !important;
 }
 
 .tool-hero.is-compact .tool-hero-inner,
 html.zh-has-holdings .tool-hero .tool-hero-inner {
   height: 44px;
   padding: 4px 24px !important;
+  flex-direction: row !important;
+  align-items: center !important;
   flex-wrap: nowrap !important;
   gap: 16px !important;
 }
@@ -714,11 +717,16 @@ html.zh-has-holdings .tool-hero .toolsite-heading span {
 }
 
 .tool-hero.is-compact .hero-copy p,
+.tool-hero.is-compact .fund-profile-meta,
+.tool-hero.is-compact .fund-profile-faq,
 .tool-hero.is-compact .hot-chips-drawer,
 .tool-hero.is-compact .hero-activation-bar,
 html.zh-has-holdings .tool-hero .hero-copy p,
+html.zh-has-holdings .tool-hero .fund-profile-meta,
+html.zh-has-holdings .tool-hero .fund-profile-faq,
 html.zh-has-holdings .tool-hero .hot-chips-drawer,
-html.zh-has-holdings .tool-hero .hero-activation-bar {
+html.zh-has-holdings .tool-hero .hero-activation-bar,
+html.zh-fund-route .hero-activation-bar {
   display: none !important;
 }
 
@@ -794,7 +802,7 @@ html.zh-has-holdings .tool-hero .tool-hero-fund-search .search-btn-action {
   flex-wrap: nowrap !important;
   overflow: hidden !important;
   align-items: center !important;
-  gap: 16px !important;
+  gap: 14px !important;
   box-sizing: border-box;
 }
 
@@ -827,6 +835,30 @@ html.zh-has-holdings .tool-hero .tool-hero-fund-search .search-btn-action {
 .index-chip.portfolio .ix-name {
   color: var(--green-900) !important;
   font-weight: 600 !important;
+}
+
+.index-chip.index-turnover {
+  padding-left: 12px !important;
+  border-left: 1px solid var(--line) !important;
+}
+
+.index-chip .ix-vol-diff {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.index-chip .ix-vol-tag {
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 11.5px;
+  margin-right: 2px;
+}
+
+.index-chip .ix-vol-pct {
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.92;
 }
 
 .index-chip .ix-name,
@@ -875,6 +907,12 @@ html.zh-has-holdings .tool-hero .tool-hero-fund-search .search-btn-action {
   font-size: 11.5px;
   color: var(--ink-2);
   white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+  .index-chip.index-turnover .ix-vol-pct {
+    display: none !important;
+  }
 }
 
 @media (max-width: 1180px) {
@@ -2076,6 +2114,38 @@ button.btn {
   white-space: nowrap;
 }
 
+.hb-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hb-watch-btn {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px !important;
+  border: 1px solid rgba(20, 83, 45, 0.24) !important;
+  background: var(--paper) !important;
+  color: var(--green-900) !important;
+  font: 600 11px var(--cjk);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .16s, border-color .16s, color .16s;
+}
+
+.hb-watch-btn:hover {
+  border-color: var(--green-700) !important;
+  background: rgba(20, 83, 45, 0.08) !important;
+}
+
+.hb-watch-btn.selected {
+  background: rgba(201, 162, 39, 0.16) !important;
+  border-color: rgba(201, 162, 39, 0.65) !important;
+  color: var(--green-900) !important;
+}
+
 .hb-compare-btn {
   border-radius: 8px !important;
   border: 1px solid var(--line) !important;
@@ -2449,6 +2519,21 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
     gap: 8px 12px;
   }
 
+  .header-right {
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .freshness-status {
+    display: none !important;
+  }
+
+  .header-portfolio-pill {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .header-nav {
     order: 3;
     width: 100%;
@@ -2673,6 +2758,11 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
     white-space: nowrap;
   }
 
+  .hotboard-item-wrap .hb-row-actions {
+    gap: 4px !important;
+  }
+
+  .hotboard-item-wrap .hb-watch-btn,
   .hotboard-item-wrap .hb-compare-btn {
     padding: 4px 7px !important;
     font-size: 11px !important;
@@ -2687,6 +2777,10 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
 @media (max-width: 480px) {
   .index-chip[data-ix-name="创业板指"] {
     display: none !important;
+  }
+
+  .index-chip.index-turnover {
+    padding-left: 8px !important;
   }
 
   /* 瘦 Hero 标题随屏宽缩小，整句放下，不出现省略号 */
@@ -2730,17 +2824,17 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
 }
 
 /* ===== P0-3 首访激活顺序与示例组合样式（严守暖纸底 #F7F5EF / 深绿 #14532D / 宋体 / 等宽数字） ===== */
-.tool-hero:not(.is-compact) .tool-hero-inner {
+html:not(.zh-has-holdings) .tool-hero:not(.is-compact) .tool-hero-inner {
   flex-direction: column;
   align-items: stretch;
   gap: 14px;
 }
 
-.tool-hero:not(.is-compact) .hero-copy {
+html:not(.zh-has-holdings) .tool-hero:not(.is-compact) .hero-copy {
   flex: 0 0 auto;
 }
 
-.tool-hero:not(.is-compact) .hero-search-dock {
+html:not(.zh-has-holdings) .tool-hero:not(.is-compact) .hero-search-dock {
   flex: 0 0 auto;
   width: 100%;
   max-width: 640px;
@@ -2975,16 +3069,24 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
 }
 
 .pwa-install-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(680px, calc(100vw - 24px));
+  z-index: 80;
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px 14px;
   padding: 12px 16px;
-  margin-bottom: 12px;
+  margin-bottom: 0;
   background: #F7F5EF;
   border: 1px solid rgba(201, 162, 39, 0.45);
   border-radius: var(--r-card);
+  box-shadow: var(--shadow-lg);
 }
 
 .pwa-install-copy {
@@ -3149,4 +3251,386 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
 .holdings-panel tbody td.loss,
 .holdings-panel tbody td.loss * {
   color: var(--down) !important;
+}
+
+/* ===== 留存功能样式：自选标签 / 昨日对账条 / 收藏备份提示 / 收益月历 ===== */
+.watchlist-only-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font: 600 11px var(--cjk);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.summary-asset-chart.is-clickable {
+  cursor: pointer;
+}
+
+.yesterday-recap-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid rgba(201, 162, 39, 0.42);
+  font: 500 12px var(--cjk);
+  color: var(--ink);
+}
+
+.yesterday-recap-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.yesterday-recap-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(14, 59, 46, 0.08);
+  color: var(--green-900);
+  font: 700 11px var(--cjk);
+}
+
+.yesterday-recap-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yesterday-recap-close {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.retention-nudge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  font: 500 12.5px var(--cjk);
+  color: var(--ink);
+}
+
+.retention-nudge-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+}
+
+.retention-nudge-copy .ui-icon {
+  color: var(--green-700);
+  flex-shrink: 0;
+}
+
+.retention-nudge-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kbd-key {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--green-900);
+  font: 600 11.5px var(--mono);
+  box-shadow: 0 1px 0 rgba(14, 59, 46, 0.08);
+}
+
+.pnl-calendar-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.pnl-calendar-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pnl-calendar-compact-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pnl-calendar-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 14px var(--cjk);
+  color: var(--green-900);
+}
+
+.pnl-cal-month-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font: 600 12px var(--mono);
+  color: var(--ink);
+}
+
+.pnl-cal-summary-text {
+  font: 500 12.5px var(--cjk);
+  color: var(--ink-2);
+}
+
+.pnl-cal-summary-text b.gain { color: var(--up); }
+.pnl-cal-summary-text b.loss { color: var(--down); }
+
+.pnl-calendar-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.pnl-cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.pnl-cal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 13.5px var(--cjk);
+  color: var(--ink);
+}
+
+.pnl-cal-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 12px var(--cjk);
+  color: var(--ink-2);
+}
+
+.cal-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 4px;
+}
+
+.cal-dot.gain { background: var(--up); }
+.cal-dot.loss { background: var(--down); }
+
+.pnl-cal-weekdays,
+.pnl-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pnl-cal-weekdays {
+  margin-bottom: 6px;
+  text-align: center;
+  font: 600 11.5px var(--cjk);
+  color: var(--ink-2);
+}
+
+.pnl-cal-weekdays .is-weekend {
+  opacity: 0.65;
+}
+
+.pnl-cal-cell {
+  min-height: 46px;
+  padding: 5px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+}
+
+.pnl-cal-cell.is-out {
+  border-color: transparent;
+  background: transparent;
+}
+
+.pnl-cal-cell.is-weekend:not(.has-data) {
+  background: var(--paper);
+  opacity: 0.65;
+}
+
+.pnl-cal-cell.is-today {
+  border-color: rgba(201, 162, 39, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.35);
+}
+
+.pnl-cal-cell.gain {
+  background: #FEF2F2;
+  border-color: rgba(217, 45, 32, 0.25);
+}
+
+.pnl-cal-cell.loss {
+  background: #ECFDF5;
+  border-color: rgba(5, 150, 105, 0.25);
+}
+
+.pnl-cal-cell.neutral {
+  background: var(--paper);
+}
+
+.cal-day-num {
+  font: 600 11px var(--mono);
+  color: var(--ink-2);
+}
+
+.cal-day-val {
+  font: 700 11px var(--mono);
+  white-space: nowrap;
+}
+
+.pnl-cal-cell.gain .cal-day-val { color: var(--up); }
+.pnl-cal-cell.loss .cal-day-val { color: var(--down); }
+
+.pnl-cal-footnote {
+  margin: 10px 0 0;
+  font: 500 12px var(--cjk);
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .pnl-cal-grid,
+  .pnl-cal-weekdays {
+    gap: 4px;
+  }
+  .pnl-cal-cell {
+    min-height: 40px;
+    padding: 4px 2px;
+  }
+  .cal-day-val {
+    font-size: 10px;
+  }
+}
+
+/* ===== 方案 A：已清仓落袋账本与移出持仓分流弹窗 ===== */
+.summary-realized-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--green-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.summary-realized-link:hover {
+  color: var(--green-900);
+}
+
+.empty-realized-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid rgba(201, 162, 39, 0.42);
+  font: 500 12px var(--cjk);
+  color: var(--ink);
+}
+
+.empty-realized-note b.gain { color: var(--up); }
+.empty-realized-note b.loss { color: var(--down); }
+
+.remove-choice-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.remove-preview-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 8px;
+  font: 500 12px var(--cjk);
+  color: var(--ink-2);
+}
+
+.remove-preview-line b.gain { color: var(--up); }
+.remove-preview-line b.loss { color: var(--down); }
+
+.cleared-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid rgba(201, 162, 39, 0.42);
+  margin-bottom: 12px;
+  font: 500 13px var(--cjk);
+  color: var(--ink);
+}
+
+.cleared-summary-bar b.gain { color: var(--up); }
+.cleared-summary-bar b.loss { color: var(--down); }
+
+.cleared-ledger-table td.gain,
+.cleared-ledger-table td.gain b { color: var(--up); }
+.cleared-ledger-table td.loss,
+.cleared-ledger-table td.loss b { color: var(--down); }
+
+.cleared-empty-state {
+  margin: 8px 0;
+  padding: 18px 14px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  font: 500 12.5px var(--cjk);
+  color: var(--ink-2);
+  text-align: center;
 }

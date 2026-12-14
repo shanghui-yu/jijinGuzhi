@@ -16,7 +16,9 @@ remote_root='/var/www/jijinGuzhi'
 backup="/root/jijin-backups/$(date -u +%Y%m%d-%H%M%S)-predeploy"
 excludes=(
   --exclude '.git/' --exclude '.gitignore'
+  --exclude '.env' --exclude '.env.*'
   --exclude '_src/' --exclude 'tests/' --exclude 'output/'
+  --exclude 'scripts/' --exclude 'GEMINI.md'
   --exclude 'diagnostics/' --exclude 'deployment/'
   --exclude '.playwright-cli/' --exclude '.claude/'
   --exclude '*.backup*.html' --exclude '.DS_Store' --exclude '._*'
