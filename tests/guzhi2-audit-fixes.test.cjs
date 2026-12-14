@@ -504,3 +504,30 @@ test('CLS 回归防护：首屏预判 zh-fund-route、作用域护栏、固定 P
     }).app;
     assert.equal(homeApp.detailCode.value, '', '首页无基金代码时 detailCode 应保持为空');
 });
+
+test('CLS 2026-12-13 二次回归防护：四槽常驻、汇总卡锁高、横幅不顶推 #my-holdings 与稳定滚动条槽', () => {
+    const minimalCss = fs.readFileSync(path.join(root, 'zh-minimal.css'), 'utf8');
+    const tplStart = zhHtml.indexOf('id="zh-workspace-template"');
+    assert.ok(tplStart > 0);
+    const tplHtml = zhHtml.slice(tplStart);
+
+    assert.match(minimalCss, /scrollbar-gutter:\s*stable;/);
+    assert.match(minimalCss, /\.holdings-panel\s+table\s*\{[^}]*table-layout:\s*fixed;/);
+
+    // 1. insight-ribbon 常驻四槽（不再用 v-if="insights.count > 0" 整体插入）
+    assert.equal(tplHtml.includes('<div class="insight-ribbon" v-if="insights.count > 0">'), false, 'insight-ribbon 不应随行情异步插入');
+    assert.ok(tplHtml.includes('<div class="insight-ribbon">'), 'insight-ribbon 应在有持仓时常驻渲染四槽');
+
+    // 2. 汇总卡内不再插入改变高度的块级 coverage-warning-banner，改为右上角内联同步徽章
+    assert.equal(tplHtml.includes('class="coverage-warning-banner"'), false, '不应在 summary-card-shell 内插入块级 coverage-warning-banner');
+    assert.ok(tplHtml.includes('class="coverage-sync-pill"'), '应在 summary-corner-bar 中保留同步进度内联提示');
+
+    // 3. yesterday-recap-strip 与 calm-entry-banner 均位于 #my-holdings / table-scroll 之后，不顶推上方主表
+    const holdingsIdx = tplHtml.indexOf('id="my-holdings"');
+    const tableScrollIdx = tplHtml.indexOf('class="table-scroll"');
+    const recapIdx = tplHtml.indexOf('id="yesterday-recap-strip"');
+    const calmIdx = tplHtml.indexOf('id="calm-room"');
+    assert.ok(holdingsIdx > 0 && tableScrollIdx > holdingsIdx, 'table-scroll 应位于 #my-holdings 内');
+    assert.ok(recapIdx > tableScrollIdx, 'yesterday-recap-strip 应位于 table-scroll 之后避免顶推持仓表');
+    assert.ok(calmIdx > holdingsIdx, 'calm-entry-banner 应位于 #my-holdings 之后避免顶推汇总卡与持仓表');
+});

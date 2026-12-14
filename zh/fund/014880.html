@@ -86,7 +86,7 @@
 <!--/build:zh-jsonld-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e7b24c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36'%3E%E5%80%BC%3C/text%3E%3C/svg%3E">
 <!--build:zh-styles-->
-<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=6afec88523" fetchpriority="high">
+<link rel="stylesheet" href="/zh/zh-app.bundle.css?v=842de7b222" fetchpriority="high">
 <!--/build:zh-styles-->
 <script id="zh-prepaint-init">try{var d=document.documentElement;d.classList.add('js-enhanced');var raw=localStorage.getItem('fund_estimate_holdings_v1');if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length>0)d.classList.add('zh-has-holdings');}if(/\/zh\/fund\/\d{6}\.html$/.test(location.pathname)||/[?&]code=\d{6}(?:&|$)/.test(location.search))d.classList.add('zh-fund-route');}catch(e){}</script>
 <style>#app[v-cloak] .fund-profile { visibility: visible; } .fund-profile-meta { font-size: 13px; line-height: 1.65; margin-top: 8px; opacity: .9; } .fund-profile-faq { margin-top: 10px; font-size: 13px; line-height: 1.65; opacity: .88; } .fund-profile-faq summary { cursor: pointer; font-weight: 600; } .fund-profile-faq p { margin: 6px 0 0; }</style>
@@ -343,9 +343,9 @@
 
         <!-- Benchmark ticker: 大盘基准对照 -->
         <div class="index-bar" aria-label="大盘基准对照">
-            <div class="index-chip portfolio" v-if="insights.count > 0">
+            <div class="index-chip portfolio" v-if="holdings.length > 0">
                 <span class="ix-name">{{ summary.isWatchlistOnly ? '我的自选' : '我的组合' }}</span>
-                <span class="ix-chg" :class="profitClass(summary.displayDailyReturn)">{{ formatSignedPercent(summary.displayDailyReturn) }}</span>
+                <span class="ix-chg" :class="insights.count > 0 ? profitClass(summary.displayDailyReturn) : ''">{{ insights.count > 0 ? formatSignedPercent(summary.displayDailyReturn) : '--' }}</span>
             </div>
             <div class="index-chip" v-for="ix in indexQuotes" :key="ix.secid" :data-ix-name="ix.name">
                 <span class="ix-name">{{ ix.name }}</span>
@@ -542,28 +542,11 @@
 
         <div class="workspace-grid">
             <main class="right-panel">
-                <section class="calm-entry-banner alert" id="calm-room" v-if="calmBanner.active" v-show="activeWorkspaceTab === 'portfolio'" aria-label="回撤静坐室入口">
-                    <div class="calm-banner-copy">
-                        <span class="calm-banner-icon" aria-hidden="true">
-                            <svg class="ui-icon ui-icon-18" viewBox="0 0 24 24"><path d="M12 4c2.2 2.8 3.2 5.4 3.2 8 0 2.5-1.4 4.5-3.2 5.5-1.8-1-3.2-3-3.2-5.5 0-2.6 1-5.2 3.2-8Z"/><path d="M8.8 14.5C6.2 14.2 4 12.6 3 10c2.6-.2 4.8.8 6.2 2.4"/><path d="M15.2 14.5c2.6-.3 4.8-1.9 5.8-4.5-2.6-.2-4.8.8-6.2 2.4"/><path d="M5 19h14"/></svg>
-                        </span>
-                        <div class="calm-banner-text">
-                            <strong>{{ calmBannerShortReason }} · 先别急着割肉，进静坐室坐满 60 秒再决定</strong>
-                            <small>静室代号「{{ zenProfile.alias }}」<template v-if="meditationOtherLiveCount > 0"> · {{ meditationOtherLiveCount }} 位在线</template></small>
-                        </div>
-                    </div>
-                    <div class="calm-banner-actions">
-                        <a class="btn btn-primary" :href="calmRoomUrl(calmBanner.focusCode, calmBanner.dropPct)" style="text-decoration:none">进入 3D 静坐室</a>
-                    </div>
-                </section>
                 <!-- Summary Card (104px 四列三行锁基线 + 今日/对账页签 + 静态曲线格) -->
                 <section class="summary-card-shell" v-if="holdings.length > 0" v-show="activeWorkspaceTab === 'portfolio'" aria-label="资产概览">
-                    <div class="coverage-warning-banner" v-if="summaryMode === 'today' && !isPortfolioCoverageComplete">
-                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
-                        <span>估值覆盖 {{ summary.valuedCount }} / {{ holdings.length }} 只 · 其余持仓同步中，总资产与集中度待补齐后展示</span>
-                    </div>
                     <div class="summary-body-wrap">
                         <div class="summary-corner-bar">
+                            <span class="coverage-sync-pill" v-if="summaryMode === 'today' && !isPortfolioCoverageComplete" title="估值覆盖中 · 其余持仓同步完成后更新总资产与集中度">同步 {{ summary.valuedCount }}/{{ holdings.length }}</span>
                             <div class="summary-mode-tabs" role="tablist" aria-label="资产概览视图">
                                 <button type="button" class="summary-mode-btn" :class="{ active: summaryMode === 'today' }" :aria-selected="summaryMode === 'today'" @click="summaryMode = 'today'">今日</button>
                                 <button type="button" class="summary-mode-btn" :class="{ active: summaryMode === 'reconcile' }" :aria-selected="summaryMode === 'reconcile'" @click="summaryMode = 'reconcile'">对账</button>
@@ -613,16 +596,6 @@
                             <div class="label">总投入</div>
                             <div class="value">{{ formatMoney(summary.totalCost) }}</div>
                             <div class="sub">{{ summary.isWatchlistOnly ? '0 金额关注模式' : '当前持仓成本' }}</div>
-                        </div>
-                    </div>
-                    <div class="yesterday-recap-strip" id="yesterday-recap-strip" v-if="showYesterdayRecapStrip">
-                        <div class="yesterday-recap-copy">
-                            <span class="yesterday-recap-tag">昨日对账</span>
-                            <span>{{ eveningReveal.previousDay.date }} 已配对 <b>{{ eveningReveal.previousDay.pairedCount }}/{{ eveningReveal.totalCount }} 只</b><template v-if="eveningReveal.previousDay.avgAbsDeviation !== null"> · 平均估值偏差 <b>{{ eveningReveal.previousDay.avgAbsDeviation.toFixed(2) }}%</b></template></span>
-                        </div>
-                        <div class="yesterday-recap-actions">
-                            <button type="button" class="btn-link-subtle" @click="openYesterdayRecap">查看昨日明细 →</button>
-                            <button type="button" class="yesterday-recap-close" @click="dismissYesterdayRecap" aria-label="今日隐藏昨日对账提示">×</button>
                         </div>
                     </div>
                     </template>
@@ -743,11 +716,11 @@
                                 <small>收益、净值与成本一览</small>
                             </div>
                             <span class="count">{{ filteredMetrics.length }}</span>
+                            <span class="sync-note" v-if="summary.missingCount > 0">{{ summary.missingCount }} 只待估值</span>
+                            <span class="sync-note stale" v-if="staleCount > 0">{{ staleCount }} 只旧数据</span>
                         </div>
 
                         <div class="table-header-actions">
-                            <span class="sync-note" v-if="summary.missingCount > 0">{{ summary.missingCount }} 只待估值</span>
-                            <span class="sync-note stale" v-if="staleCount > 0">{{ staleCount }} 只旧数据</span>
                             <div class="density-switch" role="group" aria-label="表格行高密度">
                                 <button type="button" class="density-btn" :class="{ active: tableDensity === 'compact' }" :aria-pressed="tableDensity === 'compact'" @click="setTableDensity('compact')">紧凑</button>
                                 <button type="button" class="density-btn" :class="{ active: tableDensity === 'comfortable' }" :aria-pressed="tableDensity === 'comfortable'" @click="setTableDensity('comfortable')">舒适</button>
@@ -805,23 +778,27 @@
                         </div>
                     </div>
 
-                    <!-- 卡头行 2：四等分归因统计格 -->
-                    <div class="insight-ribbon" v-if="insights.count > 0">
+                    <!-- 卡头行 2：四等分归因统计格（常驻四槽锁高，避免异步行情逐格插入引发 CLS） -->
+                    <div class="insight-ribbon">
                         <div class="insight-cell" title="今日基金涨跌数量">
                             <span class="ins-label">今日涨跌</span>
-                            <span class="ins-val"><b class="gain">{{ insights.gainers }}</b> 涨 · <b class="loss">{{ insights.losers }}</b> 跌</span>
+                            <span class="ins-val" v-if="insights.count > 0"><b class="gain">{{ insights.gainers }}</b> 涨 · <b class="loss">{{ insights.losers }}</b> 跌</span>
+                            <span class="ins-val ins-placeholder" v-else>同步中</span>
                         </div>
-                        <div class="insight-cell" v-if="insights.best" :title="(insights.isWatchlistOnly ? '今日领涨：' : '今日贡献最大：') + insights.best.name">
+                        <div class="insight-cell" :title="insights.best ? ((insights.isWatchlistOnly ? '今日领涨：' : '今日贡献最大：') + insights.best.name) : ''">
                             <span class="ins-label">{{ insights.isWatchlistOnly ? '今日领涨' : '贡献最大' }}</span>
-                            <span class="ins-val"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.best.name).length > 10 }" :title="insights.best.name">{{ shortFundName(insights.best.name) }}</span> <b :class="profitClass(insights.isWatchlistOnly ? insights.best.estChangePercent : insights.best.dailyProfit)">{{ insights.isWatchlistOnly ? formatSignedPercent(insights.best.estChangePercent) : formatSignedMoney(insights.best.dailyProfit) }}</b></span>
+                            <span class="ins-val" v-if="insights.best"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.best.name).length > 10 }" :title="insights.best.name">{{ shortFundName(insights.best.name) }}</span> <b :class="profitClass(insights.isWatchlistOnly ? insights.best.estChangePercent : insights.best.dailyProfit)">{{ insights.isWatchlistOnly ? formatSignedPercent(insights.best.estChangePercent) : formatSignedMoney(insights.best.dailyProfit) }}</b></span>
+                            <span class="ins-val ins-placeholder" v-else>--</span>
                         </div>
-                        <div class="insight-cell" v-if="insights.worst" :title="(insights.isWatchlistOnly ? '今日领跌：' : '今日拖累最大：') + insights.worst.name">
+                        <div class="insight-cell" :title="insights.worst ? ((insights.isWatchlistOnly ? '今日领跌：' : '今日拖累最大：') + insights.worst.name) : ''">
                             <span class="ins-label">{{ insights.isWatchlistOnly ? '今日领跌' : '拖累最大' }}</span>
-                            <span class="ins-val"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.worst.name).length > 10 }" :title="insights.worst.name">{{ shortFundName(insights.worst.name) }}</span> <b :class="profitClass(insights.isWatchlistOnly ? insights.worst.estChangePercent : insights.worst.dailyProfit)">{{ insights.isWatchlistOnly ? formatSignedPercent(insights.worst.estChangePercent) : formatSignedMoney(insights.worst.dailyProfit) }}</b></span>
+                            <span class="ins-val" v-if="insights.worst"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.worst.name).length > 10 }" :title="insights.worst.name">{{ shortFundName(insights.worst.name) }}</span> <b :class="profitClass(insights.isWatchlistOnly ? insights.worst.estChangePercent : insights.worst.dailyProfit)">{{ insights.isWatchlistOnly ? formatSignedPercent(insights.worst.estChangePercent) : formatSignedMoney(insights.worst.dailyProfit) }}</b></span>
+                            <span class="ins-val ins-placeholder" v-else>--</span>
                         </div>
-                        <div class="insight-cell" v-if="insights.top && isPortfolioCoverageComplete" :title="'头号持仓：' + insights.top.name">
+                        <div class="insight-cell" :title="insights.top && isPortfolioCoverageComplete ? ('头号持仓：' + insights.top.name) : ''">
                             <span class="ins-label">头号持仓</span>
-                            <span class="ins-val"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.top.name).length > 10 }" :title="insights.top.name">{{ shortFundName(insights.top.name) }}</span> <b>{{ insights.topWeight.toFixed(1) }}%</b></span>
+                            <span class="ins-val" v-if="insights.top && isPortfolioCoverageComplete"><span class="ins-name" :class="{ 'is-long': shortFundName(insights.top.name).length > 10 }" :title="insights.top.name">{{ shortFundName(insights.top.name) }}</span> <b>{{ insights.topWeight.toFixed(1) }}%</b></span>
+                            <span class="ins-val ins-placeholder" v-else>--</span>
                         </div>
                     </div>
 
@@ -951,6 +928,16 @@
                         </div>
                     </div>
                     </div>
+                    <div class="yesterday-recap-strip" id="yesterday-recap-strip" v-if="showYesterdayRecapStrip">
+                        <div class="yesterday-recap-copy">
+                            <span class="yesterday-recap-tag">昨日对账</span>
+                            <span>{{ eveningReveal.previousDay.date }} 已配对 <b>{{ eveningReveal.previousDay.pairedCount }}/{{ eveningReveal.totalCount }} 只</b><template v-if="eveningReveal.previousDay.avgAbsDeviation !== null"> · 平均估值偏差 <b>{{ eveningReveal.previousDay.avgAbsDeviation.toFixed(2) }}%</b></template></span>
+                        </div>
+                        <div class="yesterday-recap-actions">
+                            <button type="button" class="btn-link-subtle" @click="openYesterdayRecap">查看昨日明细 →</button>
+                            <button type="button" class="yesterday-recap-close" @click="dismissYesterdayRecap" aria-label="今日隐藏昨日对账提示">×</button>
+                        </div>
+                    </div>
                     <div class="retention-nudge-bar" id="retention-nudge-bar" v-if="activeRetentionNudge">
                         <template v-if="activeRetentionNudge === 'backup'">
                             <div class="retention-nudge-copy">
@@ -974,6 +961,21 @@
                         </template>
                     </div>
                     </template>
+                </section>
+
+                <section class="calm-entry-banner alert" id="calm-room" v-if="calmBanner.active" v-show="activeWorkspaceTab === 'portfolio'" aria-label="回撤静坐室入口">
+                    <div class="calm-banner-copy">
+                        <span class="calm-banner-icon" aria-hidden="true">
+                            <svg class="ui-icon ui-icon-18" viewBox="0 0 24 24"><path d="M12 4c2.2 2.8 3.2 5.4 3.2 8 0 2.5-1.4 4.5-3.2 5.5-1.8-1-3.2-3-3.2-5.5 0-2.6 1-5.2 3.2-8Z"/><path d="M8.8 14.5C6.2 14.2 4 12.6 3 10c2.6-.2 4.8.8 6.2 2.4"/><path d="M15.2 14.5c2.6-.3 4.8-1.9 5.8-4.5-2.6-.2-4.8.8-6.2 2.4"/><path d="M5 19h14"/></svg>
+                        </span>
+                        <div class="calm-banner-text">
+                            <strong>{{ calmBannerShortReason }} · 先别急着割肉，进静坐室坐满 60 秒再决定</strong>
+                            <small>静室代号「{{ zenProfile.alias }}」<template v-if="meditationOtherLiveCount > 0"> · {{ meditationOtherLiveCount }} 位在线</template></small>
+                        </div>
+                    </div>
+                    <div class="calm-banner-actions">
+                        <a class="btn btn-primary" :href="calmRoomUrl(calmBanner.focusCode, calmBanner.dropPct)" style="text-decoration:none">进入 3D 静坐室</a>
+                    </div>
                 </section>
 
                 <!-- 收益月历（默认紧凑单行，零 CLS，点击展开月度红绿账本） -->

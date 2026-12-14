@@ -72,6 +72,10 @@
   --shadow-elevated: 0 20px 48px rgba(20, 40, 30, 0.16);
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   background: var(--paper) !important;
@@ -316,12 +320,16 @@ table.holdings-table td {
 .header-portfolio-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  min-width: 176px;
+  box-sizing: border-box;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--paper) !important;
   border: 1px solid var(--line) !important;
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-2);
   white-space: nowrap;
 }
@@ -348,8 +356,8 @@ table.holdings-table td {
   display: inline-flex !important;
   align-items: center;
   justify-content: flex-end;
-  width: auto !important;
-  min-width: 112px;
+  width: 124px !important;
+  min-width: 124px;
   min-height: 24px;
   padding: 0 4px !important;
   background: transparent !important;
@@ -830,6 +838,15 @@ html.zh-has-holdings .tool-hero .tool-hero-fund-search .search-btn-action {
 .index-chip.portfolio {
   padding-right: 12px !important;
   border-right: 1px solid var(--line) !important;
+  min-width: 112px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 801px) {
+  .index-chip[data-ix-name] {
+    min-width: 164px;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .index-chip.portfolio .ix-name {
@@ -1095,8 +1112,21 @@ button.btn {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   height: 22px;
+}
+
+.coverage-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font: 600 11px var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
 }
 
 .summary-mode-tabs {
@@ -1692,6 +1722,12 @@ button.btn {
   justify-content: flex-end;
   gap: 6px;
   min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.insight-cell .ins-val.ins-placeholder {
+  color: var(--ink-2) !important;
+  font-weight: 500 !important;
 }
 
 .insight-cell .ins-name {
@@ -1772,6 +1808,17 @@ button.btn {
 .holdings-panel table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
+}
+
+@media (min-width: 801px) {
+  .holdings-panel thead th:nth-child(1) { width: 31%; }
+  .holdings-panel thead th:nth-child(2) { width: 11%; }
+  .holdings-panel thead th:nth-child(3) { width: 13%; }
+  .holdings-panel thead th:nth-child(4) { width: 12%; }
+  .holdings-panel thead th:nth-child(5) { width: 11%; }
+  .holdings-panel thead th:nth-child(6) { width: 10%; }
+  .holdings-panel thead th:nth-child(7) { width: 12%; }
 }
 
 .holdings-panel thead th {
@@ -2529,6 +2576,8 @@ html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
   }
 
   .header-portfolio-pill {
+    width: 156px;
+    min-width: 156px;
     max-width: 170px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3276,11 +3325,12 @@ html:not(.zh-has-holdings) .tool-hero:not(.is-compact) .hero-search-dock {
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-top: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  margin-top: 0;
+  padding: 9px 16px;
+  border-radius: 0;
   background: var(--paper);
-  border: 1px solid rgba(201, 162, 39, 0.42);
+  border: none;
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
   font: 500 12px var(--cjk);
   color: var(--ink);
 }

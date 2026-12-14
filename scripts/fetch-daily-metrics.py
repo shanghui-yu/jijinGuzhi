@@ -707,6 +707,72 @@ for rel_err in ["/var/log/nginx/error.log", "/var/log/nginx/error.log.1"]:
         err_out[os.path.basename(rel_err)] = {"total": cnt, "top": dict(kinds.most_common(10))}
 res["error_logs"] = err_out
 
+# 6. Product event funnel (/var/lib/jijinGuzhi/meditation/events/events-*.jsonl) + push log
+try:
+    ev_allowed = ("fund_search", "holding_add", "penetration_run", "reconcile_view", "push_subscribe", "share_click")
+    ev_files = sorted(glob.glob("/var/lib/jijinGuzhi/meditation/events/events-*.jsonl"))[-14:]
+    ev_totals = {k: 0 for k in ev_allowed}
+    ev_daily = []
+    ev_real = 0
+    ev_demo = 0
+    for ef in ev_files:
+        dstr = os.path.basename(ef).replace("events-", "").replace(".jsonl", "")
+        dc = {k: 0 for k in ev_allowed}
+        d_real = 0
+        d_demo = 0
+        d_codes = Counter()
+        with open(ef, "r", encoding="utf-8", errors="replace") as f:
+            for raw in f:
+                raw = raw.strip()
+                if not raw:
+                    continue
+                try:
+                    rec = json.loads(raw)
+                except Exception:
+                    continue
+                ev = rec.get("event")
+                if ev not in dc:
+                    continue
+                dc[ev] += 1
+                ev_totals[ev] += 1
+                if rec.get("isDemo"):
+                    d_demo += 1
+                    ev_demo += 1
+                else:
+                    d_real += 1
+                    ev_real += 1
+                code = str(rec.get("code") or "")
+                if code:
+                    d_codes[code] += 1
+        ev_daily.append({
+            "date": dstr,
+            "total": d_real + d_demo,
+            "real": d_real,
+            "demo": d_demo,
+            "events": dc,
+            "top_codes": dict(d_codes.most_common(5)),
+        })
+    push_last = None
+    if os.path.exists("/var/log/jijin-push.log"):
+        with open("/var/log/jijin-push.log", "r", encoding="utf-8", errors="replace") as f:
+            plines = [l.strip() for l in f if l.strip()]
+        if plines:
+            try:
+                push_last = json.loads(plines[-1])
+            except Exception:
+                push_last = {"raw": plines[-1][:120]}
+    res["product_events"] = {
+        "days": len(ev_daily),
+        "total": ev_real + ev_demo,
+        "real": ev_real,
+        "demo": ev_demo,
+        "totals": ev_totals,
+        "daily": ev_daily,
+        "push_last": push_last,
+    }
+except Exception as e:
+    res["product_events_error"] = str(e)
+
 print(json.dumps(res, ensure_ascii=False))
 """
 
@@ -910,6 +976,26 @@ def render_markdown(data: dict[str, Any]) -> str:
                 lines.append(f"  - Bingbot 路径：`{info['bingbot_non444']}`")
         errs = origin.get("error_logs") or {}
         lines.append(f"- **Nginx error.log**：`{errs}`")
+        pe = origin.get("product_events") or {}
+        if pe:
+            lines.append("")
+            lines.append("## 4. 产品核心埋点（`/api/event` 近 14 天）")
+            t = pe.get("totals") or {}
+            lines.append(
+                f"- **累计（{pe.get('days', 0)} 个有数日）**：总计 **{pe.get('total', 0)}**（真实 `{pe.get('real', 0)}` / 示例 `{pe.get('demo', 0)}`）· "
+                f"`search:{t.get('fund_search', 0)} / add:{t.get('holding_add', 0)} / penet:{t.get('penetration_run', 0)} / "
+                f"recon:{t.get('reconcile_view', 0)} / push:{t.get('push_subscribe', 0)} / share:{t.get('share_click', 0)}`"
+            )
+            daily_ev = pe.get("daily") or []
+            if daily_ev:
+                seq = " · ".join(
+                    f"`{d['date'][5:]}` {d['total']}(s{d['events']['fund_search']}/a{d['events']['holding_add']}/r{d['events']['reconcile_view']}/sh{d['events']['share_click']})"
+                    for d in daily_ev[-7:]
+                )
+                lines.append(f"- **近 7 个有数日明细**：{seq}")
+            pl = pe.get("push_last")
+            if isinstance(pl, dict):
+                lines.append(f"- **最新 Web Push 调度**：`eligible={pl.get('eligible', 0)} / sent={pl.get('sent', 0)} / skipped={pl.get('skipped')}`")
 
     return "\n".join(lines) + "\n"
 
