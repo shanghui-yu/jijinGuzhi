@@ -650,14 +650,14 @@ def build_summary(fund: dict) -> str:
     linked_etf = fund.get("linkedETF")
     top_holdings = fund.get("topHoldings") or []
     change_part = f"，日涨跌 {nav_change}" if nav_change else ""
-    lead = f"{name}（{code}）最新单位净值 {nav} 元（{nav_date}{change_part}）。免费免登录查今日盘中实时估值，"
+    lead = f"{name}（{code}）最新净值 {nav} 元（{nav_date}{change_part}）。免登录查盘中参考估值，"
     if linked_etf:
-        detail = f"主要跟踪{linked_etf}，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。"
+        detail = f"跟踪{linked_etf}，支持历史净值与偏差复盘，仅供参考。"
     elif len(top_holdings) >= 3:
         names = "、".join(item["name"] for item in top_holdings[:3])
-        detail = f"重仓涵盖{names}等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。"
+        detail = f"重仓{names}等，支持重仓穿透与偏差复盘，仅供参考。"
     else:
-        detail = "支持前十大重仓股涨跌贡献拆解、历史净值走势与晚间官方净值偏差复盘。"
+        detail = "支持前十大重仓穿透与晚间净值偏差复盘，仅供参考。"
     return lead + detail
 
 
@@ -905,7 +905,7 @@ def render_fund_profile(home_html: str, fund: dict, site_url: str = SITE_URL, sn
     top_holdings = fund.get("topHoldings") or []
     url = f"{site_url}/zh/fund/{code}.html"
 
-    title = f"{code} {escape_html(name)} 盘中实时估值与最新净值（免登录）| 持仓视界"
+    title = f"{code} {escape_html(name)} 最新净值与盘中估值（免登录）| 持仓视界"
     description = escape_html(summary)
     nav_change_html = f"（日涨跌 {escape_html(nav_change)}）" if nav_change else ""
     has_sig_holdings = bool(top_holdings) and (not linked_etf or (top_holdings[0].get("weight") or 0) >= 1)
@@ -938,7 +938,7 @@ def render_fund_profile(home_html: str, fund: dict, site_url: str = SITE_URL, sn
                 "@type": "WebPage",
                 "@id": f"{url}#webpage",
                 "url": url,
-                "name": f"{code} {name} 盘中实时估值与最新净值",
+                "name": f"{code} {name} 最新净值与盘中估值",
                 "description": summary,
                 "inLanguage": "zh-CN",
                 "dateModified": nav_date,

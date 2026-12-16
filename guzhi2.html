@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-title" content="持仓视界"/>
 <link rel="manifest" href="/zh/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/assets/pwa-icon-192.png"/>
-<title id="page-title">基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界</title>
-<meta name="description" content="免费免登录、无广告的场外基金实时估值与净值查询工具：支持全市场任意 6 位基金代码实时盘中估值、60 只热门基金涨跌榜、前十大重仓股穿透重叠度、15:00 收盘定格与晚间官方净值偏差复盘，持仓仅存本机浏览器。">
+<title id="page-title">基金实时估值与净值查询（免登录）- 重仓穿透与持仓对账 | 持仓视界</title>
+<meta name="description" content="免费免登录查场外基金盘中参考估值与最新净值：支持任意 6 位代码、截图本地导入持仓、前十大重仓穿透及晚间官方净值偏差对账，数据仅存本机，仅供参考。">
 <meta name="keywords" content="基金实时估值查询,基金估值,基金实时估值,基金盘中估值查询,基金估值实时查询,场外净值查询,场外基金筛选,多基金重仓股穿透,净值偏差复盘">
 <link rel="canonical" href="https://113688.xyz/zh/">
-<meta property="og:title" content="基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界">
-<meta property="og:description" content="免费免登录、无广告的场外基金实时估值与净值查询工具：支持全市场任意 6 位基金代码实时盘中估值、60 只热门基金涨跌榜、前十大重仓股穿透重叠度与晚间官方净值偏差复盘。">
+<meta property="og:title" content="基金实时估值与净值查询（免登录）- 重仓穿透与持仓对账 | 持仓视界">
+<meta property="og:description" content="免费免登录查场外基金盘中参考估值与最新净值：支持任意 6 位代码、截图本地导入持仓、前十大重仓穿透及晚间官方净值偏差对账，数据仅存本机，仅供参考。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://113688.xyz/zh/">
 <meta property="og:site_name" content="持仓视界">
@@ -23,8 +23,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="持仓视界 - 基金盘中实时估值查询、场外基金筛选与重仓穿透对比工具">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界">
-<meta name="twitter:description" content="免费免登录、无广告的场外基金实时估值与净值查询工具：支持全市场任意 6 位基金代码实时盘中估值、60 只热门基金涨跌榜、重仓穿透与晚间净值偏差复盘。">
+<meta name="twitter:title" content="基金实时估值与净值查询（免登录）- 重仓穿透与持仓对账 | 持仓视界">
+<meta name="twitter:description" content="免费免登录查场外基金盘中参考估值与最新净值：支持任意 6 位代码、截图本地导入持仓、前十大重仓穿透及晚间官方净值偏差对账，数据仅存本机，仅供参考。">
 <meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
 <!--build:zh-jsonld-->
 <script type="application/ld+json">
@@ -34,13 +34,13 @@
     {
       "@type": "WebApplication",
       "@id": "https://113688.xyz/zh/#app",
-      "name": "持仓视界 · 基金盘中实时估值查询与筛选工具",
+      "name": "持仓视界 · 基金估值、重仓穿透与持仓对账工具",
       "url": "https://113688.xyz/zh/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "inLanguage": "zh-CN",
       "isAccessibleForFree": true,
-      "description": "免费免登录、无广告的场外基金实时估值与净值查询工具：支持全市场任意 6 位基金代码实时盘中估值、60 只热门基金涨跌榜、前十大重仓股穿透重叠度、15:00 收盘定格与晚间官方净值偏差复盘，持仓仅存本机浏览器。",
+      "description": "免费免登录查场外基金盘中参考估值与最新净值：支持任意 6 位代码、截图本地导入持仓、前十大重仓穿透及晚间官方净值偏差对账，数据仅存本机，仅供参考。",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -164,7 +164,7 @@
                 <span>批量粘贴代码</span>
             </button>
             <button type="button" class="hero-secondary-cta" @click="openCreateForm">+ 录入我的持仓</button>
-            <span class="hero-demo-note">支付宝/天天基金截图本机识别不上传 · 或 1 键体验示例组合秒看穿透与对账</span>
+            <span class="hero-demo-note">持仓截图本机识别不上传 · 或 1 键体验示例组合秒看穿透与对账</span>
         </div>
         <details class="hot-chips-drawer">
             <summary>常用 60 只热门基金直达 ▾</summary>
@@ -366,12 +366,13 @@
             <a href="/tools/file-converter.html" class="footer-text-btn">在线文件转换</a>
             <a href="/method.html" class="footer-text-btn">估值偏差计算方法</a>
             <a href="/privacy.html" class="footer-text-btn">隐私政策</a>
-            <a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a>
+            <a href="/about.html#disclaimer" class="footer-text-btn">免责声明</a>
+            <a href="/about.html#contact" class="footer-text-btn">联系我们</a>
             <a href="/sitemap.xml" target="_blank" class="footer-text-btn">网站地图 (Sitemap)</a>
             <a href="/en/" class="footer-text-btn" lang="en" hreflang="en">English</a>
         </div>
         <div class="footer-legal-copy">
-            <span>© 2026 持仓视界 · 基金实时估值与偏差复盘系统 (113688.xyz) · 数据源自公开市场 · 投资有风险，入市需谨慎</span>
+            <span>© 2026 持仓视界 (113688.xyz) · 基于公开市场数据的个人持仓记录与参考估算工具 · 非官方净值，仅供参考，不构成投资建议</span>
         </div>
     </footer>
 </div>
@@ -1656,7 +1657,7 @@
                 <div>
                     <span class="modal-kicker">LOCAL OCR IMPORT · ZERO UPLOAD</span>
                     <h2 id="ocr-modal-title">截图 / 批量代码导入持仓（本机处理）</h2>
-                    <p>支持支付宝/天天基金持仓截图识别，或直接粘贴多个 6 位基金代码一键建自选，核对后导入。</p>
+                    <p>支持常见基金平台持仓截图识别，或直接粘贴多个 6 位基金代码一键建自选，核对后导入。</p>
                 </div>
                 <button type="button" class="modal-close" aria-label="关闭截图导入" @click="closeOcrImport">×</button>
             </div>
@@ -1668,7 +1669,7 @@
                 <div class="detail-tabs" role="group" aria-label="导入方式">
                     <button type="button" :class="{active: ocrInputTab === 'screenshot'}" :aria-pressed="ocrInputTab === 'screenshot'" @click="ocrInputTab = 'screenshot'" style="display:inline-flex;align-items:center;gap:6px">
                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6 10 4h4l1.5 2"/></svg>
-                        <span>截图识别（支付宝/天天基金）</span>
+                        <span>截图识别（持仓页面截图）</span>
                     </button>
                     <button type="button" :class="{active: ocrInputTab === 'text'}" :aria-pressed="ocrInputTab === 'text'" @click="ocrInputTab = 'text'" style="display:inline-flex;align-items:center;gap:6px">
                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg>
@@ -1709,7 +1710,7 @@
                 <div v-if="ocrRows.length">
                     <div class="ocr-mode-bar">
                         <div class="ocr-mode-radios">
-                            <label><input type="radio" value="value" v-model="ocrAmountMode"> 金额按「当前持有市值」反推投入（支付宝/天天基金默认）</label>
+                            <label><input type="radio" value="value" v-model="ocrAmountMode"> 金额按「当前持有市值」反推投入（常见基金平台默认）</label>
                             <label><input type="radio" value="cost" v-model="ocrAmountMode"> 金额按「总投入成本」录入</label>
                         </div>
                         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -1994,7 +1995,7 @@
 
 <!--build:zh-scripts-->
 <script src="/assets/vendor/vue-3.4.21.global.prod.js" defer></script>
-<script src="/zh/zh-app.bundle.js?v=da429181e5" defer></script>
+<script src="/zh/zh-app.bundle.js?v=af289a2ddb" defer></script>
 <!--/build:zh-scripts-->
 </body>
 </html>

@@ -43,15 +43,15 @@ function inferCategory(name, linkedETF, topHoldings) {
 
 function buildSummary({ code, name, navDate, nav, navChange, linkedETF, topHoldings }) {
   const changePart = navChange ? `，日涨跌 ${navChange}` : '';
-  const lead = `${name}（${code}）最新单位净值 ${nav} 元（${navDate}${changePart}）。免费免登录查今日盘中实时估值，`;
+  const lead = `${name}（${code}）最新净值 ${nav} 元（${navDate}${changePart}）。免登录查盘中参考估值，`;
   let detail;
   if (linkedETF) {
-    detail = `主要跟踪${linkedETF}，提供目标ETF联动走势、历史净值与晚间官方净值偏差复盘。`;
+    detail = `跟踪${linkedETF}，支持历史净值与偏差复盘，仅供参考。`;
   } else if (topHoldings.length >= 3) {
     const names = topHoldings.slice(0, 3).map(item => item.name).join('、');
-    detail = `重仓涵盖${names}等，支持前十大重仓股穿透拆解、历史净值与晚间偏差复盘。`;
+    detail = `重仓${names}等，支持重仓穿透与偏差复盘，仅供参考。`;
   } else {
-    detail = '支持前十大重仓股涨跌贡献拆解、历史净值走势与晚间官方净值偏差复盘。';
+    detail = '支持前十大重仓穿透与晚间净值偏差复盘，仅供参考。';
   }
   return lead + detail;
 }

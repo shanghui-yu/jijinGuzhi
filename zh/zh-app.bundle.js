@@ -4941,7 +4941,7 @@ const SYNC_LAST_CODE_KEY = 'jijin_last_sync_code_v1';
 const RETENTION_BOOKMARK_DISMISSED_KEY = 'jijin_bookmark_hint_dismissed_v1';
 const RETENTION_BACKUP_DONE_KEY = 'jijin_backup_done_at_v1';
 const RETENTION_BACKUP_DISMISSED_KEY = 'jijin_backup_hint_dismissed_v1';
-const DEFAULT_ZH_DOC_TITLE = '基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界';
+const DEFAULT_ZH_DOC_TITLE = '基金实时估值与净值查询（免登录）- 重仓穿透与持仓对账 | 持仓视界';
 
 // ===== P1-3 纯前端端到端加密（Web Crypto AES-128-GCM）与零依赖 QR SVG =====
 function syncBytesToB64Url(bytes) {
@@ -8081,7 +8081,7 @@ createApp({
             const canonical = document.querySelector('link[rel="canonical"]');
             if (canonical) canonical.setAttribute('href', `https://113688.xyz${relPath}`);
             const fundLabel = name ? `${code} ${name}` : `${code} 基金`;
-            document.title = `${fundLabel} 盘中实时估值与最新净值（免登录）| 持仓视界`;
+            document.title = `${fundLabel} 最新净值与盘中估值（免登录）| 持仓视界`;
             const descEl = document.querySelector('meta[name="description"]');
             if (descEl) {
                 descEl.setAttribute('content', `${fundLabel} 最新正式净值、历史净值走势与盘中估值查询，免费免登录支持前十大重仓股贡献穿透与估值偏差复盘。盘中估值仅供参考，以基金公司公布净值为准。`);
@@ -8092,10 +8092,10 @@ createApp({
         function restoreDefaultSeo() {
             const canonical = document.querySelector('link[rel="canonical"]');
             if (canonical) canonical.setAttribute('href', 'https://113688.xyz/zh/');
-            document.title = '基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界';
+            document.title = '基金实时估值与净值查询（免登录）- 重仓穿透与持仓对账 | 持仓视界';
             const descEl = document.querySelector('meta[name="description"]');
             if (descEl) {
-                descEl.setAttribute('content', '免费免登录、无广告的场外基金实时估值与净值查询工具：支持全市场任意 6 位基金代码实时盘中估值、60 只热门基金涨跌榜、前十大重仓股穿透重叠度、15:00 收盘定格与晚间官方净值偏差复盘，持仓仅存本机浏览器。');
+                descEl.setAttribute('content', '免费免登录查场外基金盘中参考估值与最新净值：支持任意 6 位代码、截图本地导入持仓、前十大重仓穿透及晚间官方净值偏差对账，数据仅存本机，仅供参考。');
             }
         }
 

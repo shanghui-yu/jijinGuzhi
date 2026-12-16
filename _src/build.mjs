@@ -190,13 +190,14 @@ export async function buildInMemory({ drafts = false, warn = console.warn } = {}
       const categoryOf = a => calculators.find(c => new URL(a.tool.href, site.url).pathname === `/en/tools/${c.file}`)?.category || '';
       const counts = {};
       for (const a of published) counts[categoryOf(a)] = (counts[categoryOf(a)] || 0) + 1;
-      outputs.set(file, addSocialHead(learnIndexShell.replace('{{feedLink}}', () => renderFeedLink(site)).replace('{{header}}', () => marker('header', renderHeader(site, calculators, page))).replace('{{footer}}', () => marker('footer', renderFooter(site, file))).replace('{{filters}}', () => renderLearnFilters(site, counts, published.length)).replace('{{cards}}', () => published.map(a => renderArticleCard(a, false, categoryOf(a))).join('\n        ')), site, page));
+      outputs.set(file, addSocialHead(learnIndexShell.replace('{{feedLink}}', () => renderFeedLink(site)).replace(/<link rel="icon" href="[^"]*">/, `<link rel="icon" href="${site.favicon}">`).replace('{{header}}', () => marker('header', renderHeader(site, calculators, page))).replace('{{footer}}', () => marker('footer', renderFooter(site, file))).replace('{{filters}}', () => renderLearnFilters(site, counts, published.length)).replace('{{cards}}', () => published.map(a => renderArticleCard(a, false, categoryOf(a))).join('\n        ')), site, page));
       continue;
     }
     let html = await read(file);
     // Read hreflang from the hand-written head; fall back to the page-type rule.
     const zh = html.match(/<link\b[^>]*hreflang="zh-CN"[^>]*href="([^"]+)"/)?.[1];
     const chinese = zh ? new URL(zh, site.url).pathname : (page.zhSwitch || null);
+    html = html.replace(/<link rel="icon" href="[^"]*">/, `<link rel="icon" href="${site.favicon}">`);
     html = replaceRegion(html, 'header', renderHeader(site, calculators, { file, zh: chinese }));
     html = replaceRegion(html, 'footer', renderFooter(site, file));
     const c = calculators.find(c => file === `en/tools/${c.file}`);
@@ -209,6 +210,9 @@ export async function buildInMemory({ drafts = false, warn = console.warn } = {}
     if (file === 'en/index.html' || file === 'en/tools/index.html') html = replaceRegion(html, 'calculator-groups', renderCalculatorGroups(site, calculators, file === 'en/index.html'));
     if (file === 'en/index.html') {
       html = replaceRegion(html, 'latest-articles', '\n        ' + published.slice(0, 6).map(a => renderArticleCard(a, true)).join('\n            ') + '\n    ');
+      if (html.includes('<!--build:en-home-jsonld-->')) {
+        html = replaceRegion(html, 'en-home-jsonld', renderEnHomeJsonLd(site));
+      }
       if (html.includes('<!--build:en-home-styles-->')) {
         html = replaceRegion(html, 'en-home-styles', `<link rel="stylesheet" href="/en/home.bundle.css?v=${enHomeCssHash}" fetchpriority="high">`);
       }
@@ -294,6 +298,35 @@ function serializeJsonLd(data) {
   return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/<\//g, '<\\/')}\n</script>`;
 }
 
+function renderEnHomeJsonLd(site) {
+  const url = `${site.url}/en/`;
+  return serializeJsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${url}#website`,
+        name: site.name,
+        url,
+        inLanguage: 'en',
+        description: '19 free finance calculators for retirement, FIRE, loans, and investing. Run every calculation locally in your browser with shown formulas and no sign-up.',
+        publisher: { '@id': `${url}#organization` }
+      },
+      {
+        '@type': 'Organization',
+        '@id': `${url}#organization`,
+        name: site.name,
+        url,
+        founder: {
+          '@type': 'Person',
+          name: site.author.name,
+          url: `${site.url}${site.author.url}`
+        }
+      }
+    ]
+  });
+}
+
 function renderZhHomeJsonLd(site) {
   const url = `${site.url}/zh/`;
   return serializeJsonLd({
@@ -302,13 +335,13 @@ function renderZhHomeJsonLd(site) {
       {
         '@type': 'WebApplication',
         '@id': `${url}#app`,
-        name: '持仓视界 · 基金盘中实时估值查询与筛选工具',
+        name: '持仓视界 · 基金估值、重仓穿透与持仓对账工具',
         url,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'All',
         inLanguage: 'zh-CN',
         isAccessibleForFree: true,
-        description: '免费免登录、无广告的场外基金实时估值与净值查询工具：支持全市场任意 6 位基金代码实时盘中估值、60 只热门基金涨跌榜、前十大重仓股穿透重叠度、15:00 收盘定格与晚间官方净值偏差复盘，持仓仅存本机浏览器。',
+        description: '免费免登录查场外基金盘中参考估值与最新净值：支持任意 6 位代码、截图本地导入持仓、前十大重仓穿透及晚间官方净值偏差对账，数据仅存本机，仅供参考。',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' }
       },
       {
@@ -504,7 +537,7 @@ function renderFundSsrSnapshot(fund, snapshotFund = null, allFunds = []) {
 
 function renderFundProfile(home, fund, url, site, snapshotFund = null, allFunds = [fund]) {
   const { code, name, category, summary, navDate, nav, navChange, navSource, holdingsDate, linkedETF, topHoldings = [] } = fund;
-  const title = `${code} ${escapeHtml(name)} 盘中实时估值与最新净值（免登录）| 持仓视界`;
+  const title = `${code} ${escapeHtml(name)} 最新净值与盘中估值（免登录）| 持仓视界`;
   const description = escapeHtml(summary);
   const navChangeHtml = navChange ? `（日涨跌 ${escapeHtml(navChange)}）` : '';
   const hasSignificantHoldings = topHoldings.length > 0 && (!linkedETF || (topHoldings[0].weight ?? 0) >= 1);
@@ -527,7 +560,7 @@ function renderFundProfile(home, fund, url, site, snapshotFund = null, allFunds 
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
         url,
-        name: `${code} ${name} 盘中实时估值与最新净值`,
+        name: `${code} ${name} 最新净值与盘中估值`,
         description: summary,
         inLanguage: 'zh-CN',
         dateModified: navDate

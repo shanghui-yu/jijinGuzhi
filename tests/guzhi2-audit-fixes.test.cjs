@@ -437,8 +437,8 @@ test('P0-P2 性能与 SEO 回归：favicon、Nginx 缓存/重定向、CLS 锁高
     assert.ok(snapFetchIdx > 0 && syncTimeIdx > snapFetchIdx, 'snapshot 预取应在 onMounted 的 await syncServerTime() 之前并行启动');
 
     const fund161725 = fs.readFileSync(path.join(root, 'zh/fund/161725.html'), 'utf8');
-    assert.match(fund161725, /<title id="page-title">161725 招商中证白酒指数\(LOF\)A 盘中实时估值与最新净值（免登录）\| 持仓视界<\/title>/);
-    assert.match(fund161725, /免费免登录查今日盘中实时估值/);
+    assert.match(fund161725, /<title id="page-title">161725 招商中证白酒指数\(LOF\)A 最新净值与盘中估值（免登录）\| 持仓视界<\/title>/);
+    assert.match(fund161725, /免登录查盘中参考估值/);
 
     const sitemapZhXml = fs.readFileSync(path.join(root, 'sitemap-zh.xml'), 'utf8');
     const fundProfiles = JSON.parse(fs.readFileSync(path.join(root, '_src/data/fund-profiles.json'), 'utf8'));

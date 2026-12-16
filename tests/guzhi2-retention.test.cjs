@@ -195,11 +195,11 @@ test('动态浏览器标签页标题 formatLiveTabTitle：盘中/自选/官方�
     assert.equal(fmt({ hasHoldings: true, isDetailOpen: true, isCoverageComplete: true, dailyReturn: 1.24 }), null);
     assert.equal(
         fmt({ hasHoldings: false, isDetailOpen: false, isCoverageComplete: false, dailyReturn: null }),
-        '基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界'
+        '基金实时估值与净值查询（免登录）- 重仓穿透与持仓对账 | 持仓视界'
     );
     assert.equal(
         fmt({ hasHoldings: true, isDemo: true, isDetailOpen: false, isCoverageComplete: true, dailyReturn: 1.24 }),
-        '基金实时估值查询（免费免登录）- 盘中估值、重仓穿透与净值对账 | 持仓视界'
+        '基金实时估值与净值查询（免登录）- 重仓穿透与持仓对账 | 持仓视界'
     );
     assert.equal(
         fmt({ hasHoldings: true, isDemo: false, isDetailOpen: false, isWatchlistOnly: false, isCoverageComplete: true, dailyReturn: 1.24, isOfficialAll: false }),

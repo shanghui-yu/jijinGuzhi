@@ -14,7 +14,7 @@ export function renderHeader(site, calculators, { file, zh }) {
   const chinese = zh || (file.startsWith('en/tools/') ? '/tools/' : learn ? '/learn/' : '/zh/');
   const back = learn ? (file === 'en/learn/index.html' ? ['/en/tools/', 'Calculators ↗'] : ['/en/learn/', 'All articles ↗']) : ['/en/tools/', 'All calculators ↗'];
   return `<header class="app-header">
-    <a class="app-title" href="/en/" aria-label="${escapeHtml(site.name)} home"><span class="brand-mark">值</span><span class="title-copy"><strong>${escapeHtml(site.name)}</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <a class="app-title" href="/en/" aria-label="${escapeHtml(site.name)} home"><span class="brand-mark">HV</span><span class="title-copy"><strong>${escapeHtml(site.name)}</strong><small>FREE FINANCE CALCULATORS</small></span></a>
     <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact${file.startsWith('en/tools/') ? ' active' : ''}"${file.startsWith('en/tools/') ? ' aria-current="true"' : ''} href="/en/tools/">Calculators</a>${groups}<a${learn ? ' class="active" aria-current="page"' : ''} href="/en/learn/">Learn</a><a${file === 'en/about.html' ? ' class="active" aria-current="page"' : ''} href="/en/about.html">About</a></nav>
     <nav class="lang-switch" aria-label="Language / 语言"><a href="${escapeHtml(chinese)}" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
     <a class="back-to-tools" href="${back[0]}">${back[1]}</a>
