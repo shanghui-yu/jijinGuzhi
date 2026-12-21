@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
 <title>基金定投收益计算器 · 每周/每月定投复利测算 - 持仓视界</title>
-<meta name="description" content="免费基金定投计算器：输入每期定投金额、定投频率、预期年化收益率和定投年限，计算期末资产、累计投入与收益，并查看逐年增长曲线。本地计算，无需注册。">
+<meta name="description" content="免费基金定投收益计算器：输入每期定投金额、每周/每两周/每月频率、预期年化收益率和定投年限，测算期末资产、累计投入与总收益，附逐年增长曲线。本地计算免注册。">
 <link rel="canonical" href="https://113688.xyz/tools/dca.html">
 <link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/dca.html">
 <link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/dca.html">
@@ -13,6 +13,22 @@
 <link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
 <link rel="stylesheet" href="/guide.css?v=20261004-4">
 <link rel="stylesheet" href="/tools/tools.css?v=20261004-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="基金定投收益计算器 · 每周/每月定投复利测算">
+<meta property="og:description" content="免费基金定投收益计算器：输入每期定投金额、每周/每两周/每月频率、预期年化收益率和定投年限，测算期末资产、累计投入与总收益，附逐年增长曲线。本地计算免注册。">
+<meta property="og:url" content="https://113688.xyz/tools/dca.html">
+<meta property="og:site_name" content="持仓视界">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="基金定投收益计算器 · 每周/每月定投复利测算">
+<meta name="twitter:description" content="免费基金定投收益计算器：输入每期定投金额、每周/每两周/每月频率、预期年化收益率和定投年限，测算期末资产、累计投入与总收益，附逐年增长曲线。本地计算免注册。">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/tools/dca.html#app","name":"基金定投收益计算器","url":"https://113688.xyz/tools/dca.html","description":"免费基金定投收益计算器：输入每期定投金额、定投频率、预期年化收益率和定投年限，测算期末资产、累计投入、累计收益与逐年增长曲线。","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"持仓视界","url":"https://113688.xyz/zh/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://113688.xyz/zh/"},{"@type":"ListItem","position":2,"name":"理财工具","item":"https://113688.xyz/tools/"},{"@type":"ListItem","position":3,"name":"基金定投收益计算器","item":"https://113688.xyz/tools/dca.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/tools/dca.html#faq","mainEntity":[{"@type":"Question","name":"预期年化收益率应该填多少？","acceptedAnswer":{"@type":"Answer","text":"计算器只做数学推演。可以分别填入保守、中性、乐观三个数值对比结果，不要把任何一个值当成确定收益。基金过往业绩不代表未来表现。"}},{"@type":"Question","name":"每周定投和每月定投差别大吗？","acceptedAnswer":{"@type":"Answer","text":"在相同年化收益率和相同年度投入总额下，两者的期末资产差别很小。频率更高的定投能把买入时点分散得更细，但对长期结果的影响有限。"}},{"@type":"Question","name":"这里算出的收益率和年化收益率是一回事吗？","acceptedAnswer":{"@type":"Answer","text":"不是。这里的收益率是累计收益除以累计投入。由于每笔钱投入的时间不同，它不能直接当作年化收益率。持有期年化可以用「收益率计算器」换算。"}},{"@type":"Question","name":"计算包含申购费和管理费吗？","acceptedAnswer":{"@type":"Answer","text":"不包含。实际定投还有申购费、管理费和托管费等，这些费用会降低实际收益，可以把年化收益率适当调低来近似考虑。"}}]}]}
+</script>
 </head><body class="guide-page tool-page">
 <a class="skip-link" href="#calc">跳至计算器</a>
 <header class="app-header">
@@ -87,6 +103,15 @@
         <details><summary>计算包含申购费和管理费吗？</summary><p>不包含。实际定投还有申购费、管理费和托管费等，这些费用会降低实际收益，可以把年化收益率适当调低来近似考虑。</p></details>
     </section>
 
+    <section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">延伸阅读</h2><p>配套的定投频率、基金费用与复利说明。</p></div></div>
+        <ul>
+            <li><a href="/learn/dca-frequency.html">基金定投选每周、每两周还是每月？用数据算一算</a></li>
+            <li><a href="/learn/fund-fees.html">场外基金的费用怎么算：申购费、赎回费、管理费与 A/C 份额</a></li>
+            <li><a href="/learn/compound-72.html">复利与 72 法则：资产翻倍需要多久</a></li>
+        </ul>
+    </section>
+
     <nav class="related-tools" aria-label="其他理财工具">
         <a href="/tools/dca.html" aria-current="page"><strong>定投收益计算器</strong><small>每期投入的复利增长</small></a>
         <a href="/tools/compound.html"><strong>复利计算器</strong><small>本金与每年追加的增长</small></a>
@@ -96,7 +121,7 @@
 </main>
 
 <footer class="site-footer-bar">
-    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#disclaimer" class="footer-text-btn">免责声明</a><a href="/about.html#contact" class="footer-text-btn">联系我们</a></div>
     <p class="footer-legal-copy">计算结果仅供参考，不构成投资建议。</p>
 </footer>
 <script src="/tools/tool-kit.js?v=20261004-1"></script>

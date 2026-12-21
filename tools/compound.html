@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
-<title>复利计算器 · 本金与每年追加投资增长测算 - 持仓视界</title>
-<meta name="description" content="免费复利计算器：输入初始本金、每年追加金额、年化收益率、复利频率和年限，计算最终资产与复利收益，查看逐年增长曲线。本地计算，无需注册。">
+<title>复利计算器 · 本金与每年追加投资复利增长测算 - 持仓视界</title>
+<meta name="description" content="免费在线复利计算器：输入初始本金、每年追加金额、年化收益率、按年/季/月/日复利频率与年限，测算最终资产、复利收益、72法则翻倍年数与逐年曲线。本地计算免注册。">
 <link rel="canonical" href="https://113688.xyz/tools/compound.html">
 <link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/compound.html">
 <link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/compound.html">
@@ -13,6 +13,22 @@
 <link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
 <link rel="stylesheet" href="/guide.css?v=20261004-4">
 <link rel="stylesheet" href="/tools/tools.css?v=20261004-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="复利计算器 · 本金与每年追加投资复利增长测算">
+<meta property="og:description" content="免费在线复利计算器：输入初始本金、每年追加金额、年化收益率、按年/季/月/日复利频率与年限，测算最终资产、复利收益、72法则翻倍年数与逐年曲线。本地计算免注册。">
+<meta property="og:url" content="https://113688.xyz/tools/compound.html">
+<meta property="og:site_name" content="持仓视界">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="复利计算器 · 本金与每年追加投资复利增长测算">
+<meta name="twitter:description" content="免费在线复利计算器：输入初始本金、每年追加金额、年化收益率、按年/季/月/日复利频率与年限，测算最终资产、复利收益、72法则翻倍年数与逐年曲线。本地计算免注册。">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/tools/compound.html#app","name":"复利计算器","url":"https://113688.xyz/tools/compound.html","description":"免费在线复利计算器：输入初始本金、每年追加金额、年化收益率、复利频率与年限，测算最终资产、复利收益与资产翻倍所需年数。","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"持仓视界","url":"https://113688.xyz/zh/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://113688.xyz/zh/"},{"@type":"ListItem","position":2,"name":"理财工具","item":"https://113688.xyz/tools/"},{"@type":"ListItem","position":3,"name":"复利计算器","item":"https://113688.xyz/tools/compound.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/tools/compound.html#faq","mainEntity":[{"@type":"Question","name":"72 法则是什么？","acceptedAnswer":{"@type":"Answer","text":"72 法则是估算翻倍时间的经验方法：翻倍年数约等于 72 ÷ 年化收益率（以百分数计）。它是近似值，本页同时给出按公式 ln2 ÷ ln(1 + i) 精确计算的翻倍年数，两者会有小幅差异。"}},{"@type":"Question","name":"复利频率影响有多大？","acceptedAnswer":{"@type":"Answer","text":"在名义年利率相同的情况下，复利次数越多，实际年化越高，但提升幅度会逐渐变小，从每月到每日的差别通常远小于从每年到每月的差别。可以在表单中切换频率，直接对比结果。"}},{"@type":"Question","name":"通胀如何考虑？","acceptedAnswer":{"@type":"Answer","text":"本页结果是名义金额，未扣除通胀。可以用「实际收益率 ≈ 名义收益率 − 通胀率」做近似：把年化收益率填成扣除通胀后的数值，得到的结果更接近按当前购买力衡量的资产。"}},{"@type":"Question","name":"结果代表真实收益吗？","acceptedAnswer":{"@type":"Answer","text":"不代表。计算器只做数学推演，假设收益率在整个期间保持不变，并且不含税费、手续费和波动。真实投资的收益会随时间起伏，过往表现不代表未来。"}}]}]}
+</script>
 </head><body class="guide-page tool-page">
 <a class="skip-link" href="#calc">跳至计算器</a>
 <header class="app-header">
@@ -90,6 +106,15 @@
         <details><summary>结果代表真实收益吗？</summary><p>不代表。计算器只做数学推演，假设收益率在整个期间保持不变，并且不含税费、手续费和波动。真实投资的收益会随时间起伏，过往表现不代表未来。</p></details>
     </section>
 
+    <section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">延伸阅读</h2><p>配套的复利、通胀与年化基础说明。</p></div></div>
+        <ul>
+            <li><a href="/learn/compound-72.html">复利与 72 法则：资产翻倍需要多久</a></li>
+            <li><a href="/learn/real-return.html">名义收益和实际收益：怎么把通胀算进去</a></li>
+            <li><a href="/learn/annualized-return.html">复利年化和单利年化：同一笔收益为什么能算出两个年化</a></li>
+        </ul>
+    </section>
+
     <nav class="related-tools" aria-label="其他理财工具">
         <a href="/tools/dca.html"><strong>定投收益计算器</strong><small>每期投入的复利增长</small></a>
         <a href="/tools/compound.html" aria-current="page"><strong>复利计算器</strong><small>本金与每年追加的增长</small></a>
@@ -99,7 +124,7 @@
 </main>
 
 <footer class="site-footer-bar">
-    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#disclaimer" class="footer-text-btn">免责声明</a><a href="/about.html#contact" class="footer-text-btn">联系我们</a></div>
     <p class="footer-legal-copy">计算结果仅供参考，不构成投资建议。</p>
 </footer>
 <script src="/tools/tool-kit.js?v=20261004-1"></script>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
-<title>房贷计算器 · 等额本息与等额本金月供对比 - 持仓视界</title>
-<meta name="description" content="免费房贷计算器：输入贷款金额、年限和年利率，对比等额本息与等额本金的月供、总利息和逐年剩余本金。本地计算，无需注册。">
+<title>房贷计算器 · 等额本息与等额本金月供利息对比 - 持仓视界</title>
+<meta name="description" content="免费在线房贷计算器：输入贷款金额、年限和年利率，一键对比等额本息与等额本金的首月月供、总利息差额、还款总额及逐年剩余本金明细，支持公积金组合贷拆分测算。">
 <link rel="canonical" href="https://113688.xyz/tools/mortgage.html">
 <link rel="alternate" hreflang="zh-CN" href="https://113688.xyz/tools/mortgage.html">
 <link rel="alternate" hreflang="en" href="https://113688.xyz/en/tools/mortgage.html">
@@ -13,6 +13,22 @@
 <link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
 <link rel="stylesheet" href="/guide.css?v=20261004-4">
 <link rel="stylesheet" href="/tools/tools.css?v=20261004-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="房贷计算器 · 等额本息与等额本金月供利息对比">
+<meta property="og:description" content="免费在线房贷计算器：输入贷款金额、年限和年利率，一键对比等额本息与等额本金的首月月供、总利息差额、还款总额及逐年剩余本金明细，支持公积金组合贷拆分测算。">
+<meta property="og:url" content="https://113688.xyz/tools/mortgage.html">
+<meta property="og:site_name" content="持仓视界">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="房贷计算器 · 等额本息与等额本金月供利息对比">
+<meta name="twitter:description" content="免费在线房贷计算器：输入贷款金额、年限和年利率，一键对比等额本息与等额本金的首月月供、总利息差额、还款总额及逐年剩余本金明细，支持公积金组合贷拆分测算。">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://113688.xyz/tools/mortgage.html#app","name":"房贷计算器","url":"https://113688.xyz/tools/mortgage.html","description":"免费在线房贷计算器：输入贷款金额、年限和年利率，对比等额本息与等额本金的月供、总利息、还款总额与逐年剩余本金明细。","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"持仓视界","url":"https://113688.xyz/zh/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://113688.xyz/zh/"},{"@type":"ListItem","position":2,"name":"理财工具","item":"https://113688.xyz/tools/"},{"@type":"ListItem","position":3,"name":"房贷计算器","item":"https://113688.xyz/tools/mortgage.html"}]},{"@type":"FAQPage","@id":"https://113688.xyz/tools/mortgage.html#faq","mainEntity":[{"@type":"Question","name":"等额本息和等额本金怎么选？","acceptedAnswer":{"@type":"Answer","text":"等额本息每月还款额固定，便于安排收支；等额本金前期每月还款更多，之后逐月递减，前期压力较大，但因为本金下降更快，总利息更少。可以按自己收入的稳定程度和前期可承受的月供来选择。"}},{"@type":"Question","name":"公积金组合贷怎么算？","acceptedAnswer":{"@type":"Answer","text":"把商业贷款和公积金贷款视为两笔独立的贷款，按各自的金额、年限和利率分别计算，再把每月还款额与总利息相加即可。"}},{"@type":"Question","name":"可以计算提前还款吗？","acceptedAnswer":{"@type":"Answer","text":"本工具不含提前还款。可以近似处理：把提前还款后的剩余本金作为新的贷款金额，填入新的剩余年限和利率重新计算。"}},{"@type":"Question","name":"为什么结果和银行的还款计划有几分钱差异？","acceptedAnswer":{"@type":"Answer","text":"银行在每期金额的舍入方式、尾期调整和计息天数处理上可能与本工具不同，因此逐期金额或总额可能相差几分钱。实际还款以银行出具的还款计划为准。"}}]}]}
+</script>
 </head><body class="guide-page tool-page">
 <a class="skip-link" href="#calc">跳至计算器</a>
 <header class="app-header">
@@ -91,6 +107,15 @@
         <details><summary>为什么结果和银行的还款计划有几分钱差异？</summary><p>银行在每期金额的舍入方式、尾期调整和计息天数处理上可能与本工具不同，因此逐期金额或总额可能相差几分钱。实际还款以银行出具的还款计划为准。</p></details>
     </section>
 
+    <section class="guide-section" aria-labelledby="guides-title">
+        <div class="section-head"><span class="section-no">→</span><div><h2 id="guides-title">延伸阅读</h2><p>配套的房贷还款方式与实际利率对比说明。</p></div></div>
+        <ul>
+            <li><a href="/learn/mortgage-methods.html">等额本息还是等额本金：月供、总利息与适合人群</a></li>
+            <li><a href="/learn/real-return.html">名义收益和实际收益：怎么把通胀算进去</a></li>
+            <li><a href="/learn/compound-72.html">复利与 72 法则：资产翻倍需要多久</a></li>
+        </ul>
+    </section>
+
     <nav class="related-tools" aria-label="其他理财工具">
         <a href="/tools/dca.html"><strong>定投收益计算器</strong><small>每期投入的复利增长</small></a>
         <a href="/tools/compound.html"><strong>复利计算器</strong><small>本金与每年追加的增长</small></a>
@@ -100,7 +125,7 @@
 </main>
 
 <footer class="site-footer-bar">
-    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#contact" class="footer-text-btn">免责声明与联系我们</a></div>
+    <div class="footer-links-group"><a href="/about.html" class="footer-text-btn">关于本站</a><a href="/method.html" class="footer-text-btn">使用指南</a><a href="/privacy.html" class="footer-text-btn">隐私政策</a><a href="/about.html#disclaimer" class="footer-text-btn">免责声明</a><a href="/about.html#contact" class="footer-text-btn">联系我们</a></div>
     <p class="footer-legal-copy">计算结果仅供参考，不构成投资建议。</p>
 </footer>
 <script src="/tools/tool-kit.js?v=20261004-1"></script>
