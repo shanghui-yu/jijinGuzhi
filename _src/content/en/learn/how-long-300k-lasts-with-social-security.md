@@ -19,7 +19,7 @@ cta:
 note: "Educational math under stated assumptions, not a forecast. Taxes, fees, Medicare costs, health insurance before 65, spousal/survivor benefits, pensions, and other income are excluded. Not investment advice."
 relatedCalculators: ["money-last.html", "retirement.html"]
 relatedArticles: ["how-long-500k-lasts", "how-much-to-retire-at-60"]
-guideFor: []
+guideFor: ["money-last.html"]
 draft: false
 format: "html"
 ---

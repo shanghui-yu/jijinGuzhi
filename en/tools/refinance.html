@@ -56,6 +56,12 @@
 </section>
 
 <main class="guide-main">
+    <section class="guide-section" aria-labelledby="quick-answer-title">
+        <h2 id="quick-answer-title">Quick answer: when does refinancing a mortgage break even?</h2>
+        <p>Refinancing a <strong>$300,000</strong> loan at <strong>7.0%</strong> (27 years remaining, $2,063.44/mo) into a new 30-year loan at <strong>6.0%</strong> with <strong>$6,000</strong> in upfront closing costs cuts the monthly payment by <strong>$264.79</strong>. Simple break-even is <strong>23 months</strong>, true break-even (counting remaining principal) is <strong>25 months</strong>, and lifetime net savings are <strong>$15,042</strong>. Resetting to 30 years at only 6.5% lowers the payment by $167.24 but costs <strong>$20,077 more</strong> over the full loan life.</p>
+        <p><a href="?balance=300000&amp;currentRate=7&amp;years=27&amp;newRate=6&amp;newTerm=30&amp;closingCosts=6000&amp;rollIn=false#calc" rel="nofollow">Try this 7.0% to 6.0% refinance</a> or compare new rates and terms in the <a href="#refi-table-title">break-even table below</a>.</p>
+    </section>
+
     <section class="tool-shell">
         <form class="tool-form" id="calc" aria-label="Refinance Calculator inputs">
             <h2>Refinance inputs</h2>
@@ -108,8 +114,23 @@
         <ul><li>Both loans have fixed rates, equal scheduled monthly payments, and monthly compounding. Interest accrues before each payment.</li><li>Taxes, private mortgage insurance (PMI), escrow, prepayments, and costs beyond the entered closing costs are excluded.</li><li>Years remaining are converted to months and rounded to the nearest month. Calculations retain full precision; displayed amounts are rounded to cents. A balance smaller than $0.0000001 in absolute value is treated as zero.</li><li>Payment savings to date count payments only. Net advantage also counts the difference in remaining balances and subtracts upfront cash. Lifetime totals cover both loans through the later payoff month.</li><li>An adjustable-rate mortgage (ARM)’s later rate changes are not modeled. For an ARM, compare only the fixed period; results after that period continue to assume the entered rate.</li></ul>
     </section>
 
+    <section class="guide-section" aria-labelledby="refi-table-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="refi-table-title">Refinance break-even comparison on a $300,000 loan</h2><p>Current loan: 7.0% APR, 27 years remaining ($2,063.44/mo), $6,000 closing costs paid upfront.</p></div></div>
+        <div class="table-wrap" role="region" aria-label="Refinance break-even and lifetime savings across new rates and loan terms" tabindex="0"><table aria-describedby="refi-table-assumptions">
+            <thead><tr><th scope="col">New rate &amp; term</th><th scope="col">New payment</th><th scope="col">Monthly savings</th><th scope="col">Simple break-even</th><th scope="col">True break-even</th><th scope="col">Lifetime net savings</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">6.5% · 30 years</th><td>$1,896.20</td><td>+$167.24</td><td>36 months</td><td>53 months</td><td>−$20,077</td></tr>
+                <tr><th scope="row">6.0% · 30 years</th><td>$1,798.65</td><td>+$264.79</td><td>23 months</td><td>25 months</td><td>+$15,042</td></tr>
+                <tr><th scope="row">5.5% · 30 years</th><td>$1,703.37</td><td>+$360.08</td><td>17 months</td><td>17 months</td><td>+$49,344</td></tr>
+                <tr><th scope="row">6.0% · 20 years</th><td>$2,149.29</td><td>−$85.85</td><td>Never</td><td>23 months</td><td>+$146,726</td></tr>
+                <tr><th scope="row">5.5% · 15 years</th><td>$2,451.25</td><td>−$387.81</td><td>Never</td><td>16 months</td><td>+$221,331</td></tr>
+            </tbody>
+        </table></div>
+        <p id="refi-table-assumptions">Calculated with the same fixed-rate monthly amortization model as the calculator above, paying $6,000 closing costs upfront. True break-even counts both cumulative payment differences and remaining principal balance; shortening the term to 20 or 15 years raises the monthly payment yet reaches true break-even within two years because principal falls faster. Taxes, PMI, and escrow are excluded.</p>
+    </section>
+
     <section class="guide-section faq" aria-labelledby="faq-title">
-        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>What the comparison includes and how to read the results.</p></div></div>
+        <div class="section-head"><span class="section-no">03</span><div><h2 id="faq-title">FAQ</h2><p>What the comparison includes and how to read the results.</p></div></div>
         <details><summary>What does the break-even point mean?</summary><p>The headline is the first modeled month when cumulative payment savings plus the difference in remaining loan balances covers upfront closing costs. At that point, net advantage reaches zero or becomes positive. It is the first crossing, so net advantage can turn negative again later; the chart shows the full timeline. “Never” means no crossing occurs within the longer of the two loan terms.</p></details>
         <details><summary>Why are simple and true break-even different?</summary><p>Simple break-even divides upfront closing costs by the scheduled monthly payment reduction and rounds up to a whole month. True break-even also counts remaining debt. Resetting a loan to a new 30-year term can reduce the payment while leaving more principal unpaid at the same date, delaying true break-even. The <a href="/en/tools/mortgage.html">Mortgage Calculator</a> shows how rate and term affect payments and balances.</p></details>
         <details><summary>What changes when closing costs are added to the loan?</summary><p>Paying upfront leaves the new principal equal to the current balance and subtracts closing costs as cash paid at the start. Adding costs to the loan increases the new principal by that amount and sets upfront cash to zero. Those costs are repaid through the new loan and accrue interest at its entered rate. “No upfront cost” describes the simple break-even calculation; it does not mean the refinance has no cost.</p></details>

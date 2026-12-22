@@ -55,6 +55,12 @@
 </section>
 
 <main class="guide-main">
+    <section class="guide-section" aria-labelledby="quick-answer-title">
+        <h2 id="quick-answer-title">Quick answer: debt snowball vs. avalanche on $18,400 of debt</h2>
+        <p>With the four preloaded debts totaling <strong>$18,400</strong> ($540 in monthly minimums) plus <strong>$250 extra a month</strong> ($790 total budget), <strong>debt avalanche</strong> clears all balances in <strong>28 months</strong> with <strong>$3,473.56</strong> in interest, while <strong>debt snowball</strong> finishes in <strong>29 months</strong> with <strong>$3,768.01</strong> in interest—a <strong>$294.45</strong> difference. Snowball closes the first debt ($900 medical bill) in <strong>month 3</strong> versus <strong>month 18</strong> under avalanche. Paying minimums only with no rollover takes <strong>58 months</strong> and <strong>$7,667.58</strong> in interest.</p>
+        <p>Scroll down to compare <a href="#debt-table-title">how extra monthly payments change both methods</a>, or edit your own balances directly in the calculator below.</p>
+    </section>
+
     <section class="tool-shell">
         <form class="tool-form" id="calc" aria-label="Debt Snowball vs Avalanche Calculator inputs">
             <div class="debt-form-head"><h2>Your debts</h2><span id="debt-count" aria-live="polite">4 of 8</span></div>
@@ -104,8 +110,22 @@
         <ul><li>APR and minimum dollar payments stay fixed. Interest compounds monthly before payments. There are no new charges, fees, or missed payments; real lenders may use daily interest.</li><li>Avalanche and snowball must have a budget greater than total first-month interest. Paid-off minimums and unused portions of minimum payments go to the next open target.</li><li>The minimum-only plan pays each debt’s own fixed minimum. If that minimum is at or below its monthly interest, that debt never pays off under these assumptions.</li><li>Calculations retain full precision; displayed amounts are rounded to cents. “100+ years” means debt remains after 1,200 months; the reported interest covers only those modeled months.</li><li>The payoff lists show actual closing months, which can differ from the target order when a debt closes through minimum payments. Yearly details include any partial final year.</li></ul>
     </section>
 
+    <section class="guide-section" aria-labelledby="debt-table-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="debt-table-title">Snowball vs. avalanche by extra monthly payment</h2><p>Modeled on the 4 default debts ($18,400 total; 24.9%, 19.9%, 11.5%, and 0% APR; $540 combined minimums).</p></div></div>
+        <div class="table-wrap" role="region" aria-label="Debt snowball versus avalanche payoff time and total interest by extra monthly payment" tabindex="0"><table aria-describedby="debt-table-assumptions">
+            <thead><tr><th scope="col">Extra / mo (total budget)</th><th scope="col">Avalanche payoff &amp; interest</th><th scope="col">Snowball payoff &amp; interest</th><th scope="col">Interest saved (avalanche)</th><th scope="col">First debt closed (Aval / Snow)</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">$0 ($540/mo rollover)</th><td>47 mo · $6,945.61</td><td>48 mo · $7,012.03</td><td>$66.42</td><td>Month 18 / Month 18</td></tr>
+                <tr><th scope="row">$100 ($640/mo)</th><td>37 mo · $4,889.09</td><td>37 mo · $5,199.58</td><td>$310.48</td><td>Month 18 / Month 6</td></tr>
+                <tr><th scope="row">$250 ($790/mo)</th><td>28 mo · $3,473.56</td><td>29 mo · $3,768.01</td><td>$294.45</td><td>Month 18 / Month 3</td></tr>
+                <tr><th scope="row">$500 ($1,040/mo)</th><td>20 mo · $2,384.55</td><td>21 mo · $2,624.06</td><td>$239.51</td><td>Month 11 / Month 2</td></tr>
+            </tbody>
+        </table></div>
+        <p id="debt-table-assumptions">Even with $0 extra, rolling closed minimum payments into the next debt cuts payoff time from 58 months ($7,667.58 interest, minimum-only with no rollover) to 47–48 months. Assumes fixed APRs, fixed minimum payments, monthly compounding, and no new charges or fees.</p>
+    </section>
+
     <section class="guide-section faq" aria-labelledby="faq-title">
-        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>Two payoff orders, with the same stated assumptions.</p></div></div>
+        <div class="section-head"><span class="section-no">03</span><div><h2 id="faq-title">FAQ</h2><p>Two payoff orders, with the same stated assumptions.</p></div></div>
         <details><summary>Which method costs less interest?</summary><p>Under this model, avalanche costs the same or less interest than snowball by directing extra payments to the highest APR first. This comparison assumes the same fixed monthly budget, fixed APRs, and no new charges or fees. It does not establish which method will cost less in every real situation.</p></details>
         <details><summary>Why might someone still choose snowball?</summary><p>Snowball targets the smallest starting balance first and can close a first debt sooner. The payoff lists show whether that happens for your inputs. Someone who values that earlier closing date may prefer its order; this calculator does not measure motivation or predict payment behavior.</p></details>
         <details><summary>What happens if the budget does not cover interest?</summary><p>If the avalanche or snowball budget is equal to or below total first-month interest, the calculator shows an error. Increase a payment to model a declining total balance. In the minimum-only plan, a debt whose payment is at or below its monthly interest never pays off; the plan shows “100+ years” if any debt remains after 1,200 months.</p></details>

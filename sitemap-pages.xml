@@ -26,37 +26,37 @@
   </url>
   <url>
     <loc>https://113688.xyz/tools/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://113688.xyz/tools/dca.html</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://113688.xyz/tools/compound.html</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://113688.xyz/tools/mortgage.html</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://113688.xyz/tools/return.html</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://113688.xyz/tools/file-converter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -506,7 +506,7 @@
   </url>
   <url>
     <loc>https://113688.xyz/en/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -536,13 +536,13 @@
   </url>
   <url>
     <loc>https://113688.xyz/en/tools/debt-snowball-avalanche.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://113688.xyz/en/tools/dca.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -578,7 +578,7 @@
   </url>
   <url>
     <loc>https://113688.xyz/en/tools/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -608,13 +608,13 @@
   </url>
   <url>
     <loc>https://113688.xyz/en/tools/refinance.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://113688.xyz/en/tools/money-last.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -632,7 +632,7 @@
   </url>
   <url>
     <loc>https://113688.xyz/en/tools/return.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -644,7 +644,7 @@
   </url>
   <url>
     <loc>https://113688.xyz/en/learn/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -657,6 +657,12 @@
   <url>
     <loc>https://113688.xyz/en/learn/401k-800k-in-20-years.html</loc>
     <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://113688.xyz/en/learn/annualized-return-vs-average-return.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

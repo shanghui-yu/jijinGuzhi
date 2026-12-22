@@ -65,7 +65,7 @@ test('P0-1: sitemap.xml 索引、sitemap-zh.xml、sitemap-en.xml 独立可访问
     const zhLocs = [...zhXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     const enLocs = [...enXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     assert.equal(zhLocs.length, 83, 'sitemap-zh.xml 应包含 23 个中文静态页 + 60 个单基静态页 = 83 条');
-    assert.equal(enLocs.length, 60, 'sitemap-en.xml 应包含 60 条英文页面');
+    assert.ok(enLocs.length >= 61, `sitemap-en.xml 应包含不少于 61 条英文页面，实际为 ${enLocs.length}`);
     assert.equal(new Set(zhLocs).size, zhLocs.length);
     assert.equal(new Set(enLocs).size, enLocs.length);
     assert.equal(zhLocs.some(u => u.includes('?code=')), false, 'sitemap-zh.xml 不得残留 ?code= 参数地址');

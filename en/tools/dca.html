@@ -58,6 +58,12 @@
 </section>
 
 <main class="guide-main">
+    <section class="guide-section" aria-labelledby="quick-answer-title">
+        <h2 id="quick-answer-title">Quick answer: how much does monthly dollar-cost averaging grow?</h2>
+        <p>Investing <strong>$500 a month</strong> for <strong>20 years</strong> at a constant <strong>7%</strong> effective annual return grows to <strong>$255,203</strong> on <strong>$120,000</strong> of total contributions—a <strong>+$135,203</strong> gain (+112.7% on contributions). At 5% the same schedule ends at $203,729; at 9% it reaches $321,728. Each deposit is modeled at the start of its period with returns reinvested, excluding fees, taxes, and market volatility.</p>
+        <p><a href="?amount=500&amp;freq=12&amp;rate=7&amp;years=20#calc" rel="nofollow">Try the $500/month example</a> or compare monthly amounts and horizons in the <a href="#dca-table-title">reference table below</a>.</p>
+    </section>
+
     <section class="tool-shell">
         <form class="tool-form" id="calc" aria-label="DCA inputs">
             <h2>DCA inputs</h2>
@@ -106,8 +112,22 @@
         </ul>
     </section>
 
+    <section class="guide-section" aria-labelledby="dca-table-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2 id="dca-table-title">Monthly DCA growth table at 7% annual return</h2><p>Ending balances for common monthly contributions over 10, 20, and 30 years.</p></div></div>
+        <div class="table-wrap" role="region" aria-label="Ending balance by monthly contribution and investment period at 7 percent return" tabindex="0"><table aria-describedby="dca-table-assumptions">
+            <thead><tr><th scope="col">Monthly deposit</th><th scope="col">10 years</th><th scope="col">20 years</th><th scope="col">30 years</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">$250 / mo</th><td>$43,005 <small>($30,000 paid)</small></td><td>$127,602 <small>($60,000 paid)</small></td><td>$294,016 <small>($90,000 paid)</small></td></tr>
+                <tr><th scope="row">$500 / mo</th><td>$86,009 <small>($60,000 paid)</small></td><td>$255,203 <small>($120,000 paid)</small></td><td>$588,032 <small>($180,000 paid)</small></td></tr>
+                <tr><th scope="row">$1,000 / mo</th><td>$172,019 <small>($120,000 paid)</small></td><td>$510,406 <small>($240,000 paid)</small></td><td>$1,176,065 <small>($360,000 paid)</small></td></tr>
+                <tr><th scope="row">$1,500 / mo</th><td>$258,028 <small>($180,000 paid)</small></td><td>$765,609 <small>($360,000 paid)</small></td><td>$1,764,097 <small>($540,000 paid)</small></td></tr>
+            </tbody>
+        </table></div>
+        <p id="dca-table-assumptions">Assumes monthly deposits at the start of each month (annuity due) and a constant 7% effective annual return compounded monthly at r = (1.07)^(1/12) − 1. Rounded to the nearest dollar; fees, taxes, inflation, and return volatility are excluded.</p>
+    </section>
+
     <section class="guide-section faq" aria-labelledby="faq-title">
-        <div class="section-head"><span class="section-no">02</span><div><h2 id="faq-title">FAQ</h2><p>A few useful notes about recurring-investment modeling.</p></div></div>
+        <div class="section-head"><span class="section-no">03</span><div><h2 id="faq-title">FAQ</h2><p>A few useful notes about recurring-investment modeling.</p></div></div>
         <details><summary>What annual return should I enter?</summary><p>This calculator is only a scenario model. Try conservative, middle, and optimistic assumptions instead of treating any single return as certain. Past performance does not guarantee future results.</p></details>
         <details><summary>Does this include fees or taxes?</summary><p>No. Brokerage fees, fund expense ratios, taxes, and account rules can reduce real-world results. You can approximate their effect by lowering the assumed annual return.</p></details>
         <details><summary>Is a higher contribution frequency better?</summary><p>If the total amount invested per year is the same, weekly, biweekly, and monthly schedules usually end close to each other over long periods. Higher frequency spreads entry points more finely, but the return assumption and total contribution matter more.</p></details>

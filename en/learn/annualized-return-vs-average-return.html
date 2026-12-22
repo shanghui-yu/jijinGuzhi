@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2">
+<title>Annualized Return (CAGR) vs. Average Return: Formula &amp; Real Examples</title>
+<meta name="description" content="Compare annualized return (CAGR) vs. average return with worked tables. See why volatility drags compound growth and how to annualize any holding period.">
+<link rel="canonical" href="https://113688.xyz/en/learn/annualized-return-vs-average-return.html">
+<link rel="alternate" hreflang="en" href="https://113688.xyz/en/learn/annualized-return-vs-average-return.html">
+<link rel="alternate" type="application/atom+xml" title="Holdings Vista Learn" href="https://113688.xyz/en/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183d30'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-weight='700' font-family='system-ui,sans-serif' fill='%23f5f4d8'%3EHV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts.css?v=20261002-1">
+<link rel="stylesheet" href="/toolsite.css?v=20260930-4">
+<link rel="stylesheet" href="/ui-refresh.css?v=20261004-1">
+<link rel="stylesheet" href="/guide.css?v=20261004-4">
+<link rel="stylesheet" href="/learn/learn.css?v=20261004-6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Annualized Return (CAGR) vs. Average Return: Why Volatility Shrinks Growth","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Person","name":"Xiaohui","url":"https://113688.xyz/en/about.html"},"publisher":{"@type":"Organization","name":"Holdings Vista"},"mainEntityOfPage":"https://113688.xyz/en/learn/annualized-return-vs-average-return.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://113688.xyz/en/learn/annualized-return-vs-average-return.html#faq","mainEntity":[{"@type":"Question","name":"Is annualized return always lower than or equal to average return?","acceptedAnswer":{"@type":"Answer","text":"Yes. By the AM-GM inequality, compound annualized return (geometric mean) is always less than or equal to the arithmetic average of periodic returns. They are equal only when every period has the exact same return."}},{"@type":"Question","name":"How do I calculate annualized return from total return?","acceptedAnswer":{"@type":"Answer","text":"Convert total return to a decimal and compute (1 + total return)^(1 ÷ years) − 1. For a +50% total gain over 5 years, (1 + 0.50)^(1 ÷ 5) − 1 = 0.08447, or 8.45% per year."}},{"@type":"Question","name":"Can an investment have a positive average return and still lose money?","acceptedAnswer":{"@type":"Answer","text":"Yes. In our 5-year wild-swing example (+60%, −40%, +50%, −35%, +5%), the arithmetic average return is +8.00%, yet $10,000 finishes at $9,828.00—a −1.72% total loss and −0.35% CAGR."}},{"@type":"Question","name":"Why does annualizing a 90-day gain produce such a huge percentage?","acceptedAnswer":{"@type":"Answer","text":"Annualization extrapolates a brief gain across a full 365-day year with compounding. A +50% return in 90 days implies (1.50)^(365/90) − 1 = 417.78%, which describes the short-term pace rather than a sustainable annual rate."}}]}
+</script>
+<!--build:social-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Annualized Return (CAGR) vs. Average Return: Formula &amp; Real Examples">
+<meta property="og:description" content="Compare annualized return (CAGR) vs. average return with worked tables. See why volatility drags compound growth and how to annualize any holding period.">
+<meta property="og:url" content="https://113688.xyz/en/learn/annualized-return-vs-average-return.html">
+<meta property="og:site_name" content="Holdings Vista">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-21T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T00:00:00.000Z">
+<meta property="article:author" content="Xiaohui">
+<meta property="og:image" content="https://113688.xyz/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Holdings Vista — Free finance calculators with the math shown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Annualized Return (CAGR) vs. Average Return: Formula &amp; Real Examples">
+<meta name="twitter:description" content="Compare annualized return (CAGR) vs. average return with worked tables. See why volatility drags compound growth and how to annualize any holding period.">
+<meta name="twitter:image" content="https://113688.xyz/assets/og-default.png">
+<meta name="p:domain_verify" content="ea2f5d692b91e4135af0c5d46721b63b">
+<!--/build:social-->
+</head><body class="guide-page learn-page">
+<a class="skip-link" href="#article">Skip to article</a>
+<!--build:header-->
+<header class="app-header">
+    <a class="app-title" href="/en/" aria-label="Holdings Vista home"><span class="brand-mark">HV</span><span class="title-copy"><strong>Holdings Vista</strong><small>FREE FINANCE CALCULATORS</small></span></a>
+    <nav class="header-nav en-nav" aria-label="Main navigation"><a class="nav-compact" href="/en/tools/">Calculators</a><div class="nav-group"><a href="/en/tools/#retirement">Retirement</a><div class="nav-menu"><a href="/en/tools/retirement.html">Retirement Savings</a><a href="/en/tools/money-last.html">How Long Will My Money Last</a><a href="/en/tools/fire.html">FIRE Number</a><a href="/en/tools/coast-fire.html">Coast FIRE</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#loans">Loans &amp; Debt</a><div class="nav-menu"><a href="/en/tools/mortgage.html">Mortgage</a><a href="/en/tools/loan-payoff.html">Loan Payoff (Extra Payments)</a><a href="/en/tools/pay-off-debt-or-invest.html">Pay Off Debt or Invest</a><a href="/en/tools/refinance.html">Refinance</a><a href="/en/tools/credit-card-payoff.html">Credit Card Payoff</a><a href="/en/tools/debt-snowball-avalanche.html">Debt Snowball vs Avalanche</a><a href="/en/tools/home-affordability.html">Home Affordability</a><a href="/en/tools/rent-affordability.html">Rent Affordability</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><div class="nav-group"><a href="/en/tools/#saving">Saving &amp; Investing</a><div class="nav-menu"><a href="/en/tools/dca.html">Dollar-Cost Averaging</a><a href="/en/tools/compound.html">Compound Interest</a><a href="/en/tools/savings-goal.html">Savings Goal</a><a href="/en/tools/emergency-fund.html">Emergency Fund</a><a href="/en/tools/return.html">Return &amp; Break-even</a><a href="/en/tools/inflation.html">Inflation by Year</a><a href="/en/tools/salary-inflation.html">Salary Inflation</a><a class="nav-menu-all" href="/en/tools/">All calculators →</a></div></div><a class="active" aria-current="page" href="/en/learn/">Learn</a><a href="/en/about.html">About</a></nav>
+    <nav class="lang-switch" aria-label="Language / 语言"><a href="/learn/" lang="zh-CN" hreflang="zh-CN">中文</a><span class="is-current" lang="en" aria-current="true">EN</span></nav>
+    <a class="back-to-tools" href="/en/learn/">All articles ↗</a>
+</header>
+<!--/build:header-->
+
+
+<section class="guide-hero" aria-labelledby="article-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="breadcrumb"><a href="/en/tools/">Calculators</a> / <a href="/en/learn/">Learn</a> / Investing</p>
+    <h1 id="article-title">Annualized Return (CAGR) <span>vs. Average Return</span></h1>
+    <div class="article-meta"><span>By <a href="/en/about.html" rel="author">Xiaohui</a></span><span>Updated 2026-12-21</span><span>6 min read</span><span>Related tool: Return Calculator</span></div>
+</section>
+
+<main class="guide-main">
+    <div class="article-layout">
+        <article class="article-body" id="article">
+<p class="article-lead">A portfolio that gains <strong>+50%</strong> in year 1 and loses <strong>−50%</strong> in year 2 has a <strong>0.00%</strong> simple average annual return, yet a <strong>$10,000</strong> investment finishes at <strong>$7,500</strong>—an annualized return (CAGR) of <strong>−13.40%</strong> per year. Whenever yearly returns bounce around, the arithmetic average overstates the pace at which your money actually compounded.</p>
+<h2 id="why-they-differ">Why average return and CAGR disagree</h2>
+<p>Average return adds yearly percentages together and divides by the number of years. It treats each year as if it started from the same dollar base.</p>
+<p>Annualized return—also called <strong>CAGR</strong> (compound annual growth rate)—solves for the single constant yearly rate that turns your starting balance into your ending balance over the same holding period:</p>
+<div class="formula">
+<p>Average return = (r₁ + r₂ + … + rₙ) ÷ n
+CAGR = (Ending value ÷ Starting value)^(1 ÷ years) − 1</p>
+</div>
+<p>Because gains and losses compound on a changing dollar base, a percentage drop after a gain hits a larger balance, while a recovery after a drop starts from a smaller balance. The only time arithmetic average equals CAGR is when every year earns the exact same return.</p>
+<h2 id="two-year-proof">Two-year proof: same 10% average, four different balances</h2>
+<p>Start with <strong>$10,000</strong> for <strong>2 years</strong>. The first three rows below all have the exact same <strong>10.00%</strong> arithmetic average return, while the fourth row averages <strong>0.00%</strong>:</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>Year 1 / Year 2 returns</th>
+<th align="right">Average return</th>
+<th align="right">Annualized return (CAGR)</th>
+<th align="right">Ending balance ($10,000 start)</th>
+<th align="right">Total return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>+10% / +10%</td>
+<td align="right">10.00%</td>
+<td align="right">10.00%</td>
+<td align="right">$12,100.00</td>
+<td align="right">+21.00%</td>
+</tr>
+<tr>
+<td>+30% / −10%</td>
+<td align="right">10.00%</td>
+<td align="right">8.17%</td>
+<td align="right">$11,700.00</td>
+<td align="right">+17.00%</td>
+</tr>
+<tr>
+<td>+50% / −30%</td>
+<td align="right">10.00%</td>
+<td align="right">2.47%</td>
+<td align="right">$10,500.00</td>
+<td align="right">+5.00%</td>
+</tr>
+<tr>
+<td>+50% / −50%</td>
+<td align="right">0.00%</td>
+<td align="right">−13.40%</td>
+<td align="right">$7,500.00</td>
+<td align="right">−25.00%</td>
+</tr>
+</tbody></table>
+</div>
+<p>Notice how rapidly compounding erodes as swings widen. Moving from steady <strong>+10% / +10%</strong> to <strong>+50% / −30%</strong> keeps the stated average pinned at <strong>10.00%</strong>, yet drops actual compound growth from <strong>10.00%</strong> down to <strong>2.47%</strong> and leaves <strong>$1,600</strong> less on a <strong>$10,000</strong> account.</p>
+<div class="callout">
+<p>The order of those two returns does not change the ending balance when no cash is added or withdrawn: <strong>−30%</strong> followed by <strong>+50%</strong> also ends at <strong>$10,500.00</strong> (2.47% CAGR). Return order starts to matter once you add contributions or take withdrawals—see <a href="/en/learn/sequence-of-returns-risk.html">sequence of returns risk</a>.</p>
+</div>
+<h2 id="five-year-volatility">Five-year volatility drag: all four paths average 8%</h2>
+<p>Over longer periods, volatility drag compounds. Every path below invests <strong>$10,000</strong> for <strong>5 years</strong> and shares the exact same <strong>8.00%</strong> arithmetic average return:</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>5-year return path</th>
+<th align="right">Average return</th>
+<th align="right">Annualized return (CAGR)</th>
+<th align="right">Ending balance</th>
+<th align="right">Total return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Steady: +8%, +8%, +8%, +8%, +8%</td>
+<td align="right">8.00%</td>
+<td align="right">8.00%</td>
+<td align="right">$14,693.28</td>
+<td align="right">+46.93%</td>
+</tr>
+<tr>
+<td>Mild swings: +18%, −2%, +12%, +6%, +6%</td>
+<td align="right">8.00%</td>
+<td align="right">7.79%</td>
+<td align="right">$14,552.51</td>
+<td align="right">+45.53%</td>
+</tr>
+<tr>
+<td>Choppy: +35%, −25%, +30%, −15%, +15%</td>
+<td align="right">8.00%</td>
+<td align="right">5.17%</td>
+<td align="right">$12,866.34</td>
+<td align="right">+28.66%</td>
+</tr>
+<tr>
+<td>Wild swings: +60%, −40%, +50%, −35%, +5%</td>
+<td align="right">8.00%</td>
+<td align="right">−0.35%</td>
+<td align="right">$9,828.00</td>
+<td align="right">−1.72%</td>
+</tr>
+</tbody></table>
+</div>
+<p>In the wild-swing path, the arithmetic average looks healthy at <strong>+8.00%</strong>, yet after five years the investor actually has <strong>$172 less</strong> than the starting <strong>$10,000</strong> (<strong>−0.35%</strong> CAGR). A handy rule of thumb explains why:</p>
+<div class="formula">
+<p>CAGR ≈ Average return − (Variance ÷ 2)</p>
+</div>
+<p>Doubling the size of annual swings quadruples variance, so large drawdowns do far more damage to compound growth than small fluctuations. That is the same asymmetry shown in our <a href="/en/learn/loss-recovery.html">loss recovery guide</a>: a <strong>50%</strong> drop needs a <strong>100%</strong> gain just to return to even.</p>
+<h2 id="from-total-return">How to calculate annualized return from total return</h2>
+<p>If you know your total holding-period return (for example, <strong>$10,000</strong> growing to <strong>$15,000</strong>, a <strong>+50%</strong> total gain) and the exact number of holding days, divide days by <strong>365</strong> to get years and apply the CAGR formula:</p>
+<div class="table-scroll-x"><table>
+<thead>
+<tr>
+<th>Holding period (for +50% total gain)</th>
+<th align="right">Years (days ÷ 365)</th>
+<th align="right">Annualized return (CAGR)</th>
+<th align="right">Simple annualized return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>90 days</td>
+<td align="right">0.2466</td>
+<td align="right">417.78%</td>
+<td align="right">202.78%</td>
+</tr>
+<tr>
+<td>180 days</td>
+<td align="right">0.4932</td>
+<td align="right">127.55%</td>
+<td align="right">101.39%</td>
+</tr>
+<tr>
+<td>1 year (365 days)</td>
+<td align="right">1.0000</td>
+<td align="right">50.00%</td>
+<td align="right">50.00%</td>
+</tr>
+<tr>
+<td>3 years (1,095 days)</td>
+<td align="right">3.0000</td>
+<td align="right">14.47%</td>
+<td align="right">16.67%</td>
+</tr>
+<tr>
+<td>5 years (1,825 days)</td>
+<td align="right">5.0000</td>
+<td align="right">8.45%</td>
+<td align="right">10.00%</td>
+</tr>
+<tr>
+<td>10 years (3,650 days)</td>
+<td align="right">10.0000</td>
+<td align="right">4.14%</td>
+<td align="right">5.00%</td>
+</tr>
+</tbody></table>
+</div>
+<p>Try the <a href="/en/tools/return.html?buy=10000&sell=15000&days=1825" rel="nofollow">5-year $10,000 to $15,000 example</a> or the <a href="/en/tools/return.html?buy=10000&sell=15000&days=1095" rel="nofollow">3-year $10,000 to $15,000 example</a> directly in the Return Calculator.</p>
+<p>Two practical traps stand out in this table:</p>
+<ul>
+<li><strong>Short holding periods blow up CAGR:</strong> Earning <strong>+50%</strong> in <strong>90 days</strong> annualizes to <strong>417.78%</strong> because compounding assumes you repeat that <strong>+50%</strong> pace four times in a row. For periods under one year, quoting total return alongside holding days is far less misleading.</li>
+<li><strong>Simple annualization overstates multi-year gains:</strong> Dividing <strong>+50%</strong> by <strong>5 years</strong> gives <strong>10.00%</strong> simple annualized return, whereas true compound growth is <strong>8.45%</strong>—because compounding builds gains on prior gains.</li>
+</ul>
+<h2 id="when-to-use-each">When to use CAGR, average return, or XIRR</h2>
+<ul>
+<li><strong>Use CAGR (annualized return)</strong> when comparing how fast two lump-sum investments or funds actually grew between a start date and an end date.</li>
+<li><strong>Use arithmetic average return</strong> only as an input to statistical models or single-year expected return estimates—never as a report of realized multi-year wealth growth.</li>
+<li><strong>Use XIRR (money-weighted return)</strong> when you made multiple deposits or withdrawals at different dates (such as monthly <a href="/en/tools/dca.html">dollar-cost averaging</a>), because CAGR assumes a single upfront investment.</li>
+</ul>
+<h2 id="faq">Questions about annualized return and average return</h2>
+<section class="faq" aria-labelledby="faq">
+
+<details><summary>Is annualized return always lower than or equal to average return?</summary><p>Yes. By the AM-GM inequality, compound annualized return (geometric mean) is always less than or equal to the arithmetic average of periodic returns. They are equal only when every period has the exact same return.</p></details>
+
+<details><summary>How do I calculate annualized return from total return?</summary><p>Convert total return to a decimal and compute (1 + total return)^(1 ÷ years) − 1. For a +50% total gain over 5 years, (1 + 0.50)^(1 ÷ 5) − 1 = 0.08447, or 8.45% per year.</p></details>
+
+<details><summary>Can an investment have a positive average return and still lose money?</summary><p>Yes. In our 5-year wild-swing example (+60%, −40%, +50%, −35%, +5%), the arithmetic average return is +8.00%, yet $10,000 finishes at $9,828.00—a −1.72% total loss and −0.35% CAGR.</p></details>
+
+<details><summary>Why does annualizing a 90-day gain produce such a huge percentage?</summary><p>Annualization extrapolates a brief gain across a full 365-day year with compounding. A +50% return in 90 days implies (1.50)^(365/90) − 1 = 417.78%, which describes the short-term pace rather than a sustainable annual rate.</p></details>
+
+</section>
+
+            <div class="article-cta">
+                <div><strong>Calculate your annualized return (CAGR)</strong><span>Enter your starting value, ending value, and holding days to see compound annualized return and simple annualized return side by side.</span></div>
+                <a class="cta-btn" href="/en/tools/return.html?buy=10000&amp;sell=15000&amp;days=1825" rel="nofollow">Open Return Calculator →</a>
+            </div>
+            <p class="article-note">Educational math illustrating compounding arithmetic, not a market forecast. Examples assume a single lump-sum investment with no intermediate deposits or withdrawals; taxes, fees, and dividends are excluded unless reflected in the ending value. Not investment advice.</p>
+        </article>
+
+        <aside class="article-aside" aria-label="Article contents and related calculators">
+            <nav class="aside-card" aria-label="On this page"><h2 id="on-this-page">On this page</h2><ol>
+                <li><a href="#why-they-differ">Why they disagree</a></li>
+                <li><a href="#two-year-proof">Two-year proof</a></li>
+                <li><a href="#five-year-volatility">Five-year volatility drag</a></li>
+                <li><a href="#from-total-return">From total return</a></li>
+                <li><a href="#when-to-use-each">Which metric to use</a></li>
+                <li><a href="#faq">Common questions</a></li>
+            </ol></nav>
+            <div class="aside-card"><h2 id="related-calculators">Related calculators</h2><ul>
+                <li><a href="/en/tools/return.html">Return Calculator</a></li>
+                <li><a href="/en/tools/compound.html">Compound Interest Calculator</a></li>
+                <li><a href="/en/tools/dca.html">DCA Calculator</a></li>
+            </ul></div>
+            <div class="aside-card"><h2 id="related-articles">Related articles</h2><ul>
+                <li><a href="/en/learn/loss-recovery.html">Why a 50% Loss Needs a 100% Gain to Break Even</a></li>
+                <li><a href="/en/learn/sequence-of-returns-risk.html">Sequence of Returns Risk: Same Returns, Opposite Order</a></li>
+                <li><a href="/en/learn/cost-of-1-percent-fee.html">What a 1% Investment Fee Really Costs Over 30 Years</a></li>
+            </ul></div>
+        </aside>
+    </div>
+</main>
+
+<!--build:footer-->
+<footer class="site-footer-bar">
+    <div class="footer-links-group"><a href="/en/" class="footer-text-btn">Home</a><a href="/en/tools/" class="footer-text-btn">Calculators</a><a href="/en/learn/" class="footer-text-btn">Learn</a><a href="/en/about.html" class="footer-text-btn">About</a><a href="/en/contact.html" class="footer-text-btn">Contact</a><a href="/en/privacy.html" class="footer-text-btn">Privacy</a></div>
+    <p class="footer-legal-copy">For educational purposes only. Not investment advice.</p>
+</footer>
+<!--/build:footer-->
+
+<script src="/learn/article.js?v=20261004-1" defer></script>
+<script type="module" src="/hero-3d.js?v=20261201-1"></script>
+</body></html>
