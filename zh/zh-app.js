@@ -2012,8 +2012,19 @@ function computeMarketTurnoverSummary(quotes, history, nowMs = fundNow()) {
 if (typeof document !== 'undefined' && document.getElementById) {
     const ssrSnapshotEl = document.getElementById('zh-ssr-snapshot');
     const workspaceTplEl = document.getElementById('zh-workspace-template');
-    if (ssrSnapshotEl && workspaceTplEl) {
-        ssrSnapshotEl.outerHTML = workspaceTplEl.innerHTML;
+    const tplHtml = workspaceTplEl
+        ? workspaceTplEl.innerHTML
+        : (typeof window !== 'undefined' && typeof window.__ZH_WORKSPACE_TEMPLATE__ === 'string'
+            ? window.__ZH_WORKSPACE_TEMPLATE__
+            : '');
+    if (ssrSnapshotEl && tplHtml) {
+        const isFundRoute = typeof window !== 'undefined' && /\/zh\/fund\/\d{6}\.html$/.test(String(window.location?.pathname || ''));
+        if (isFundRoute && typeof ssrSnapshotEl.insertAdjacentHTML === 'function') {
+            ssrSnapshotEl.insertAdjacentHTML('beforebegin', tplHtml);
+            if (ssrSnapshotEl.classList) ssrSnapshotEl.classList.add('is-fund-dossier-live');
+        } else {
+            ssrSnapshotEl.outerHTML = tplHtml;
+        }
     }
 }
 function resolveRouteFundCode() {

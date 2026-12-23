@@ -21,7 +21,7 @@ export function sitemapZhEntries(extra, fundEntries) {
 
 export function sitemapEnEntries(site, articles) {
   return [
-    ...site.englishPages.map(({ file, zh, ...entry }) => entry),
+    ...site.englishPages.filter(p => p.sitemap !== false).map(({ file, zh, sitemap, ...entry }) => entry),
     ...articles.filter(a => !a.draft).map(a => ({ loc: `${site.url}/en/learn/${a.slug}.html`, lastmod: a.updated, changefreq: 'monthly', priority: '0.7' })),
   ];
 }

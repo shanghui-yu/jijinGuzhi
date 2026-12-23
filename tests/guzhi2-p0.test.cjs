@@ -194,11 +194,14 @@ test('Vue 3 运行时模板编译器能无错编译替换后的 zh/index.html �
     vm.runInNewContext(vueSrc, vueCtx);
     assert.equal(typeof vueCtx.Vue.compile, 'function');
 
-    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/fund/005827.html', fund005827Html]]) {
-        const appMatch = pageHtml.match(/<div id="app"[^>]*>([\s\S]*?)<\/div>\s*<script type="text\/x-template" id="zh-workspace-template">/);
-        const tplMatch = pageHtml.match(/<script type="text\/x-template" id="zh-workspace-template">([\s\S]*?)<\/script>/);
-        assert.ok(appMatch && tplMatch, `${label} 应包含 #app 与 #zh-workspace-template`);
-        const mountedTemplate = appMatch[1].replace(/<div id="zh-ssr-snapshot"[\s\S]*?<!--\/build:ssr-snapshot-->\s*<\/div>/, tplMatch[1]);
+    const sharedTplMatch = zhHtml.match(/<script type="text\/x-template" id="zh-workspace-template">([\s\S]*?)<\/script>/);
+    assert.ok(sharedTplMatch, 'zh/index.html 应包含共享 #zh-workspace-template');
+    for (const [label, pageHtml, isFund] of [['zh/index.html', zhHtml, false], ['zh/fund/005827.html', fund005827Html, true]]) {
+        const appMatch = pageHtml.match(/<div id="app"[^>]*>([\s\S]*?)<\/div>\s*(?:<script type="text\/x-template" id="zh-workspace-template">|<!--build:zh-scripts-->)/);
+        assert.ok(appMatch, `${label} 应包含 #app`);
+        const mountedTemplate = isFund
+            ? appMatch[1].replace(/(<div id="zh-ssr-snapshot"[\s\S]*?<!--\/build:ssr-snapshot-->\s*<\/div>)/, sharedTplMatch[1] + '\n$1')
+            : appMatch[1].replace(/<div id="zh-ssr-snapshot"[\s\S]*?<!--\/build:ssr-snapshot-->\s*<\/div>/, sharedTplMatch[1]);
         const errors = [];
         const renderFn = vueCtx.Vue.compile(mountedTemplate, {
             decodeEntities: text => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'),

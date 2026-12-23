@@ -55,6 +55,7 @@ for p in pages:
     d['title'] = (re.search(r'<title\b[^>]*>(.*?)</title>', head_s, re.S) or [None, ''])[1].strip()
     d['desc'] = (re.search(r'<meta name="description" content="([^"]*)"', s) or [None, ''])[1]
     d['canonical'] = (re.search(r'<link rel="canonical" href="([^"]+)"', s) or [None, ''])[1]
+    d['noindex'] = bool(re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', head_s, re.I))
     d['alts'] = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', s))
     d['h1'] = len(re.findall(r'<h1[\s>]', s))
     d['switch'] = s.count('class="lang-switch"')
@@ -126,7 +127,7 @@ if len(locs) != len(set(locs)): problems['sitemap duplicates'].append(str(len(lo
 for l in locs:
     path = urlparse(H.unescape(l)).path
     if not os.path.exists(file_for(path)): problems['sitemap loc missing file'].append(l)
-canon_pages = {d['canonical'] for d in info.values()}
+canon_pages = {d['canonical'] for d in info.values() if not d.get('noindex')}
 for c in sorted(canon_pages - {H.unescape(l) for l in locs}):
     problems['page not in sitemap'].append(c)
 

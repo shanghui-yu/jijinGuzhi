@@ -306,7 +306,8 @@ test('Every English sitemap HTML page has unique social tags, canonical URLs, an
     assert.equal(addSocialHead(html, site, { article }), html, `${file}: social block is idempotent`);
     checked++;
   }
-  assert.equal(checked, [...outputs.keys()].filter(file => file.startsWith('en/') && file.endsWith('.html')).length);
+  const excluded = new Set(site.englishPages.filter(p => p.sitemap === false).map(p => p.file));
+  assert.equal(checked, [...outputs.keys()].filter(file => file.startsWith('en/') && file.endsWith('.html') && !excluded.has(file)).length);
   const png = await readFile(path.join(sourceRoot, '../assets/og-default.png'));
   assert.equal(png.readUInt32BE(16), 1200);
   assert.equal(png.readUInt32BE(20), 630);

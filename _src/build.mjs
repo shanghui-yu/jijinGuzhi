@@ -227,7 +227,11 @@ export async function buildInMemory({ drafts = false, warn = console.warn } = {}
     outputs.set(file, nofollowToolParams(renderArticle(article, site, calculators, articles), file));
   }
   const zhBundleCss = minifyCssSafe(zhCssParts.join('\n'));
-  const zhBundleJs = zhJsParts.map(src => src.trimEnd()).join('\n;\n') + '\n';
+  const zhTplMatch = fundHome.match(/<script type="text\/x-template" id="zh-workspace-template">([\s\S]*?)<\/script>/);
+  const zhWorkspaceTplScript = zhTplMatch
+    ? `;(function(){if(typeof window!=='undefined'){window.__ZH_WORKSPACE_TEMPLATE__=${JSON.stringify(zhTplMatch[1]).replace(/<\//g, '<\\/')};}})();`
+    : '';
+  const zhBundleJs = [zhWorkspaceTplScript, ...zhJsParts.map(src => src.trimEnd())].filter(Boolean).join('\n;\n') + '\n';
   const zhCssHash = shortHash(zhBundleCss);
   const zhJsHash = shortHash(zhBundleJs);
   outputs.set('zh/zh-app.bundle.css', zhBundleCss);
@@ -510,25 +514,25 @@ function renderFundSsrSnapshot(fund, snapshotFund = null, allFunds = []) {
   const peerLinks = peers.map(p => `<a href="/zh/fund/${p.code}.html">${escapeHtml(p.name)} (${p.code})</a>`).join(' · ');
 
   return [
-    '        <section class="ssr-board-card" id="fund-screener">',
+    '        <section class="ssr-board-card" id="fund-dossier-snapshot">',
     `            <h2>${escapeHtml(name)}（${code}）重仓明细与估值复盘快照</h2>`,
     holdingsBlock,
     backtestBlock,
     liveBlock,
     '        </section>',
-    '        <section class="ssr-static-card" id="fund-overlap">',
+    '        <section class="ssr-static-card" id="fund-dossier-overlap">',
     '            <h2>同类型基金重仓穿透与对比</h2>',
     `            <p>可将 ${escapeHtml(name)}（${code}）加入重仓穿透对比台，检测隐藏单股集中度。同类热门基金：${peerLinks}。</p>`,
     '        </section>',
-    '        <section class="ssr-static-card" id="my-holdings">',
+    '        <section class="ssr-static-card" id="fund-dossier-holdings">',
     '            <h2>本机持仓账本</h2>',
     '            <p>支持免登录将本基金加入个人本机持仓账本，实时追踪每日估盈亏与官方对账偏差。</p>',
     '        </section>',
-    '        <section class="ssr-static-card" id="calm-room">',
+    '        <section class="ssr-static-card" id="fund-dossier-calm">',
     '            <h2>回撤静坐室（60 秒冷静陪伴）</h2>',
     '            <p>大跌的时候，先来这里坐一会儿再决定卖不卖。匿名同坐、禁言无喊单，展示真实穿透仓位、历史回本周期与今日最大拖累重仓股。<a href="/zh/calm.html">进入 3D 东方水镜回撤静坐室 →</a></p>',
     '        </section>',
-    '        <section class="ssr-static-card" id="dca-108">',
+    '        <section class="ssr-static-card" id="fund-dossier-dca">',
     '            <h2>定投 108 挑战</h2>',
     '            <p>每定投一期点亮一颗念珠，108 期圆满成一圈，记录全部保存在本机浏览器。</p>',
     '        </section>',
@@ -596,6 +600,11 @@ function renderFundProfile(home, fund, url, site, snapshotFund = null, allFunds 
   if (out.includes('<!--build:ssr-snapshot-->')) {
     out = replaceRegion(out, 'ssr-snapshot', renderFundSsrSnapshot(fund, snapshotFund, allFunds));
   }
+  out = out
+    .replace('<div id="zh-ssr-snapshot" class="ssr-snapshot-wrap">', '<div id="zh-ssr-snapshot" class="ssr-snapshot-wrap fund-ssr-dossier" v-pre>')
+    .replace(/\s*<details class="hot-chips-drawer">[\s\S]*?<\/details>/, '')
+    .replace(/\s*<details class="zh-seo-guide zh-guide-accordion"[\s\S]*?<\/details>/, '')
+    .replace(/\s*<script type="text\/x-template" id="zh-workspace-template">[\s\S]*?<\/script>/, '');
   return out
     .replace(/(<title id="page-title">)[^<]*/, (_, open) => open + title)
     .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, (_, open) => open + description)

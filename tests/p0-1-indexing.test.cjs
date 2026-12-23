@@ -64,8 +64,10 @@ test('P0-1: sitemap.xml 索引、sitemap-zh.xml、sitemap-en.xml 独立可访问
 
     const zhLocs = [...zhXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     const enLocs = [...enXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.equal(zhLocs.length, 83, 'sitemap-zh.xml 应包含 23 个中文静态页 + 60 个单基静态页 = 83 条');
-    assert.ok(enLocs.length >= 61, `sitemap-en.xml 应包含不少于 61 条英文页面，实际为 ${enLocs.length}`);
+    assert.equal(zhLocs.length, 82, 'sitemap-zh.xml 应包含 22 个中文金融静态页 + 60 个单基静态页 = 82 条');
+    assert.ok(enLocs.length >= 60, `sitemap-en.xml 应包含不少于 60 条英文页面，实际为 ${enLocs.length}`);
+    assert.equal(zhLocs.some(u => u.includes('file-converter.html')), false, 'sitemap-zh.xml 不应包含非金融工具 file-converter.html');
+    assert.equal(enLocs.some(u => u.includes('file-converter.html')), false, 'sitemap-en.xml 不应包含非金融工具 file-converter.html');
     assert.equal(new Set(zhLocs).size, zhLocs.length);
     assert.equal(new Set(enLocs).size, enLocs.length);
     assert.equal(zhLocs.some(u => u.includes('?code=')), false, 'sitemap-zh.xml 不得残留 ?code= 参数地址');
@@ -139,7 +141,15 @@ test('P0-1: 60 只单基静态页全量落盘 + 随机抽样 5 只验证新旧 U
             assert.match(html, /穿透模型拟合复盘（MAE /, `${code} 应包含近 30 日回测对账与 MAE`);
             assert.match(html, /class="fund-profile-faq"/, `${code} 应包含独立 FAQ 区块`);
             assert.match(html, /"@type":\s*"FAQPage"/, `${code} 应包含 FAQPage JSON-LD`);
+            assert.ok(Buffer.byteLength(html, 'utf8') < 45000, `${code} 基金单页应剔除重复首页模板，当前 ${Buffer.byteLength(html, 'utf8')} 字节`);
+            assert.equal(html.includes('id="zh-workspace-template"'), false, `${code} 不应内联 141KB 重复首页工作台模板`);
+            assert.match(html, /<div id="zh-ssr-snapshot" class="ssr-snapshot-wrap fund-ssr-dossier" v-pre>/, `${code} SSR 档案区应带 fund-ssr-dossier 与 v-pre 保护`);
         }
+
+        // 确认基金单页路由执行 zh-app.js 挂载前置逻辑时永久保留 #zh-ssr-snapshot 而非销毁
+        const zhAppSrc = fs.readFileSync(path.join(root, 'zh/zh-app.js'), 'utf8');
+        assert.match(zhAppSrc, /ssrSnapshotEl\.insertAdjacentHTML\('beforebegin',\s*tplHtml\)/);
+        assert.match(zhAppSrc, /window\.__ZH_WORKSPACE_TEMPLATE__/);
 
         // 非 60 只的任意 6 位代码保留 SPA 查询且带 X-Robots-Tag: noindex
         const nonSsrResp = await fetch(`http://127.0.0.1:${port}/zh/?code=999999`);

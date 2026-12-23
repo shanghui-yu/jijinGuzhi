@@ -2245,6 +2245,10 @@ button.btn {
   box-shadow: var(--shadow-card) !important;
 }
 
+#zh-ssr-snapshot.fund-ssr-dossier.is-fund-dossier-live {
+  margin: 20px auto 0 !important;
+}
+
 /* 有 JS 环境挂载前锁定静态快照占位高度，避免 60 行 SSR 表格闪现后塌缩引发 CLS */
 html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
   height: 520px !important;

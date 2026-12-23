@@ -214,7 +214,8 @@
       "loc": "https://113688.xyz/en/tools/file-converter.html",
       "lastmod": "2026-11-23",
       "changefreq": "monthly",
-      "priority": "0.8"
+      "priority": "0.8",
+      "sitemap": false
     },
     {
       "file": "en/tools/index.html",

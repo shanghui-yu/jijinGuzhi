@@ -5817,6 +5817,9 @@ border: 1px solid var(--line) !important;
 border-radius: var(--r-card) !important;
 box-shadow: var(--shadow-card) !important;
 }
+#zh-ssr-snapshot.fund-ssr-dossier.is-fund-dossier-live {
+margin: 20px auto 0 !important;
+}
 html.js-enhanced #app[v-cloak] #zh-ssr-snapshot {
 height: 520px !important;
 max-height: 520px !important;

@@ -470,7 +470,7 @@ test('P0-P2 性能与 SEO 回归：favicon、Nginx 缓存/重定向、CLS 锁高
 
     assert.match(zhHtml, /<a href="\/zh\/calm\.html" class="footer-text-btn">回撤静坐室<\/a>/);
     assert.match(zhHtml, /id="calm-room"[\s\S]*?href="\/zh\/calm\.html"/);
-    assert.match(fund161725, /id="calm-room"[\s\S]*?href="\/zh\/calm\.html"/);
+    assert.match(fund161725, /id="fund-dossier-calm"[\s\S]*?href="\/zh\/calm\.html"/);
     assert.match(pyScript, /进入 3D 东方水镜回撤静坐室/);
     const valGap = fs.readFileSync(path.join(root, 'learn/valuation-gap.html'), 'utf8');
     assert.match(valGap, /href="\/zh\/calm\.html"/);

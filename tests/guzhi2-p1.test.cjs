@@ -274,12 +274,14 @@ test('Nginx 配置与 Python 刷新脚本满足 P1 需求且 Vue 3 模板零错�
         document: { createElement: () => ({ set innerHTML(v) { this.textContent = v; }, textContent: '' }) }
     };
     vm.runInNewContext(vueSrc, vueCtx);
-    for (const [label, pageHtml] of [['zh/index.html', zhHtml], ['zh/fund/005827.html', fund005827Html]]) {
+    const sharedTplMatch = zhHtml.match(/<script type="text\/x-template" id="zh-workspace-template">([\s\S]*?)<\/script>/);
+    for (const [label, pageHtml, isFund] of [['zh/index.html', zhHtml, false], ['zh/fund/005827.html', fund005827Html, true]]) {
         const visible = pageHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
         assert.equal(visible.includes('{{'), false, `${label} 裸 HTML 不应含 {{`);
-        const appMatch = pageHtml.match(/<div id="app"[^>]*>([\s\S]*?)<\/div>\s*<script type="text\/x-template" id="zh-workspace-template">/);
-        const tplMatch = pageHtml.match(/<script type="text\/x-template" id="zh-workspace-template">([\s\S]*?)<\/script>/);
-        const mountedTemplate = appMatch[1].replace(/<div id="zh-ssr-snapshot"[\s\S]*?<!--\/build:ssr-snapshot-->\s*<\/div>/, tplMatch[1]);
+        const appMatch = pageHtml.match(/<div id="app"[^>]*>([\s\S]*?)<\/div>\s*(?:<script type="text\/x-template" id="zh-workspace-template">|<!--build:zh-scripts-->)/);
+        const mountedTemplate = isFund
+            ? appMatch[1].replace(/(<div id="zh-ssr-snapshot"[\s\S]*?<!--\/build:ssr-snapshot-->\s*<\/div>)/, sharedTplMatch[1] + '\n$1')
+            : appMatch[1].replace(/<div id="zh-ssr-snapshot"[\s\S]*?<!--\/build:ssr-snapshot-->\s*<\/div>/, sharedTplMatch[1]);
         const errors = [];
         vueCtx.Vue.compile(mountedTemplate, {
             decodeEntities: text => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'),

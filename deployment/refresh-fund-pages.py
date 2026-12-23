@@ -866,25 +866,25 @@ def render_fund_ssr_snapshot(fund: dict, snapshot_fund: dict | None, all_profile
     peer_links = " · ".join(f'<a href="/zh/fund/{p["code"]}.html">{escape_html(p["name"])} ({p["code"]})</a>' for p in peers)
 
     return "\n".join([
-        '        <section class="ssr-board-card" id="fund-screener">',
+        '        <section class="ssr-board-card" id="fund-dossier-snapshot">',
         f'            <h2>{escape_html(name)}（{code}）重仓明细与估值复盘快照</h2>',
         holdings_block,
         backtest_block,
         live_block,
         '        </section>',
-        '        <section class="ssr-static-card" id="fund-overlap">',
+        '        <section class="ssr-static-card" id="fund-dossier-overlap">',
         '            <h2>同类型基金重仓穿透与对比</h2>',
         f'            <p>可将 {escape_html(name)}（{code}）加入重仓穿透对比台，检测隐藏单股集中度。同类热门基金：{peer_links}。</p>',
         '        </section>',
-        '        <section class="ssr-static-card" id="my-holdings">',
+        '        <section class="ssr-static-card" id="fund-dossier-holdings">',
         '            <h2>本机持仓账本</h2>',
         '            <p>支持免登录将本基金加入个人本机持仓账本，实时追踪每日估盈亏与官方对账偏差。</p>',
         '        </section>',
-        '        <section class="ssr-static-card" id="calm-room">',
+        '        <section class="ssr-static-card" id="fund-dossier-calm">',
         '            <h2>回撤静坐室（60 秒冷静陪伴）</h2>',
         '            <p>大跌的时候，先来这里坐一会儿再决定卖不卖。匿名同坐、禁言无喊单，展示真实穿透仓位、历史回本周期与今日最大拖累重仓股。<a href="/zh/calm.html">进入 3D 东方水镜回撤静坐室 →</a></p>',
         '        </section>',
-        '        <section class="ssr-static-card" id="dca-108">',
+        '        <section class="ssr-static-card" id="fund-dossier-dca">',
         '            <h2>定投 108 挑战</h2>',
         '            <p>每定投一期点亮一颗念珠，108 期圆满成一圈，记录全部保存在本机浏览器。</p>',
         '        </section>',
@@ -973,6 +973,14 @@ def render_fund_profile(home_html: str, fund: dict, site_url: str = SITE_URL, sn
     out = replace_region(home_html, "zh-jsonld", fund_json_ld)
     if "<!--build:ssr-snapshot-->" in out:
         out = replace_region(out, "ssr-snapshot", render_fund_ssr_snapshot(fund, snapshot_fund, all_profiles or [fund]))
+    out = out.replace(
+        '<div id="zh-ssr-snapshot" class="ssr-snapshot-wrap">',
+        '<div id="zh-ssr-snapshot" class="ssr-snapshot-wrap fund-ssr-dossier" v-pre>',
+        1,
+    )
+    out = re.sub(r'\s*<details class="hot-chips-drawer">[\s\S]*?</details>', "", out, count=1)
+    out = re.sub(r'\s*<details class="zh-seo-guide zh-guide-accordion"[\s\S]*?</details>', "", out, count=1)
+    out = re.sub(r'\s*<script type="text/x-template" id="zh-workspace-template">[\s\S]*?</script>', "", out, count=1)
     out = re.sub(r'(<title id="page-title">)[^<]*', lambda m: m.group(1) + title, out, count=1)
     out = re.sub(
         r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*',
