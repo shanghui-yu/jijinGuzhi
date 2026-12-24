@@ -11,6 +11,9 @@ const calmHtml = fs.readFileSync(path.join(root, 'zh/calm.html'), 'utf8');
 const calmCss = fs.readFileSync(path.join(root, 'zh/calm.css'), 'utf8');
 const calmAppSrc = fs.readFileSync(path.join(root, 'zh/calm-app.js'), 'utf8');
 const calm3dSrc = fs.readFileSync(path.join(root, 'zh/calm-3d.js'), 'utf8');
+const calmSitterSrc = fs.readFileSync(path.join(root, 'zh/calm-sitter.js'), 'utf8');
+const calmCrowdSrc = fs.readFileSync(path.join(root, 'zh/calm-crowd.js'), 'utf8');
+const calmChantSrc = fs.readFileSync(path.join(root, 'zh/calm-chant.js'), 'utf8');
 const p2Source = fs.readFileSync(path.join(root, 'fund-p2.js'), 'utf8');
 const p1Source = fs.readFileSync(path.join(root, 'fund-p1.js'), 'utf8');
 const featureSource = fs.readFileSync(path.join(root, 'fund-features.js'), 'utf8');
@@ -160,9 +163,9 @@ test('zh/calm.html SEO 元信息、JSON-LD、零外部 CDN、零 emoji 与核心
     }
 
     assert.match(calmHtml, /<link rel="stylesheet" href="\/assets\/fonts\.css">/);
-    assert.match(calmHtml, /<link rel="stylesheet" href="\/zh\/calm\.css">/);
+    assert.match(calmHtml, /<link rel="stylesheet" href="\/zh\/calm\.css\?v=\d{8}">/);
     assert.match(calmHtml, /<script src="\/fund-p2\.js" defer><\/script>/);
-    assert.match(calmHtml, /<script src="\/zh\/calm-app\.js" defer><\/script>/);
+    assert.match(calmHtml, /<script src="\/zh\/calm-app\.js\?v=\d{8}" defer><\/script>/);
 
     // <body> 零 emoji、单 h1、返回 /zh/、2D fallback 与 3D 舞台结构齐全
     const bodyHtml = calmHtml.slice(calmHtml.indexOf('<body'));
@@ -179,26 +182,60 @@ test('zh/calm.html SEO 元信息、JSON-LD、零外部 CDN、零 emoji 与核心
 
 test('zh/calm-3d.js ESM 语法有效、仅导入自托管 Three.js r169，且 reducedMotion 与无 WebGL 降级安全无报错', async () => {
     // 1. Node ESM 语法检查
-    execFileSync(process.execPath, ['--check', path.join(root, 'zh/calm-3d.js')], { encoding: 'utf8' });
+    for (const file of ['calm-3d.js', 'calm-sitter.js', 'calm-crowd.js', 'calm-chant.js']) {
+        execFileSync(process.execPath, ['--check', path.join(root, 'zh', file)], { encoding: 'utf8' });
+    }
 
     // 2. 自托管 Three.js 引用与零外部 CDN
     const threeVendorPath = path.join(root, 'assets/vendor/three-0.169.0.module.min.js');
     assert.equal(fs.existsSync(threeVendorPath), true, '自托管 Three.js r169 应存在');
     assert.match(calm3dSrc, /import \* as THREE from '\/assets\/vendor\/three-0\.169\.0\.module\.min\.js';/);
-    assert.equal(EXTERNAL_CDN_RE.test(calm3dSrc), false, 'zh/calm-3d.js 不得引用外部 CDN');
+    assert.equal(EXTERNAL_CDN_RE.test(calm3dSrc + calmSitterSrc + calmCrowdSrc + calmChantSrc), false, '3D 场景与人物模块不得引用外部 CDN');
     assert.match(calm3dSrc, /export function createCalmScene\(/);
     assert.match(calm3dSrc, /Math\.min\(window\.devicePixelRatio \|\| 1,\s*2\)/);
     assert.match(calm3dSrc, /webglcontextlost/);
 
     // 3. 在 Node 中真实加载 ESM 并验证 reducedMotion: true 与无 DOM/WebGL 降级契约
     const threeFileUrl = pathToFileURL(threeVendorPath).href;
-    const rewritten = calm3dSrc.replace(
+    const toDataUrl = src => `data:text/javascript;base64,${Buffer.from(src.replace(
         "'/assets/vendor/three-0.169.0.module.min.js'",
         JSON.stringify(threeFileUrl)
-    );
-    const dataUrl = `data:text/javascript;base64,${Buffer.from(rewritten, 'utf8').toString('base64')}`;
-    const mod = await import(dataUrl);
+    ), 'utf8').toString('base64')}`;
+    const sitterUrl = toDataUrl(calmSitterSrc);
+    const link = (src, file, url) => {
+        const out = src.replace(new RegExp(`'/zh/${file}\\.js\\?v=\\d{8}'`), JSON.stringify(url));
+        assert.notEqual(out, src, `应带版本号引用 ${file}.js`);
+        return out;
+    };
+    const crowdUrl = toDataUrl(link(calmCrowdSrc, 'calm-sitter', sitterUrl));
+    const sceneSrc = link(link(calm3dSrc, 'calm-sitter', sitterUrl), 'calm-crowd', crowdUrl);
+    const mod = await import(toDataUrl(sceneSrc));
     assert.equal(typeof mod.createCalmScene, 'function');
+
+    // 小行者：走完栈桥 → 行礼 → 坐上蒲团，全程坐标有效；圆满后浮起、蒲团回弹
+    const THREE = await import(threeFileUrl);
+    const { createSitter } = await import(sitterUrl);
+    const sitter = createSitter({
+        path: [new THREE.Vector3(3, 0.3, -3), new THREE.Vector3(1.3, 0.3, 0), new THREE.Vector3(0, 0.3, 1)],
+        seatHeight: 0.216,
+        blushTex: null
+    });
+    const play = (seconds, s) => {
+        for (let i = 0; i < seconds * 60; i++) sitter.update(1 / 60, s);
+        sitter.root.traverse(o => {
+            const pos = o.geometry && o.geometry.getAttribute('position');
+            if (pos) assert.ok(pos.array.every(Number.isFinite), '人物顶点不得出现 NaN');
+        });
+    };
+    play(1, { breath: 0.3, meditating: false, completed: false });
+    assert.equal(sitter.seated, false, '开场应在走路，尚未入座');
+    play(14, { breath: 0.3, meditating: false, completed: false });
+    assert.equal(sitter.seated, true, '应已坐上蒲团');
+    assert.ok(sitter.weight > 0.99);
+    play(4, { breath: 0.8, meditating: true, completed: false });
+    play(6, { breath: 0.8, meditating: false, completed: true });
+    assert.ok(sitter.root.position.y > 0.4, '圆满后应浮起');
+    assert.ok(sitter.weight < 0.01, '浮起后蒲团应回弹');
 
     let unavailableCalls = 0;
     const ctrlReduced = mod.createCalmScene(
@@ -243,7 +280,12 @@ test('zh/calm-app.js 语法有效、支持共享存储/?code=/API 生命周期�
     assert.match(calmAppSrc, /\/api\/meditation\/complete/);
     assert.match(calmAppSrc, /\/api\/meditation\/leave/);
     assert.match(calmAppSrc, /params\.get\('code'\)/);
-    assert.match(calmAppSrc, /import\('\/zh\/calm-3d\.js'\)/);
+    assert.match(calmAppSrc, /import\('\/zh\/calm-3d\.js\?v=\d{8}'\)/);
+    assert.match(calmAppSrc, /import\('\/zh\/calm-chant\.js\?v=\d{8}'\)/);
+    // 四个模块与样式必须用同一个版本号，否则浏览器会混用新旧缓存
+    const versions = new Set([calmHtml, calmAppSrc, calm3dSrc, calmCrowdSrc]
+        .flatMap(src => [...src.matchAll(/\/zh\/calm[\w-]*\.(?:js|css)\?v=(\d{8})/g)].map(m => m[1])));
+    assert.equal(versions.size, 1, `静坐室资源版本号不一致: ${[...versions]}`);
     assert.match(calmAppSrc, /prefers-reduced-motion:\s*reduce/);
     assert.match(calmAppSrc, /sendBeacon/);
 

@@ -1,23 +1,37 @@
 /**
- * 持仓视界 · 东方禅意水镜金钵 3D 静坐空间引擎
+ * 持仓视界 · 东方水镜 3D 静坐空间引擎
+ * 月下水镜、木台、栈桥与蒲团；卡通小行者（calm-sitter.js）走来入座，跟随 4-4-6 呼吸打坐。
  * Standalone self-hosted Three.js (r169) ES module for /zh/calm.html.
  * Zero external CDN dependencies; graceful WebGL2 & reduced-motion fallback.
  */
 
 import * as THREE from '/assets/vendor/three-0.169.0.module.min.js';
+import { createSitter } from '/zh/calm-sitter.js?v=20261225';
+import { createCrowd } from '/zh/calm-crowd.js?v=20261225';
 
-const MAX_LANTERNS = 24;
+const MAX_LANTERNS = 12;
 const RIPPLE_SLOTS = 6;
 const ACOUSTIC_WAVE_SLOTS = 3;
 const MOTE_COUNT = 148;
-const WATER_Y = -1.18;
+const MAX_PIXELS = 3.6e6; // 高分屏上渲染像素的上限
+const WATER_Y = 0;
+const DECK_Y = 0.3;
+const DECK_RADIUS = 1.9;
+const CUSHION_HEIGHT = 0.24;
+const WALK_ANGLE = 2.33; // 栈桥方位（x = sin, z = cos）：从木台伸向右后方的雾里
+const WALK_DIR = new THREE.Vector3(Math.sin(WALK_ANGLE), 0, Math.cos(WALK_ANGLE));
+const BOWL_POS = new THREE.Vector3(-1.2, DECK_Y + 0.06, 0.7);
+const CAMERA_RISE = 0.36; // 人多时镜头每后退 1 米抬高多少，让后排露出来
 
 const PALETTE = Object.freeze({
   bgDeep: 0x071e17,
+  mist: 0x17463a,
   emeraldMid: 0x0e3b2e,
   goldAntique: 0xc9a227,
   goldBright: 0xf3d37a,
   paperWarm: 0xf7f5ef,
+  walnut: 0x7a5231,
+  straw: 0xd2ab5e,
 });
 
 function safeCall(fn, ...args) {
@@ -46,6 +60,17 @@ function hashString(str) {
     h = Math.imul(h, 16777619);
   }
   return (h >>> 0) / 4294967295;
+}
+
+/**
+ * 木台是椭圆 { a, b }（x、z 半径），前沿固定在 z = DECK_RADIUS，人多时向后、向两侧扩展。
+ * 把按单人木台摆放的水面位置，换算到扩展后木台的同一方位。
+ */
+function toShore(deck, x, z, out) {
+  const r = Math.hypot(x, z) || 1;
+  out.x = x + (x / r) * (deck.a - DECK_RADIUS);
+  out.z = z + (z / r - 1) * (deck.b - DECK_RADIUS);
+  return out;
 }
 
 function createNoopController() {
@@ -280,21 +305,31 @@ function createSanctuaryEnvironment(renderer) {
   }
 }
 
-/**
- * Atmospheric ink-emerald sky dome with veiled paper-gold moon halo & distant ink mountains.
- */
-function createBackdropDome() {
-  const geo = new THREE.SphereGeometry(46, 40, 24);
+/** 自定义着色器统一输出线性颜色，由最后一道合成负责色调映射。 */
+const GLSL_COMMON = /* glsl */ `
+  vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+  }
+  float fbm(vec2 p) {
+    return noise(p) * 0.5 + noise(p * 2.03 + 7.1) * 0.25 + noise(p * 4.1 + 3.7) * 0.125 + noise(p * 8.3 + 1.9) * 0.0625;
+  }
+`;
+
+/** 夜空穹顶：地平线与雾同色，向上沉入墨绿。 */
+function createSkyDome() {
   const uniforms = {
-    uTime: { value: 0 },
+    uMist: { value: new THREE.Color(PALETTE.mist) },
     uBreath: { value: 0.25 },
     uCompleted: { value: 0 },
   };
-
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
-    fog: false,
     uniforms,
     vertexShader: /* glsl */ `
       varying vec3 vDir;
@@ -304,229 +339,308 @@ function createBackdropDome() {
       }
     `,
     fragmentShader: /* glsl */ `
-      uniform float uTime;
+      ${GLSL_COMMON}
+      uniform vec3 uMist;
       uniform float uBreath;
       uniform float uCompleted;
       varying vec3 vDir;
-
       void main() {
         vec3 d = normalize(vDir);
-        float y = clamp(d.y, -0.3, 1.0);
-
-        // Deep Eastern ink-green sky palette seamlessly anchored to #071E17 at horizon
-        vec3 colAbyss   = vec3(0.014, 0.056, 0.043); // deep temple night zenith
-        vec3 colNight   = vec3(0.028, 0.118, 0.090); // #071E17 (matches water horizon fog)
-        vec3 colEmerald = vec3(0.048, 0.192, 0.148); // #0E3B2E muted mist
-        vec3 colGold    = vec3(0.820, 0.595, 0.165); // warm antique gold
-        vec3 colPaper   = vec3(0.969, 0.945, 0.895); // warm paper mist
-
-        float hRise = smoothstep(0.0, 0.14, y);
-        float hTop  = smoothstep(0.10, 0.62, y);
-
-        vec3 sky = mix(colNight, colEmerald, hRise * 0.55);
-        sky = mix(sky, colAbyss, hTop);
-
-        // Distant ink-wash mountain silhouettes rising gently out of the horizon fog
-        float az = atan(d.x, -d.z);
-        float ridgeFar = 0.058
-          + 0.024 * sin(az * 2.2 + 0.6)
-          + 0.014 * sin(az * 5.1 - 1.1)
-          + 0.006 * cos(az * 8.9 + 0.3);
-        float ridgeNear = 0.034
-          + 0.015 * sin(az * 3.0 - 0.8)
-          + 0.008 * cos(az * 6.5 + 1.4);
-
-        float farMask = 1.0 - smoothstep(ridgeFar - 0.016, ridgeFar + 0.012, y);
-        float nearMask = 1.0 - smoothstep(ridgeNear - 0.012, ridgeNear + 0.009, y);
-        float aboveHorizon = smoothstep(0.002, 0.035, y);
-
-        sky = mix(sky, vec3(0.022, 0.095, 0.072), farMask * aboveHorizon * 0.55);
-        sky = mix(sky, vec3(0.019, 0.082, 0.062), nearMask * aboveHorizon * 0.65);
-
-        // Soft warm temple moon veil resting gently above the distant mountains
-        vec3 moonDir = normalize(vec3(0.0, 0.145, -1.0));
-        float mDot = max(dot(d, moonDir), 0.0);
-        float moonHalo = pow(mDot, 26.0);
-        float moonVeil = pow(mDot, 5.5);
-        float aboveFog = smoothstep(-0.01, 0.06, y);
-
-        sky += colGold * moonVeil * aboveFog * (0.075 + uBreath * 0.035 + uCompleted * 0.06);
-        sky += mix(colGold, colPaper, 0.45) * moonHalo * aboveFog * (0.14 + uBreath * 0.05 + uCompleted * 0.08);
-
-        // Whisper-thin warm horizon mist strictly fading back to colNight at y = 0 (zero seam)
-        float mistBand = exp(-pow((y - 0.065) * 16.0, 2.0)) * aboveHorizon;
-        float mistWave = 0.65 + 0.35 * sin(az * 2.8 + uTime * 0.07);
-        sky += mix(colEmerald, colGold, 0.25) * mistBand * mistWave * (0.14 + uBreath * 0.06 + uCompleted * 0.08);
-
-        // Seamlessly lock exact horizon band to colNight so water mirror dissolves cleanly into mist
-        float seamLock = 1.0 - smoothstep(0.0, 0.028, y);
-        sky = mix(sky, colNight, seamLock);
-
+        float y = max(d.y, 0.0);
+        vec3 sky = mix(uMist, lin(vec3(0.030, 0.150, 0.125)), smoothstep(0.0, 0.2, y));
+        sky = mix(sky, lin(vec3(0.012, 0.070, 0.066)), smoothstep(0.14, 0.62, y));
+        float toMoon = max(dot(d, normalize(vec3(0.0, 0.1, -1.0))), 0.0);
+        sky += lin(vec3(0.95, 0.76, 0.42)) * pow(toMoon, 30.0) * (0.12 + uBreath * 0.05 + uCompleted * 0.10);
+        float cell = hash(floor(d.xy * 190.0));
+        sky += vec3(0.9, 0.85, 0.7) * step(0.9975, cell) * smoothstep(0.16, 0.4, y) * 0.35;
         gl_FragColor = vec4(sky, 1.0);
       }
     `,
   });
-
-  const mesh = new THREE.Mesh(geo, mat);
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(70, 40, 24), mat);
   mesh.renderOrder = -10;
   return { mesh, uniforms };
 }
 
-/**
- * Tranquil dark emerald-ink water mirror with analytical multi-wave ripples,
- * expanding golden chime ripples, and warm moonlight & golden bowl specular shimmer.
- */
-function createWaterMirror() {
-  const geo = new THREE.PlaneGeometry(76, 76, 24, 24);
+/** 初升的满月，正好落在人物身后；外圈金环随呼吸张合，是主要的呼吸指引。 */
+function createMoon() {
+  const uniforms = {
+    uTime: { value: 0 },
+    uBreath: { value: 0.25 },
+    uActive: { value: 0 },
+    uCompleted: { value: 0 },
+  };
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms,
+    vertexShader: /* glsl */ `
+      varying vec2 vP;
+      varying float vWorldY;
+      void main() {
+        vP = position.xy;
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vWorldY = w.y - modelMatrix[3].y + 4.1; // 月亮抬高时下缘仍没入水雾
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      ${GLSL_COMMON}
+      uniform float uTime;
+      uniform float uBreath;
+      uniform float uActive;
+      uniform float uCompleted;
+      varying vec2 vP;
+      varying float vWorldY;
+      void main() {
+        float r = length(vP);
+        float aa = fwidth(r);
+        float disc = 1.0 - smoothstep(1.0 - aa * 1.5, 1.0, r);
+        float maria = smoothstep(0.42, 0.7, fbm(vP * 2.1 + 4.3));
+        vec3 surface = mix(lin(vec3(1.0, 0.90, 0.64)), lin(vec3(0.90, 0.70, 0.40)), maria * 0.75);
+        surface *= (0.86 + 0.18 * (1.0 - r * r)) * (0.86 + uCompleted * 0.2);
+
+        vec3 gold = lin(vec3(0.95, 0.78, 0.42));
+        float halo = exp(-max(r - 1.0, 0.0) * 3.0) * (0.17 + uBreath * 0.13 + uCompleted * 0.12) * smoothstep(2.6, 1.6, r);
+
+        // 呼吸金环：吸气张开，屏息停住，呼气收拢
+        float ringR = 1.10 + uBreath * 0.34;
+        float ring = exp(-pow((r - ringR) / (0.007 + aa), 2.0));
+        float ringGlow = exp(-pow((r - ringR) / 0.06, 2.0)) * 0.22;
+        float ringA = (ring + ringGlow) * (0.22 + uActive * 0.78);
+
+        float alpha = max(disc, clamp(halo + ringA, 0.0, 1.0));
+        vec3 col = mix(gold * (1.0 + ringA * 0.7), surface, disc);
+        // 月亮下缘没入水雾
+        alpha *= smoothstep(-0.2, 3.0, vWorldY);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), mat);
+  mesh.scale.setScalar(5.7);
+  mesh.position.set(0, 4.1, -34);
+  mesh.renderOrder = -9;
+  return { mesh, uniforms };
+}
+
+/** 三层水墨远山，山脚化进雾里。 */
+function createMountains() {
+  const group = new THREE.Group();
+  const uLift = { value: 0 };
+  const layers = [
+    { z: -32, height: 4.2, seed: 3.1, freq: 0.10, tint: [0.115, 0.330, 0.275] },
+    { z: -28, height: 3.0, seed: 11.7, freq: 0.14, tint: [0.075, 0.255, 0.205] },
+    { z: -24, height: 1.9, seed: 27.4, freq: 0.19, tint: [0.042, 0.180, 0.142] },
+  ];
+  layers.forEach((l, i) => {
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uMist: { value: new THREE.Color(PALETTE.mist) },
+        uTint: { value: new THREE.Vector3(...l.tint) },
+        uSeed: { value: l.seed },
+        uFreq: { value: l.freq },
+        uHeight: { value: l.height },
+        uLift,
+      },
+      vertexShader: /* glsl */ `
+        uniform float uLift;
+        varying vec3 vW;
+        void main() {
+          vec4 w = modelMatrix * vec4(position, 1.0);
+          vW = w.xyz;
+          w.y += uLift;
+          gl_Position = projectionMatrix * viewMatrix * w;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        ${GLSL_COMMON}
+        uniform vec3 uMist;
+        uniform vec3 uTint;
+        uniform float uSeed;
+        uniform float uFreq;
+        uniform float uHeight;
+        varying vec3 vW;
+        void main() {
+          float x = vW.x * uFreq + uSeed;
+          // 中间留出月亮升起的谷口
+          float valley = mix(0.34, 1.0, smoothstep(2.0, 17.0, abs(vW.x)));
+          float ridge = uHeight * valley * (0.35 + 1.25 * fbm(vec2(x, uSeed)) + 0.10 * noise(vec2(x * 9.0, 1.0)));
+          float aa = fwidth(vW.y) * 1.4 + 0.015;
+          float mask = smoothstep(ridge + aa, ridge - aa, vW.y);
+          float depth = clamp(vW.y / max(ridge, 0.1), 0.0, 1.0);
+          vec3 col = mix(uMist, lin(uTint), smoothstep(0.05, 0.95, depth));
+          gl_FragColor = vec4(col, mask * smoothstep(0.0, 0.55, depth));
+        }
+      `,
+    });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(130, 12), mat);
+    mesh.position.set(0, 5.4, l.z);
+    mesh.renderOrder = -8 + i;
+    group.add(mesh);
+  });
+  return { group, uLift };
+}
+
+/** 水面镜像：把相机翻到水下渲染一次，供水面着色器采样。 */
+function createMirror() {
+  const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+  const cam = new THREE.PerspectiveCamera();
+  const matrix = new THREE.Matrix4();
+  const look = new THREE.Vector3();
+  const plane = new THREE.Plane();
+  const clip = new THREE.Vector4();
+  const q = new THREE.Vector4();
+  const up = new THREE.Vector3(0, 1, 0);
+  const coplanar = new THREE.Vector3(0, WATER_Y, 0);
+
+  function render(renderer, scene, camera, hidden) {
+    camera.updateMatrixWorld();
+    camera.getWorldDirection(look).add(camera.position);
+    look.y = 2 * WATER_Y - look.y;
+    cam.position.set(camera.position.x, 2 * WATER_Y - camera.position.y, camera.position.z);
+    cam.up.set(0, -1, 0);
+    cam.lookAt(look);
+    cam.updateMatrixWorld();
+    cam.projectionMatrix.copy(camera.projectionMatrix);
+    cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+
+    matrix.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+    matrix.multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+
+    // 斜近裁剪面：水面以下的木桩不进入倒影
+    plane.setFromNormalAndCoplanarPoint(up, coplanar).applyMatrix4(cam.matrixWorldInverse);
+    clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+    const e = cam.projectionMatrix.elements;
+    q.set((Math.sign(clip.x) + e[8]) / e[0], (Math.sign(clip.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]);
+    clip.multiplyScalar(2 / clip.dot(q));
+    e[2] = clip.x;
+    e[6] = clip.y;
+    e[10] = clip.z + 1;
+    e[14] = clip.w;
+
+    const auto = renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate = false;
+    hidden.visible = false;
+    renderer.setRenderTarget(target);
+    renderer.clear();
+    renderer.render(scene, cam);
+    hidden.visible = true;
+    renderer.shadowMap.autoUpdate = auto;
+  }
+
+  return { target, matrix, render };
+}
+
+/** 水镜：真实倒影 + 微波 + 钵声涟漪（每圈涟漪有自己的圆心）。 */
+function createWaterMirror(mirror) {
+  const geo = new THREE.PlaneGeometry(140, 140);
   geo.rotateX(-Math.PI / 2);
 
   const rippleAges = new Float32Array(RIPPLE_SLOTS).fill(-1);
   const rippleStrengths = new Float32Array(RIPPLE_SLOTS).fill(0);
+  const rippleOrigins = Array.from({ length: RIPPLE_SLOTS }, () => new THREE.Vector3());
 
   const uniforms = {
     uTime: { value: 0 },
     uBreath: { value: 0.25 },
-    uResonance: { value: 0 },
     uCompleted: { value: 0 },
-    uBowlY: { value: 0 },
+    uMist: { value: new THREE.Color(PALETTE.mist) },
+    uMirror: { value: mirror.target.texture },
+    uMirrorMatrix: { value: mirror.matrix },
+    uDeck: { value: new THREE.Vector3(0, DECK_RADIUS, DECK_RADIUS) }, // 木台中心 z、x 半径、z 半径
+    uPull: { value: 0 },
     uRippleAges: { value: rippleAges },
     uRippleStrengths: { value: rippleStrengths },
+    uRippleOrigins: { value: rippleOrigins },
   };
 
   const mat = new THREE.ShaderMaterial({
     uniforms,
     vertexShader: /* glsl */ `
+      uniform mat4 uMirrorMatrix;
       varying vec3 vWorldPos;
+      varying vec4 vMirror;
       void main() {
         vec4 worldPos = modelMatrix * vec4(position, 1.0);
         vWorldPos = worldPos.xyz;
+        vMirror = uMirrorMatrix * worldPos;
         gl_Position = projectionMatrix * viewMatrix * worldPos;
       }
     `,
     fragmentShader: /* glsl */ `
+      ${GLSL_COMMON}
       uniform float uTime;
       uniform float uBreath;
-      uniform float uResonance;
       uniform float uCompleted;
-      uniform float uBowlY;
-      uniform float uRippleAges[6];
-      uniform float uRippleStrengths[6];
-
+      uniform vec3 uMist;
+      uniform vec3 uDeck;
+      uniform float uPull;
+      uniform sampler2D uMirror;
+      uniform float uRippleAges[${RIPPLE_SLOTS}];
+      uniform float uRippleStrengths[${RIPPLE_SLOTS}];
+      uniform vec3 uRippleOrigins[${RIPPLE_SLOTS}]; // xz 圆心，y 起始半径
       varying vec3 vWorldPos;
+      varying vec4 vMirror;
 
       void main() {
         vec2 p = vWorldPos.xz;
-        float dist = length(p);
-        vec2 radialDir = dist > 0.0001 ? p / dist : vec2(0.0, 1.0);
+        // dist：到木台边缘的距离 + 单人木台半径
+        vec2 fromDeck = vec2(p.x, p.y - uDeck.x);
+        float dist = ${DECK_RADIUS.toFixed(1)} + (length(fromDeck / uDeck.yz) - 1.0) * min(uDeck.y, uDeck.z);
+        vec2 slope = vec2(0.0);
 
-        // 1. Calm organic directional micro-waves (silk-still temple lake)
-        float dx = 0.0;
-        float dz = 0.0;
+        // 丝绸般的静水微波
+        slope += cos(dot(p, vec2(0.82, 0.57)) * 1.65 - uTime * 0.44) * 0.020 * vec2(0.82, 0.57);
+        slope += cos(dot(p, vec2(-0.64, 0.77)) * 2.35 - uTime * 0.36) * 0.016 * vec2(-0.64, 0.77);
+        slope += cos(dot(p, vec2(0.32, -0.95)) * 3.40 - uTime * 0.52) * 0.012 * vec2(0.32, -0.95);
+        slope += cos(dot(p, vec2(0.48, 0.88)) * 7.20 - uTime * 0.72) * 0.007 * vec2(0.48, 0.88);
 
-        float w1 = dot(p, vec2(0.82, 0.57)) * 1.65 - uTime * 0.44;
-        float w2 = dot(p, vec2(-0.64, 0.77)) * 2.35 - uTime * 0.36;
-        float w3 = dot(p, vec2(0.32, -0.95)) * 3.40 - uTime * 0.52;
-        float w4 = dot(p, vec2(-0.91, -0.41)) * 1.10 + uTime * 0.25;
-        float w5 = dot(p, vec2(0.48, 0.88)) * 5.20 - uTime * 0.62;
+        // 木台边随呼吸荡开的轻波
+        vec2 radial = fromDeck / max(length(fromDeck), 0.001);
+        slope += radial * cos(dist * 5.2 - uTime * 1.3) * (0.010 + uBreath * 0.016) * exp(-abs(dist - ${DECK_RADIUS.toFixed(1)}) * 0.55);
 
-        float c1 = cos(w1) * 0.024;
-        float c2 = cos(w2) * 0.018;
-        float c3 = cos(w3) * 0.012;
-        float c4 = cos(w4) * 0.019;
-        float c5 = cos(w5) * 0.007;
-
-        dx += c1 * 0.82 - c2 * 0.64 + c3 * 0.32 - c4 * 0.91 + c5 * 0.48;
-        dz += c1 * 0.57 + c2 * 0.77 - c3 * 0.95 - c4 * 0.41 + c5 * 0.88;
-
-        // 2. Subtle autonomous breathing ripple beneath the singing bowl
-        float breathAtten = exp(-dist * 0.28);
-        float breathWave = cos(dist * 3.4 - uTime * 1.15) * (0.014 + uBreath * 0.014) * breathAtten;
-        dx += radialDir.x * breathWave;
-        dz += radialDir.y * breathWave;
-
-        // 3. Expanding golden chime ripples (ring buffer of 6 simultaneous rings)
-        float rippleGlow = 0.0;
-        for (int i = 0; i < 6; i++) {
+        float glow = 0.0;
+        for (int i = 0; i < ${RIPPLE_SLOTS}; i++) {
           float age = uRippleAges[i];
-          float strength = uRippleStrengths[i];
-          if (age >= 0.0 && age < 6.2 && strength > 0.001) {
-            float ringR = 0.95 + age * 2.25;
-            float delta = dist - ringR;
-            float env = exp(-age * 0.62) * smoothstep(0.0, 0.16, age) * smoothstep(6.2, 4.0, age) * min(strength, 1.35);
-
-            // Delicate crisp wave ring + softer trailing harmonic wake
-            float bandWidth = 0.18 + age * 0.042;
-            float gMain = exp(-(delta * delta) / (bandWidth * bandWidth));
-            float wakeDelta = delta + 0.46;
-            float gWake = exp(-(wakeDelta * wakeDelta) / ((bandWidth * 1.35) * (bandWidth * 1.35))) * 0.38;
-
-            float slope = (-delta * 3.8 * gMain - wakeDelta * 2.0 * gWake) * 0.095 * env;
-            dx += radialDir.x * slope;
-            dz += radialDir.y * slope;
-
-            float crest = exp(-(delta * delta) / ((bandWidth * 0.38) * (bandWidth * 0.38)));
-            float wakeCrest = exp(-(wakeDelta * wakeDelta) / ((bandWidth * 0.55) * (bandWidth * 0.55))) * 0.28;
-            rippleGlow += (crest + wakeCrest) * env;
-          }
+          if (age < 0.0) continue;
+          vec2 q = p - uRippleOrigins[i].xz;
+          float r = length(q);
+          float delta = r - (uRippleOrigins[i].y + age * 1.75);
+          float env = exp(-age * 0.62) * smoothstep(0.0, 0.16, age) * smoothstep(6.2, 4.0, age) * min(uRippleStrengths[i], 1.35);
+          float width = 0.12 + age * 0.045;
+          float crest = exp(-(delta * delta) / (width * width));
+          float wake = exp(-((delta + 0.42) * (delta + 0.42)) / (width * width * 1.8)) * 0.4;
+          slope += q / max(r, 0.001) * (-delta * crest - (delta + 0.42) * wake) / width * 0.16 * env;
+          glow += (exp(-(delta * delta) / (width * width * 0.10)) + wake * 0.25) * env;
         }
-        rippleGlow = min(rippleGlow, 1.25);
 
-        // Dampen wave amplitude very far out so horizon stays tranquil
-        float waveFade = smoothstep(26.0, 3.5, dist);
-        vec3 N = normalize(vec3(-dx * waveFade, 1.0, -dz * waveFade));
+        float calmFar = smoothstep(30.0, 4.0, dist);
+        slope *= calmFar;
+        vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y));
         vec3 V = normalize(cameraPosition - vWorldPos);
-        float NdotV = max(dot(N, V), 0.001);
-        float fresnel = pow(1.0 - NdotV, 3.6);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
 
-        // Base ink-emerald water tones + warm antique amber-gold (never chartreuse)
-        vec3 colDeep    = vec3(0.017, 0.072, 0.055);
-        vec3 colEmerald = vec3(0.048, 0.205, 0.158); // #0E3B2E
-        vec3 colJadeSky = vec3(0.072, 0.238, 0.186);
-        vec3 colGold    = vec3(0.815, 0.585, 0.155); // rich antique gold #D09527
-        vec3 colGoldHi  = vec3(0.955, 0.785, 0.410); // warm hammered gold #F4C868
-        vec3 colPaper   = vec3(0.969, 0.949, 0.902); // warm paper mist #F7F2E6
-        vec3 colFog     = vec3(0.028, 0.118, 0.090); // #071E17
+        // 倒影按波面偏移，并沿竖直方向轻微拉丝
+        vec2 uv = vMirror.xy / vMirror.w + vec2(-slope.x, slope.y * 0.9) * 0.55;
+        vec3 refl = vec3(0.0);
+        for (int i = -2; i <= 2; i++) {
+          refl += texture2D(uMirror, uv + vec2(0.0, float(i) * 0.0032)).rgb;
+        }
+        refl *= 0.2;
 
-        float centerPool = exp(-dist * dist * 0.06);
-        vec3 water = mix(colDeep, colEmerald, centerPool * 0.65 + 0.14);
-        water = mix(water, colJadeSky, fresnel * 0.44);
+        vec3 deep = lin(vec3(0.020, 0.115, 0.095));
+        vec3 jade = lin(vec3(0.060, 0.265, 0.210));
+        vec3 body = mix(deep, jade, exp(-max(dist, 0.0) * dist * 0.03) * 0.7);
+        vec3 water = mix(body, refl, clamp(0.20 + fresnel * 0.78, 0.0, 0.92));
 
-        // Warm golden bowl reflection pool directly beneath the floating bowl
-        vec2 reflP = p + N.xz * (1.35 + max(uBowlY + 0.6, 0.1) * 0.35);
-        float rBowl = length(reflP);
-        float bowlMirror = exp(-(rBowl * rBowl) / (2.3 + uBreath * 0.85));
-        float bowlRingRefl = exp(-pow((rBowl - 1.35) * 1.75, 2.0));
-        float energy = 0.42 + uBreath * 0.32 + uResonance * 0.28 + uCompleted * 0.24;
-        water += colGold * bowlMirror * 0.19 * energy;
-        water += colGoldHi * bowlRingRefl * (0.09 + uBreath * 0.07 + uResonance * 0.12);
+        vec3 gold = lin(vec3(0.95, 0.76, 0.38));
+        water += gold * min(glow, 1.2) * (0.42 + uCompleted * 0.2);
+        water += gold * exp(-pow((dist - ${(DECK_RADIUS + 0.12).toFixed(2)}) * 2.6, 2.0)) * (0.02 + uBreath * 0.05 + uCompleted * 0.05);
 
-        // Moonlight specular shimmer path across the tranquil water mirror
-        vec3 Lmoon = normalize(vec3(0.0, 0.24, -1.0));
-        vec3 Hmoon = normalize(Lmoon + V);
-        float specBroad = pow(max(dot(N, Hmoon), 0.0), 34.0);
-        float specSparkle = pow(max(dot(N, Hmoon), 0.0), 190.0);
-        float moonPathMask = smoothstep(-2.0, 14.0, -p.y + 4.0) * exp(-abs(p.x) * 0.19);
-
-        water += mix(colGold, colGoldHi, 0.4) * specBroad * (0.16 + moonPathMask * 0.14 + uCompleted * 0.06);
-        water += mix(colGoldHi, colPaper, 0.55) * specSparkle * (0.34 + uBreath * 0.10 + uCompleted * 0.10);
-
-        // Overhead singing-bowl core specular reflection illuminating water ripples
-        vec3 corePos = vec3(0.0, uBowlY + 0.55, 0.0);
-        vec3 Lcore = normalize(corePos - vWorldPos);
-        vec3 Hcore = normalize(Lcore + V);
-        float coreDistAtten = 1.0 / (1.0 + dist * dist * 0.11);
-        float coreSpec = pow(max(dot(N, Hcore), 0.0), 54.0) * coreDistAtten;
-        water += colGoldHi * coreSpec * (0.30 + uBreath * 0.26 + uResonance * 0.36);
-
-        // Expanding golden chime ripple luminance (fine liquid-gold filigree crests)
-        vec3 rippleCol = mix(colGold, colGoldHi, clamp(rippleGlow * 0.65, 0.0, 1.0));
-        water += rippleCol * rippleGlow * (0.44 + uCompleted * 0.14);
-        water += colPaper * pow(clamp(rippleGlow, 0.0, 1.0), 2.8) * 0.16;
-
-        // Seamless distance mist fade into #071E17 well before the geometry edge
-        float fogFactor = smoothstep(7.5, 25.0, dist);
-        water = mix(water, colFog, fogFactor);
-
+        water = mix(water, uMist, smoothstep(9.0, 34.0, length(vWorldPos - cameraPosition) - 6.0 - uPull) * 0.86);
         gl_FragColor = vec4(water, 1.0);
       }
     `,
@@ -534,339 +648,509 @@ function createWaterMirror() {
 
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.y = WATER_Y;
-  return { mesh, uniforms, rippleAges, rippleStrengths };
+  mesh.renderOrder = -2;
+  return { mesh, uniforms, rippleAges, rippleStrengths, rippleOrigins };
 }
 
-/**
- * Sculpt the central Golden Singing Bowl + Luminous Breathing Core + Concentric Aura Rings.
- */
-function createSingingBowlAssembly(textures, glowTex) {
-  const root = new THREE.Group();
-  const bowlGroup = new THREE.Group();
-  root.add(bowlGroup);
+function seededRandom(seed) {
+  let s = seed;
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967295;
+  };
+}
 
-  // Smooth artisanal singing bowl silhouette (outer foot -> curved belly -> thick hammered rim -> inner basin)
-  const controlPts = [
-    new THREE.Vector2(0.0, -0.50),
-    new THREE.Vector2(0.42, -0.51),
-    new THREE.Vector2(0.62, -0.49),
-    new THREE.Vector2(0.86, -0.40),
-    new THREE.Vector2(1.10, -0.22),
-    new THREE.Vector2(1.24, -0.02),
-    new THREE.Vector2(1.29, 0.17),
-    new THREE.Vector2(1.275, 0.305),
-    new THREE.Vector2(1.245, 0.348),
-    new THREE.Vector2(1.185, 0.358),
-    new THREE.Vector2(1.135, 0.334),
-    new THREE.Vector2(1.145, 0.19),
-    new THREE.Vector2(1.07, -0.03),
-    new THREE.Vector2(0.88, -0.22),
-    new THREE.Vector2(0.56, -0.32),
-    new THREE.Vector2(0.0, -0.34),
-  ];
-  const profileCurve = new THREE.SplineCurve(controlPts);
-  const profilePoints = profileCurve.getPoints(64);
-  // Ensure closed center endpoints have exact x = 0 to avoid polar pinholes
-  profilePoints[0].x = 0;
-  profilePoints[profilePoints.length - 1].x = 0;
+/** 木台顶面：横铺木板的颜色与凹凸贴图。 */
+function createPlankTextures() {
+  const size = 1024;
+  const make = () => {
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    return c;
+  };
+  const color = make();
+  const bump = make();
+  const c = color.getContext('2d');
+  const b = bump.getContext('2d');
+  const rand = seededRandom(77);
+  const planks = 15;
+  const h = size / planks;
+  for (let i = 0; i < planks; i++) {
+    const y = i * h;
+    const l = 33 + rand() * 9;
+    c.fillStyle = `hsl(${25 + rand() * 6}, ${38 + rand() * 8}%, ${l}%)`;
+    c.fillRect(0, y, size, h);
+    b.fillStyle = '#9a9a9a';
+    b.fillRect(0, y, size, h);
+    for (let g = 0; g < 46; g++) {
+      const gy = y + rand() * h;
+      const amp = 1 + rand() * 3;
+      const ph = rand() * 6;
+      const dark = rand() > 0.4;
+      const stroke = (ctx, style) => {
+        ctx.strokeStyle = style;
+        ctx.lineWidth = 0.6 + rand() * 1.2;
+        ctx.beginPath();
+        for (let x = 0; x <= size; x += 32) ctx.lineTo(x, gy + Math.sin(x * 0.007 + ph) * amp);
+        ctx.stroke();
+      };
+      stroke(c, dark ? `rgba(38, 20, 10, ${0.1 + rand() * 0.16})` : `rgba(235, 190, 130, ${0.05 + rand() * 0.1})`);
+      stroke(b, `rgba(60, 60, 60, ${0.1 + rand() * 0.2})`);
+    }
+    c.fillStyle = 'rgba(14, 8, 5, 0.85)';
+    c.fillRect(0, y, size, 3);
+    c.fillStyle = 'rgba(255, 220, 170, 0.14)';
+    c.fillRect(0, y + 3, size, 2);
+    b.fillStyle = '#000';
+    b.fillRect(0, y, size, 4);
+  }
+  const map = new THREE.CanvasTexture(color);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  const bumpMap = new THREE.CanvasTexture(bump);
+  bumpMap.anisotropy = 8;
+  for (const tex of [map, bumpMap]) {
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.center.set(0.5, 0.5);
+  }
+  return { map, bumpMap };
+}
 
-  const bowlGeo = new THREE.LatheGeometry(profilePoints, 84);
-  bowlGeo.computeVertexNormals();
+/** 圆形木台 + 伸进雾里的栈桥 + 桥边纸灯笼。 */
+function createDeck(glowTex) {
+  const group = new THREE.Group();
+  const platform = new THREE.Group(); // 随人数扩展
+  const bridge = new THREE.Group(); // 整体外移，始终接在木台边上
+  group.add(platform, bridge);
+  const { map, bumpMap } = createPlankTextures();
+  const topMat = new THREE.MeshStandardMaterial({ map, bumpMap, bumpScale: 1.6, roughness: 0.62, metalness: 0, envMapIntensity: 0.5 });
+  const wood = new THREE.MeshStandardMaterial({ color: PALETTE.walnut, roughness: 0.74, envMapIntensity: 0.45 });
+  const darkWood = new THREE.MeshStandardMaterial({ color: 0x3a2616, roughness: 0.8, envMapIntensity: 0.4 });
+  const gold = new THREE.MeshStandardMaterial({ color: PALETTE.goldAntique, metalness: 0.85, roughness: 0.34 });
+
+  const top = new THREE.Mesh(new THREE.CircleGeometry(DECK_RADIUS - 0.05, 96), topMat);
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = DECK_Y;
+  const edgeProfile = [[-0.05, 0], [-0.03, 0.012], [0, 0.004], [0.022, -0.03], [0.022, -0.11], [0, -0.14], [-0.06, -0.15]];
+  const edge = new THREE.Mesh(new THREE.LatheGeometry(edgeProfile.map(([r, y]) => new THREE.Vector2(DECK_RADIUS + r, y)).reverse(), 96), wood);
+  edge.position.y = DECK_Y;
+  const inlay = new THREE.Mesh(new THREE.TorusGeometry(DECK_RADIUS - 0.2, 0.009, 6, 128), gold);
+  inlay.rotation.x = Math.PI / 2;
+  inlay.position.y = DECK_Y;
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(DECK_RADIUS - 0.22, DECK_RADIUS - 0.3, 0.6, 64, 1, true), darkWood);
+  skirt.position.y = DECK_Y - 0.42;
+  platform.add(top, edge, inlay, skirt);
+
+  // 栈桥木板
+  const rand = seededRandom(913);
+  const plankCount = 48;
+  const planks = new THREE.InstancedMesh(new THREE.BoxGeometry(1.02, 0.05, 0.235), wood.clone(), plankCount);
+  planks.material.color.set(0xffffff);
+  const m = new THREE.Matrix4();
+  const qRot = new THREE.Quaternion();
+  const pos = new THREE.Vector3();
+  const one = new THREE.Vector3(1, 1, 1);
+  const tone = new THREE.Color();
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < plankCount; i++) {
+    pos.copy(WALK_DIR).multiplyScalar(DECK_RADIUS + 0.04 + i * 0.262);
+    pos.y = DECK_Y - 0.03 + (rand() - 0.5) * 0.008;
+    qRot.setFromAxisAngle(yAxis, WALK_ANGLE + (rand() - 0.5) * 0.035);
+    planks.setMatrixAt(i, m.compose(pos, qRot, one));
+    planks.setColorAt(i, tone.setHSL(0.07 + rand() * 0.015, 0.38, 0.27 + rand() * 0.07));
+  }
+  planks.frustumCulled = false;
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.06, plankCount * 0.262), darkWood);
+  beam.position.copy(WALK_DIR).multiplyScalar(DECK_RADIUS + plankCount * 0.131);
+  beam.position.y = DECK_Y - 0.09;
+  beam.rotation.y = WALK_ANGLE;
+  bridge.add(beam);
+
+  // 桥桩
+  const side = new THREE.Vector3(WALK_DIR.z, 0, -WALK_DIR.x);
+  const postCount = 14;
+  const posts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.052, 0.058, 0.9, 12), darkWood, postCount);
+  for (let i = 0; i < postCount; i++) {
+    const s = i % 2 ? 1 : -1;
+    pos.copy(WALK_DIR).multiplyScalar(2.6 + Math.floor(i / 2) * 1.7).addScaledVector(side, s * 0.5);
+    pos.y = DECK_Y - 0.36;
+    posts.setMatrixAt(i, m.compose(pos, qRot.identity(), one));
+  }
+  posts.frustumCulled = false;
+  bridge.add(planks, posts);
+
+  // 纸灯笼
+  const paper = new THREE.MeshStandardMaterial({ color: 0xffe2ae, emissive: 0xffa94a, emissiveIntensity: 1.5, roughness: 0.9 });
+  const bodyPts = [[0, -0.15], [0.07, -0.15], [0.115, -0.1], [0.132, 0], [0.115, 0.1], [0.07, 0.15], [0, 0.15]].map(([r, y]) => new THREE.Vector2(r, y));
+  const bodyGeo = new THREE.LatheGeometry(new THREE.SplineCurve(bodyPts).getPoints(24).map((p) => new THREE.Vector2(Math.max(0, p.x), p.y)), 28);
+  const lamps = [[2.75, 1], [5.0, -1]].map(([r, s]) => {
+    const lamp = new THREE.Group();
+    lamp.position.copy(WALK_DIR).multiplyScalar(r).addScaledVector(side, s * 0.62);
+    lamp.position.y = DECK_Y;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.03, 1.75, 10), darkWood);
+    pole.position.y = 0.45;
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.34, 8), darkWood);
+    arm.rotation.z = Math.PI / 2;
+    arm.position.set(-0.13, 1.28, 0);
+    const swing = new THREE.Group();
+    swing.position.set(-0.26, 1.27, 0);
+    const body = new THREE.Mesh(bodyGeo, paper);
+    body.position.y = -0.23;
+    const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.074, 0.03, 20), darkWood);
+    capTop.position.y = -0.075;
+    const capBottom = capTop.clone();
+    capBottom.position.y = -0.385;
+    const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.13, 10), new THREE.MeshStandardMaterial({ color: 0xc4532f, roughness: 0.9 }));
+    tassel.position.y = -0.46;
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffa640, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    halo.position.y = -0.23;
+    halo.scale.setScalar(1.5);
+    swing.add(body, capTop, capBottom, tassel, halo);
+    lamp.add(pole, arm, swing);
+    pole.castShadow = true;
+    bridge.add(lamp);
+    return swing;
+  });
+
+  for (const o of [top, edge, planks]) o.receiveShadow = true;
+
+  const root = WALK_DIR.clone().multiplyScalar(DECK_RADIUS);
+  return {
+    group,
+    bridge,
+    lamps,
+    textures: [map, bumpMap],
+    setShape(deck) {
+      const sx = deck.a / DECK_RADIUS;
+      const sz = deck.b / DECK_RADIUS;
+      platform.scale.set(sx, 1, sz);
+      platform.position.z = DECK_RADIUS - deck.b;
+      map.repeat.set(sx, sz);
+      bumpMap.repeat.set(sx, sz);
+      toShore(deck, root.x, root.z, bridge.position);
+      bridge.position.x -= root.x;
+      bridge.position.z -= root.z;
+    },
+  };
+}
+
+/** 蒲团：一圈圈真实几何的草编绳盘成。simple 供同坐者批量使用，省去被身体挡住的内圈。 */
+function createCushionGeometry(simple) {
+  const pos = [];
+  const col = [];
+  const index = [];
+  const rand = seededRandom(4021);
+  const straw = new THREE.Color(PALETTE.straw);
+  const binding = new THREE.Color(0x2f6d58);
+  const c = new THREE.Color();
+
+  const coil = (R, y, r, base) => {
+    const segs = Math.max(48, Math.round(R * (simple ? 190 : 420)));
+    const sides = simple ? 6 : 10;
+    const twists = Math.max(6, Math.round(R * (simple ? 44 : 78)));
+    const start = pos.length / 3;
+    const shade = 0.9 + rand() * 0.2;
+    for (let i = 0; i <= segs; i++) {
+      const u = (i / segs) * Math.PI * 2;
+      for (let j = 0; j <= sides; j++) {
+        const v = (j / sides) * Math.PI * 2;
+        const groove = Math.cos(v * 2 + u * twists);
+        const rr = r * (1 + 0.17 * groove);
+        const d = R + Math.cos(v) * rr;
+        pos.push(Math.cos(u) * d, y + Math.sin(v) * rr, Math.sin(u) * d);
+        c.copy(base).multiplyScalar(shade * (0.8 + 0.24 * groove));
+        col.push(c.r, c.g, c.b);
+        if (i < segs && j < sides) {
+          const k = start + i * (sides + 1) + j;
+          const n = k + sides + 1;
+          index.push(k, k + 1, n, n, k + 1, n + 1);
+        }
+      }
+    }
+  };
+
+  coil(0.7, 0.036, 0.038, straw);
+  coil(0.735, 0.09, 0.038, straw);
+  coil(0.745, 0.142, 0.036, binding);
+  coil(0.715, 0.19, 0.036, straw);
+  for (let R = 0.65; R > (simple ? 0.3 : 0.02); R -= 0.064) coil(R, 0.205 + 0.012 * (1 - R / 0.65), 0.036, straw);
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.setIndex(index);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** 自己的蒲团，坐下时会被压扁一点。 */
+function createCushion(mat) {
+  const group = new THREE.Group();
+  const weave = new THREE.Mesh(createCushionGeometry(false), mat);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.17, 48), new THREE.MeshStandardMaterial({ color: 0x6f5426, roughness: 1 }));
+  core.position.y = 0.1;
+  group.add(weave, core);
+  weave.castShadow = true;
+  weave.receiveShadow = true;
+  group.position.y = DECK_Y;
+  return group;
+}
+
+/** 蒲团旁的小金钵：点击敲响。 */
+function createSingingBowl(textures) {
+  const group = new THREE.Group();
+  group.position.copy(BOWL_POS);
+
+  const pts = [
+    [0.0, -0.50], [0.42, -0.51], [0.62, -0.49], [0.86, -0.40], [1.10, -0.22], [1.24, -0.02], [1.29, 0.17], [1.275, 0.305],
+    [1.245, 0.348], [1.185, 0.358], [1.135, 0.334], [1.145, 0.19], [1.07, -0.03], [0.88, -0.22], [0.56, -0.32], [0.0, -0.34],
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  const profile = new THREE.SplineCurve(pts).getPoints(64);
+  profile.forEach((p) => { p.x = Math.max(0, p.x); });
 
   const bowlMat = new THREE.MeshStandardMaterial({
     color: 0xf4dc92,
     map: textures.map,
     bumpMap: textures.bumpMap,
-    bumpScale: 0.013,
+    bumpScale: 0.6,
     roughnessMap: textures.roughnessMap,
     metalness: 0.86,
     roughness: 0.9,
     emissive: new THREE.Color(0x6c4c0b),
-    emissiveIntensity: 0.16,
-    envMapIntensity: 1.38,
-  });
-
-  const bowlMesh = new THREE.Mesh(bowlGeo, bowlMat);
-  bowlGroup.add(bowlMesh);
-
-  // Fine burnished gold engraved bands encircling the upper rim
-  const bandMat = new THREE.MeshStandardMaterial({
-    color: PALETTE.goldBright,
-    metalness: 0.94,
-    roughness: 0.18,
-    emissive: new THREE.Color(0x7c5a10),
-    emissiveIntensity: 0.22,
-    envMapIntensity: 1.5,
-  });
-  const bandUpper = new THREE.Mesh(new THREE.TorusGeometry(1.286, 0.011, 12, 96), bandMat);
-  bandUpper.rotation.x = Math.PI / 2;
-  bandUpper.position.y = 0.24;
-  bowlGroup.add(bandUpper);
-
-  const bandLower = new THREE.Mesh(new THREE.TorusGeometry(1.294, 0.0075, 10, 96), bandMat);
-  bandLower.rotation.x = Math.PI / 2;
-  bandLower.position.y = 0.175;
-  bowlGroup.add(bandLower);
-
-  // Inner basin warm light pool
-  const innerPoolMat = new THREE.MeshBasicMaterial({
-    map: glowTex,
-    color: PALETTE.goldBright,
-    transparent: true,
-    opacity: 0.45,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
+    emissiveIntensity: 0.2,
+    envMapIntensity: 1.4,
     side: THREE.DoubleSide,
   });
-  const innerPool = new THREE.Mesh(new THREE.CircleGeometry(1.06, 48), innerPoolMat);
-  innerPool.rotation.x = -Math.PI / 2;
-  innerPool.position.y = 0.04;
-  bowlGroup.add(innerPool);
+  const bowl = new THREE.Mesh(new THREE.LatheGeometry(profile, 72), bowlMat);
+  bowl.scale.setScalar(0.2);
+  bowl.position.y = 0.155;
+  bowl.castShadow = true;
 
-  // Soft luminous breathing core hovering serenely above the bowl basin
-  const coreGroup = new THREE.Group();
-  coreGroup.position.y = 0.62;
-  bowlGroup.add(coreGroup);
+  const pad = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 18), new THREE.MeshStandardMaterial({ color: 0xa8452a, roughness: 0.85, envMapIntensity: 0.5 }));
+  pad.scale.set(0.27, 0.06, 0.27);
+  pad.castShadow = true;
+  pad.receiveShadow = true;
 
-  const coreUniforms = {
-    uTime: { value: 0 },
-    uBreath: { value: 0.25 },
-    uResonance: { value: 0 },
-    uCompleted: { value: 0 },
-  };
+  const mallet = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.36, 8, 16), new THREE.MeshStandardMaterial({ color: 0x8a5a2e, roughness: 0.6 }));
+  mallet.rotation.set(Math.PI / 2, 0, 1.0);
+  mallet.position.set(0.34, -0.03, 0.22);
+  mallet.castShadow = true;
 
-  const coreMat = new THREE.ShaderMaterial({
+  const waves = [];
+  const waveGeo = new THREE.TorusGeometry(0.26, 0.004, 8, 80);
+  for (let i = 0; i < ACOUSTIC_WAVE_SLOTS; i++) {
+    const mat = new THREE.MeshBasicMaterial({ color: PALETTE.goldBright, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const mesh = new THREE.Mesh(waveGeo, mat);
+    mesh.rotation.x = Math.PI / 2;
+    mesh.visible = false;
+    group.add(mesh);
+    waves.push({ mesh, mat, age: -1, strength: 0 });
+  }
+
+  const hitMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.42, 16, 12),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })
+  );
+  hitMesh.position.y = 0.14;
+  group.add(pad, bowl, mallet, hitMesh);
+  return { group, bowl, bowlMat, waves, hitMesh };
+}
+
+/** 木台上随呼吸张合的光晕，与月亮外的金环同步。 */
+function createBreathAura() {
+  const uniforms = { uBreath: { value: 0.25 }, uActive: { value: 0 }, uCompleted: { value: 0 } };
+  const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: coreUniforms,
+    blending: THREE.AdditiveBlending,
+    uniforms,
     vertexShader: /* glsl */ `
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
+      varying vec2 vP;
       void main() {
-        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mvPos.xyz);
-        gl_Position = projectionMatrix * mvPos;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uTime;
-      uniform float uBreath;
-      uniform float uResonance;
-      uniform float uCompleted;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-
-      void main() {
-        float ndv = clamp(dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0);
-        float rim = pow(1.0 - ndv, 2.0);
-        float shimmer = 0.5 + 0.5 * sin(uTime * 2.2);
-
-        vec3 colPaper = vec3(0.969, 0.949, 0.902); // warm ivory pearl
-        vec3 colGold  = vec3(0.945, 0.765, 0.390); // warm antique gold
-        vec3 colDeep  = vec3(0.790, 0.545, 0.140); // amber bronze rim
-
-        vec3 col = mix(colGold, colPaper, pow(ndv, 1.65));
-        col = mix(col, colDeep, rim * 0.62);
-        col *= 0.88 + uBreath * 0.14 + uResonance * 0.18 + uCompleted * 0.12 + shimmer * 0.03;
-
-        float alpha = clamp(0.62 + ndv * 0.32 + uBreath * 0.05, 0.0, 0.94);
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
-
-  const coreSphere = new THREE.Mesh(new THREE.SphereGeometry(0.21, 36, 36), coreMat);
-  coreGroup.add(coreSphere);
-
-  // Outer ethereal breath aura shell
-  const haloShellMat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    uniforms: coreUniforms,
-    vertexShader: /* glsl */ `
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      void main() {
-        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mvPos.xyz);
-        gl_Position = projectionMatrix * mvPos;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uBreath;
-      uniform float uResonance;
-      uniform float uCompleted;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-
-      void main() {
-        float ndv = clamp(dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0);
-        float soft = pow(ndv, 2.2) * (1.0 - pow(ndv, 4.0) * 0.42);
-        vec3 col = mix(vec3(0.815, 0.585, 0.155), vec3(0.955, 0.785, 0.410), ndv);
-        float alpha = soft * (0.18 + uBreath * 0.15 + uResonance * 0.16 + uCompleted * 0.10);
-        gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.52));
-      }
-    `,
-  });
-  const haloShell = new THREE.Mesh(new THREE.SphereGeometry(0.39, 32, 32), haloShellMat);
-  coreGroup.add(haloShell);
-
-  // Volumetric bloom sprite cradling the breathing core
-  const coreSpriteMat = new THREE.SpriteMaterial({
-    map: glowTex,
-    color: 0xe6b44c,
-    transparent: true,
-    opacity: 0.42,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const coreSprite = new THREE.Sprite(coreSpriteMat);
-  coreSprite.scale.set(1.55, 1.55, 1);
-  coreGroup.add(coreSprite);
-
-  // Delicate concentric aura rings hovering around the bowl
-  const ringMat1 = new THREE.MeshBasicMaterial({
-    color: PALETTE.goldBright,
-    transparent: true,
-    opacity: 0.44,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const auraRingInner = new THREE.Mesh(new THREE.TorusGeometry(1.66, 0.009, 12, 100), ringMat1);
-  auraRingInner.rotation.set(Math.PI * 0.47, 0.1, 0);
-  auraRingInner.position.y = 0.28;
-  bowlGroup.add(auraRingInner);
-
-  const ringMat2 = new THREE.MeshBasicMaterial({
-    color: PALETTE.goldAntique,
-    transparent: true,
-    opacity: 0.3,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const auraRingMid = new THREE.Mesh(new THREE.TorusGeometry(2.14, 0.007, 10, 112), ringMat2);
-  auraRingMid.rotation.set(Math.PI * 0.51, -0.14, 0.08);
-  auraRingMid.position.y = 0.18;
-  bowlGroup.add(auraRingMid);
-
-  // Soft feathered horizontal breath halo ring
-  const breathHaloUniforms = {
-    uTime: { value: 0 },
-    uBreath: { value: 0.25 },
-    uResonance: { value: 0 },
-    uCompleted: { value: 0 },
-  };
-  const breathHaloMat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending,
-    uniforms: breathHaloUniforms,
-    vertexShader: /* glsl */ `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
+        vP = position.xy;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }
     `,
     fragmentShader: /* glsl */ `
-      uniform float uTime;
+      ${GLSL_COMMON}
       uniform float uBreath;
-      uniform float uResonance;
+      uniform float uActive;
       uniform float uCompleted;
-      varying vec2 vUv;
-
+      varying vec2 vP;
       void main() {
-        vec2 c = vUv * 2.0 - 1.0;
-        float r = length(c);
-        float ringCenter = 0.66 + uBreath * 0.14;
-        float d = abs(r - ringCenter);
-        float fineRing = exp(-(d * d) / 0.0024);
-        float softMist = exp(-(d * d) / 0.022) * 0.32;
-
-        float angle = atan(c.y, c.x);
-        float shimmer = 0.85 + 0.15 * sin(angle * 3.0 - uTime * 0.65);
-
-        vec3 col = mix(vec3(0.815, 0.585, 0.155), vec3(0.955, 0.785, 0.410), fineRing);
-        float alpha = (fineRing * 0.42 + softMist * 0.75) * shimmer * (0.28 + uBreath * 0.30 + uResonance * 0.24 + uCompleted * 0.20);
-        alpha *= smoothstep(1.0, 0.86, r);
-        gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.62));
+        float r = length(vP);
+        float ringR = 0.80 + uBreath * 0.72;
+        float ring = exp(-pow((r - ringR) * 26.0, 2.0)) + exp(-pow((r - ringR) * 6.0, 2.0)) * 0.3;
+        float pool = exp(-r * r * 1.4) * 0.35;
+        float a = (ring * (0.12 + uActive * 0.6) + pool * (uBreath * uActive + uCompleted)) * smoothstep(1.85, 1.6, r);
+        gl_FragColor = vec4(lin(vec3(0.97, 0.80, 0.44)), a * 0.7);
       }
     `,
   });
-  const breathHaloDisc = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), breathHaloMat);
-  breathHaloDisc.rotation.x = -Math.PI / 2;
-  breathHaloDisc.position.y = 0.14;
-  bowlGroup.add(breathHaloDisc);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.8), mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = DECK_Y + 0.008;
+  return { mesh, uniforms };
+}
 
-  // Expanding 3D golden acoustic wave rings emitted from the bowl rim on chime/tap
-  const acousticWaves = [];
-  const waveGeo = new THREE.TorusGeometry(1.26, 0.014, 10, 96);
-  for (let i = 0; i < ACOUSTIC_WAVE_SLOTS; i++) {
-    const wMat = new THREE.MeshBasicMaterial({
-      color: PALETTE.goldBright,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+/** 木台附近的荷叶与两朵荷花。 */
+function createLotusPond() {
+  const group = new THREE.Group();
+  const rand = seededRandom(5519);
+  const padShape = new THREE.Shape();
+  padShape.moveTo(0, 0);
+  padShape.absarc(0, 0, 1, 0.16, Math.PI * 2 - 0.16, false);
+  padShape.lineTo(0, 0);
+  const padGeo = new THREE.ShapeGeometry(padShape, 28);
+  padGeo.rotateX(-Math.PI / 2);
+  const spots = [
+    [-2.9, 1.0, 0.42], [-3.35, 0.45, 0.3], [-2.75, 1.75, 0.27], [-3.6, 1.35, 0.36], [3.3, 1.8, 0.36], [3.85, 1.4, 0.26], [2.95, 2.3, 0.24],
+    [-2.5, -1.7, 0.34], [-3.0, -2.2, 0.26], [-4.6, -0.7, 0.4], [4.4, 0.4, 0.36], [4.9, -0.2, 0.26], [-5.2, 0.6, 0.28],
+  ];
+  const pads = new THREE.InstancedMesh(padGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, envMapIntensity: 0.6, side: THREE.DoubleSide }), spots.length);
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const tone = new THREE.Color();
+  const anchors = []; // [对象或荷叶序号, x, z]
+  spots.forEach(([x, z, r], i) => {
+    q.setFromEuler(new THREE.Euler(0.02, rand() * 6.28, 0.02));
+    pads.setMatrixAt(i, m.compose(new THREE.Vector3(x, WATER_Y + 0.02 + rand() * 0.008, z), q, new THREE.Vector3(r, 1, r)));
+    anchors.push([i, x, z]);
+    pads.setColorAt(i, tone.setHSL(0.40 + rand() * 0.04, 0.5, 0.075 + rand() * 0.05));
+  });
+  group.add(pads);
+
+  const petalGeo = new THREE.SphereGeometry(1, 16, 12);
+  petalGeo.scale(0.055, 0.15, 0.022);
+  petalGeo.translate(0, 0.14, 0);
+  const petalMat = new THREE.MeshStandardMaterial({ color: 0xf2a498, roughness: 0.7, emissive: 0x8a2f22, emissiveIntensity: 0.3, envMapIntensity: 0.6 });
+  const heartMat = new THREE.MeshStandardMaterial({ color: PALETTE.goldBright, roughness: 0.6, emissive: 0x6a4a10, emissiveIntensity: 0.6 });
+  for (const [x, z, s, open] of [[-3.0, 0.72, 1.25, 1], [3.3, 1.75, 1.0, 0.72]]) {
+    const flower = new THREE.Group();
+    [[8, 1.05], [7, 0.66], [5, 0.3]].forEach(([n, tilt], ring) => {
+      for (let i = 0; i < n; i++) {
+        const petal = new THREE.Mesh(petalGeo, petalMat);
+        petal.rotation.set(tilt * open, (i / n) * Math.PI * 2 + ring * 0.4, 0, 'YXZ');
+        flower.add(petal);
+      }
     });
-    const wMesh = new THREE.Mesh(waveGeo, wMat);
-    wMesh.rotation.x = Math.PI / 2;
-    wMesh.position.y = 0.34;
-    wMesh.visible = false;
-    root.add(wMesh);
-    acousticWaves.push({ mesh: wMesh, mat: wMat, age: -1, strength: 0 });
+    const heart = new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 10), heartMat);
+    heart.position.y = 0.05;
+    flower.add(heart);
+    flower.position.set(x, WATER_Y + 0.05, z);
+    flower.scale.setScalar(s);
+    group.add(flower);
+    anchors.push([flower, x, z]);
+  }
+  pads.frustumCulled = false;
+
+  const at = new THREE.Vector3();
+  return {
+    group,
+    setShape(deck) {
+      for (const [target, x, z] of anchors) {
+        toShore(deck, x, z, at);
+        if (target.isObject3D) {
+          target.position.x = at.x;
+          target.position.z = at.z;
+        } else {
+          pads.getMatrixAt(target, m);
+          m.elements[12] = at.x;
+          m.elements[14] = at.z;
+          pads.setMatrixAt(target, m);
+        }
+      }
+      pads.instanceMatrix.needsUpdate = true;
+    },
+  };
+}
+
+/** 合成：HDR 画面 + 柔光 → 色调映射、暗角、细颗粒。 */
+function createPostProcess(renderer) {
+  const opts = { type: THREE.HalfFloatType, depthBuffer: false };
+  const main = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+  const bloom = [0, 1].map(() => [new THREE.WebGLRenderTarget(4, 4, opts), new THREE.WebGLRenderTarget(4, 4, opts)]);
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+  quad.frustumCulled = false;
+  scene.add(quad);
+
+  const vertexShader = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+  const pass = (fragmentShader, uniforms) => new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms, depthTest: false, depthWrite: false });
+  const blurMat = pass(/* glsl */ `
+    varying vec2 vUv;
+    uniform sampler2D uTex;
+    uniform vec2 uStep;
+    uniform float uThreshold;
+    vec3 tap(vec2 o) {
+      vec3 c = min(texture2D(uTex, vUv + o).rgb, vec3(6.0));
+      float l = max(c.r, max(c.g, c.b));
+      return c * (uThreshold > 0.0 ? smoothstep(uThreshold, uThreshold * 2.2, l) : 1.0);
+    }
+    void main() {
+      vec3 c = tap(vec2(0.0)) * 0.227;
+      c += (tap(uStep * 1.385) + tap(-uStep * 1.385)) * 0.316;
+      c += (tap(uStep * 3.231) + tap(-uStep * 3.231)) * 0.0703;
+      gl_FragColor = vec4(c, 1.0);
+    }
+  `, { uTex: { value: null }, uStep: { value: new THREE.Vector2() }, uThreshold: { value: 0 } });
+  const finalMat = pass(/* glsl */ `
+    varying vec2 vUv;
+    uniform sampler2D uTex;
+    uniform sampler2D uBloomA;
+    uniform sampler2D uBloomB;
+    uniform float uTime;
+    void main() {
+      vec3 c = texture2D(uTex, vUv).rgb;
+      c += texture2D(uBloomA, vUv).rgb * 0.22 + texture2D(uBloomB, vUv).rgb * 0.30;
+      vec2 d = vUv - vec2(0.5, 0.54);
+      c *= 1.0 - smoothstep(0.32, 0.95, length(d * vec2(1.0, 1.1))) * 0.55;
+      gl_FragColor = vec4(c, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      float grain = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+      gl_FragColor.rgb += grain * 0.014;
+    }
+  `, {
+    uTex: { value: main.texture },
+    uBloomA: { value: bloom[0][0].texture },
+    uBloomB: { value: bloom[1][0].texture },
+    uTime: { value: 0 },
+  });
+
+  function blur(from, to, dx, dy, threshold) {
+    blurMat.uniforms.uTex.value = from.texture;
+    blurMat.uniforms.uStep.value.set(dx / to.width, dy / to.height);
+    blurMat.uniforms.uThreshold.value = threshold;
+    renderer.setRenderTarget(to);
+    renderer.render(scene, camera);
   }
 
-  // Soft water-surface golden aura directly beneath the bowl
-  const waterGlowMat = new THREE.MeshBasicMaterial({
-    map: glowTex,
-    color: PALETTE.goldAntique,
-    transparent: true,
-    opacity: 0.34,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  });
-  const waterGlow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), waterGlowMat);
-  waterGlow.rotation.x = -Math.PI / 2;
-  waterGlow.position.y = WATER_Y + 0.015;
-  root.add(waterGlow);
-
-  // Invisible generous raycast target for clicking/tapping the bowl
-  const hitMat = new THREE.MeshBasicMaterial({
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    colorWrite: false,
-  });
-  const hitMesh = new THREE.Mesh(new THREE.SphereGeometry(1.58, 16, 12), hitMat);
-  hitMesh.position.y = 0.18;
-  bowlGroup.add(hitMesh);
-
   return {
-    root,
-    bowlGroup,
-    bowlMesh,
-    bowlMat,
-    bandMat,
-    innerPoolMat,
-    coreGroup,
-    coreUniforms,
-    coreSprite,
-    coreSpriteMat,
-    auraRingInner,
-    auraRingMid,
-    ringMat1,
-    ringMat2,
-    breathHaloUniforms,
-    acousticWaves,
-    waterGlow,
-    waterGlowMat,
-    hitMesh,
+    main,
+    setSize(w, h) {
+      main.setSize(w, h);
+      bloom.forEach((pair, i) => pair.forEach((t) => t.setSize(Math.max(2, Math.round(w / (6 * 3 ** i))), Math.max(2, Math.round(h / (6 * 3 ** i))))));
+    },
+    present(time) {
+      quad.material = blurMat;
+      blur(main, bloom[0][1], 1, 0, 0.75);
+      blur(bloom[0][1], bloom[0][0], 0, 1, 0);
+      blur(bloom[0][0], bloom[1][1], 1, 0, 0);
+      blur(bloom[1][1], bloom[1][0], 0, 1, 0);
+      quad.material = finalMat;
+      finalMat.uniforms.uTime.value = time;
+      renderer.setRenderTarget(null);
+      renderer.render(scene, camera);
+    },
+    dispose() {
+      [main, ...bloom.flat()].forEach((t) => t.dispose());
+      quad.geometry.dispose();
+      blurMat.dispose();
+      finalMat.dispose();
+    },
   };
 }
 
@@ -1012,7 +1296,6 @@ function createLanternSystem(glowTex) {
       isSelf: false,
       radius: 5.0,
       angle: 0,
-      orbitSpeed: 0.02,
       phase: i * 1.17,
       targetScale: 1.0,
     });
@@ -1040,6 +1323,7 @@ function createLanternSystem(glowTex) {
 
     const activeList = [selfEntry, ...normalized.slice(0, MAX_LANTERNS - 1)];
     const goldenAngle = 2.399963229728653;
+    const BRIDGE_GAP = 0.45;
 
     for (let i = 0; i < MAX_LANTERNS; i++) {
       const slot = slots[i];
@@ -1052,10 +1336,9 @@ function createLanternSystem(glowTex) {
         slot.isSelf = isSelf;
 
         if (isSelf) {
-          // Place user's own lantern gently closer & warmer in the serene front-right water arc
-          slot.radius = 3.05;
-          slot.angle = 0.52 + (h - 0.5) * 0.24;
-          slot.orbitSpeed = 0.014;
+          // Place user's own lantern gently closer & warmer on the water right beside the deck
+          slot.radius = 2.7;
+          slot.angle = 1.25 + (h - 0.5) * 0.16;
           slot.targetScale = 1.24;
           slot.lotusMat.color.copy(selfGold);
           slot.lotusMat.emissive.setHex(0x7c5812);
@@ -1068,9 +1351,9 @@ function createLanternSystem(glowTex) {
           const outerRing = peerIdx >= 10;
           const baseRadius = outerRing ? 6.25 + ((peerIdx - 10) % 4) * 0.58 : 4.25 + (peerIdx % 4) * 0.42;
           slot.radius = baseRadius + (h - 0.5) * 0.36;
-          // Spread cleanly around the entire lake with slight avoidance of dead-back occlusion
-          slot.angle = peerIdx * goldenAngle + h * 0.65 + 1.15;
-          slot.orbitSpeed = (outerRing ? 0.011 : 0.017) * (peerIdx % 2 === 0 ? 1 : -0.82);
+          // Spread around the lake, leaving a gap so no lantern drifts through the boardwalk
+          const turn = ((peerIdx * goldenAngle + h * 0.65) / (Math.PI * 2)) % 1;
+          slot.angle = WALK_ANGLE + BRIDGE_GAP + turn * (Math.PI * 2 - BRIDGE_GAP * 2);
           slot.targetScale = outerRing ? 0.86 : 0.96;
 
           slot.lotusMat.color.copy(warmIvory);
@@ -1094,7 +1377,8 @@ function createLanternSystem(glowTex) {
     }
   }
 
-  function update(elapsed, dt, breathLevel, completedLevel) {
+  function update(elapsed, dt, breathLevel, completedLevel, deck) {
+    const selfTurn = Math.min(0.55, (Math.max(deck.a, deck.b) - DECK_RADIUS) * 0.2); // 木台变大时自己的灯留在前方
     for (let i = 0; i < MAX_LANTERNS; i++) {
       const slot = slots[i];
       const targetPresence = slot.active ? 1 : 0;
@@ -1107,12 +1391,12 @@ function createLanternSystem(glowTex) {
 
       slot.holder.visible = true;
 
-      // Gentle meditative orbit (self lantern sways softly in front arc so it never drifts out of sight)
+      // Gentle meditative sway (self lantern sways softly in front arc so it never drifts out of sight)
       let ang;
       if (slot.isSelf) {
-        ang = slot.angle + Math.sin(elapsed * 0.14 + slot.phase) * 0.28;
+        ang = slot.angle - selfTurn + Math.sin(elapsed * 0.14 + slot.phase) * 0.1;
       } else {
-        ang = slot.angle + elapsed * slot.orbitSpeed;
+        ang = slot.angle + Math.sin(elapsed * 0.05 + slot.phase) * 0.09;
       }
 
       const r = slot.radius + Math.sin(elapsed * 0.35 + slot.phase) * 0.08;
@@ -1120,7 +1404,7 @@ function createLanternSystem(glowTex) {
       const z = Math.cos(ang) * r;
       const bob = Math.sin(elapsed * 1.05 + slot.phase) * 0.018 + Math.cos(elapsed * 0.65 + slot.phase * 1.4) * 0.010;
 
-      slot.holder.position.set(x, WATER_Y, z);
+      toShore(deck, x, z, slot.holder.position);
       slot.body.position.y = 0.024 + bob;
       slot.body.rotation.x = Math.sin(elapsed * 0.9 + slot.phase) * 0.042;
       slot.body.rotation.z = Math.cos(elapsed * 0.8 + slot.phase * 1.2) * 0.042;
@@ -1145,7 +1429,7 @@ function createLanternSystem(glowTex) {
       const haloBase = slot.isSelf ? 1.18 : 1.05;
       const haloScale = haloBase * flicker * breathGlow;
       slot.halo.scale.set(haloScale, haloScale, 1);
-      slot.haloMat.opacity = clamp((slot.isSelf ? 0.62 : 0.52) * slot.presence * (0.9 + breathLevel * 0.14 + completedLevel * 0.12), 0, 0.80);
+      slot.haloMat.opacity = clamp((slot.isSelf ? 0.46 : 0.42) * slot.presence * (0.9 + breathLevel * 0.14 + completedLevel * 0.12), 0, 0.80);
 
       const reflScale = (slot.isSelf ? 1.32 : 1.12) * (0.95 + 0.08 * flicker);
       slot.waterRefl.scale.set(reflScale, 1, reflScale);
@@ -1222,7 +1506,7 @@ function createIncenseMotes(pixelRatio) {
 
       void main() {
         float cycle = fract(position.y + uTime * aSpeed * (0.9 + uBreath * 0.25));
-        float y = -1.05 + cycle * 5.6;
+        float y = 0.12 + cycle * 5.2;
 
         float swirl = uTime * (0.12 + aSeed * 0.14) + aSeed * 6.283185;
         float driftR = 0.28 + cycle * 0.35;
@@ -1305,102 +1589,105 @@ export function createCalmScene(containerEl, opts = {}) {
     canvas.style.height = '100%';
     canvas.style.touchAction = 'manipulation';
 
-    const gl = canvas.getContext('webgl2', {
-      antialias: true,
-      alpha: false,
-      depth: true,
-      stencil: false,
-      powerPreference: 'default',
-    });
-
+    // 抗锯齿由合成前的多重采样渲染目标负责，画布本身不需要
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'default' });
     if (!gl) {
       safeCall(options.onWebGLUnavailable);
       return createNoopController();
     }
-
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      context: gl,
-      antialias: true,
-      alpha: false,
-      depth: true,
-      stencil: false,
-      powerPreference: 'default',
-    });
+    renderer = new THREE.WebGLRenderer({ canvas, context: gl });
   } catch (_) {
     safeCall(options.onWebGLUnavailable);
     return createNoopController();
   }
 
-  // Configure renderer tone-mapping & pixel ratio cap
-  let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(pixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.12;
   renderer.setClearColor(PALETTE.bgDeep, 1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  canvas.style.opacity = '0';
+  canvas.style.transition = 'opacity 1.1s ease';
   containerEl.appendChild(canvas);
 
-  // Scene & atmospheric fog
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(PALETTE.bgDeep);
-  scene.fog = new THREE.FogExp2(PALETTE.bgDeep, 0.032);
-
+  scene.fog = new THREE.FogExp2(PALETTE.mist, 0.036);
   const envRT = createSanctuaryEnvironment(renderer);
   if (envRT) {
     scene.environment = envRT.texture;
+    scene.environmentIntensity = 0.62;
   }
 
-  // Camera
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  const cameraLookAt = new THREE.Vector3(0, -0.02, 0);
-  const baseCamPos = new THREE.Vector3(0, 2.35, 7.15);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 160);
+  const cameraLookAt = new THREE.Vector3();
+  const baseCamPos = new THREE.Vector3();
 
-  // Lighting rig
-  const hemiLight = new THREE.HemisphereLight(0x88bca4, PALETTE.bgDeep, 0.72);
-  scene.add(hemiLight);
+  // 灯光：身前暖光照亮面部并投影，身后月光勾边，灯笼照亮栈桥
+  scene.add(new THREE.HemisphereLight(0xd2e6d4, 0x5a4630, 0.9));
+  const keyLight = new THREE.DirectionalLight(0xffe6be, 2.5);
+  keyLight.position.set(-3.6, 5.6, 5.4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  Object.assign(keyLight.shadow.camera, { left: -4.6, right: 4.6, top: 4.2, bottom: -4.2, near: 1, far: 18 });
+  keyLight.shadow.bias = -0.0006;
+  keyLight.shadow.normalBias = 0.02;
+  keyLight.shadow.radius = 5;
+  scene.add(keyLight, keyLight.target);
+  const fillLight = new THREE.DirectionalLight(0xffd9b0, 0.75);
+  fillLight.position.set(4.5, 1.6, 6);
+  scene.add(fillLight);
+  const moonLight = new THREE.DirectionalLight(0xffe3a8, 2.0);
+  moonLight.position.set(1.6, 4.2, -8);
+  scene.add(moonLight);
+  const lampLight = new THREE.PointLight(0xffa24a, 2.6, 6, 1.6);
+  lampLight.position.set(1.7, DECK_Y + 1.7, -2.5);
 
-  const keyLight = new THREE.DirectionalLight(0xfff1cf, 1.75);
-  keyLight.position.set(3.6, 6.4, 4.4);
-  scene.add(keyLight);
-
-  const rimLight = new THREE.DirectionalLight(PALETTE.goldBright, 1.25);
-  rimLight.position.set(-3.8, 3.2, -5.6);
-  scene.add(rimLight);
-
-  const coreLight = new THREE.PointLight(PALETTE.goldBright, 2.1, 13, 1.5);
-  coreLight.position.set(0, 0.65, 0);
-  scene.add(coreLight);
-
-  const frontFillLight = new THREE.PointLight(PALETTE.goldAntique, 0.85, 9, 1.8);
-  frontFillLight.position.set(0, -0.35, 2.9);
-  scene.add(frontFillLight);
-
-  // Shared procedural textures (warm antique amber-gold radial falloff)
   const glowTex = createRadialGlowTexture([
     [0.0, 'rgba(255, 246, 224, 1.0)'],
     [0.24, 'rgba(242, 198, 98, 0.80)'],
     [0.56, 'rgba(204, 146, 36, 0.26)'],
     [1.0, 'rgba(204, 146, 36, 0.0)'],
   ], 128);
+  const blushTex = createRadialGlowTexture([
+    [0.0, 'rgba(255, 255, 255, 0.9)'],
+    [0.5, 'rgba(255, 255, 255, 0.45)'],
+    [1.0, 'rgba(255, 255, 255, 0.0)'],
+  ], 64);
   const goldTextures = createHammeredGoldTextures();
 
-  // Build sanctuary layers
-  const backdrop = createBackdropDome();
-  scene.add(backdrop.mesh);
-
-  const water = createWaterMirror();
-  scene.add(water.mesh);
-
-  const bowl = createSingingBowlAssembly(goldTextures, glowTex);
-  scene.add(bowl.root);
-
+  const sky = createSkyDome();
+  const moon = createMoon();
+  const mirror = createMirror();
+  const water = createWaterMirror(mirror);
+  const mountains = createMountains();
+  const deck = createDeck(glowTex);
+  deck.bridge.add(lampLight);
+  const pond = createLotusPond();
+  const strawMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, envMapIntensity: 0.5 });
+  const cushion = createCushion(strawMat);
+  const crowd = createCrowd({ deckY: DECK_Y, cushionGeometry: createCushionGeometry(true), cushionMaterial: strawMat });
+  const bowl = createSingingBowl(goldTextures);
+  const aura = createBreathAura();
   const lanterns = createLanternSystem(glowTex);
-  scene.add(lanterns.group);
-
-  const motes = createIncenseMotes(pixelRatio);
-  scene.add(motes.points);
+  const motes = createIncenseMotes(1);
+  const onWalk = (r) => WALK_DIR.clone().multiplyScalar(r).setY(DECK_Y);
+  const sitter = createSitter({
+    path: [
+      onWalk(5.3), onWalk(3.6), onWalk(2.1),
+      new THREE.Vector3(1.34, DECK_Y, -0.3),
+      new THREE.Vector3(1.02, DECK_Y, 0.66),
+      new THREE.Vector3(0, DECK_Y, 1.0),
+    ],
+    seatHeight: CUSHION_HEIGHT * 0.9,
+    blushTex,
+  });
+  scene.add(
+    sky.mesh, moon.mesh, mountains.group, water.mesh, deck.group, cushion, bowl.group,
+    aura.mesh, pond.group, lanterns.group, motes.points, sitter.root, crowd.group
+  );
+  const post = createPostProcess(renderer);
 
   // Mutable animation & choreography state
   let disposed = false;
@@ -1408,25 +1695,39 @@ export function createCalmScene(containerEl, opts = {}) {
   let contextLost = false;
   let rafId = 0;
   let elapsed = 0;
-  let lastNow = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  let lastNow = performance.now();
 
   let breathPhase = 'idle';
   let breathProgress = 0;
   let breathRunning = false;
   let breathLevel = 0.28;
+  let activeLevel = 0;
   let prevBreathPhase = 'idle';
 
   let completedTarget = 0;
   let completedLevel = 0;
   let wasCompleted = false;
 
-  let resonanceImpulse = 0;
+  let resonance = 0;
   let resonanceTime = 10;
   let nextRippleSlot = 0;
   let nextWaveSlot = 0;
   let lastRippleTimestamp = -1;
+  let arrive = 0; // 镜头从远处缓缓推近的进度
 
-  // Pointer parallax & bowl tap raycasting state
+  // 人多时：木台扩展、镜头后退
+  const deckShape = { a: DECK_RADIUS, b: DECK_RADIUS };
+  let fittedDeck = null; // 镜头距离是按哪一次座位安排算的
+  let pull = 0;
+  let pullTarget = 0;
+  const fitCam = new THREE.PerspectiveCamera();
+  const fitPoint = new THREE.Vector3();
+
+  // 帧率不足时逐级降低渲染分辨率
+  let quality = 1;
+  let slowFrames = 0;
+  let sampledFrames = 0;
+
   const pointerTarget = new THREE.Vector2(0, 0);
   const pointerSmooth = new THREE.Vector2(0, 0);
   const raycaster = new THREE.Raycaster();
@@ -1435,33 +1736,73 @@ export function createCalmScene(containerEl, opts = {}) {
   let pointerDownInfo = null;
   let hoverCheckThrottle = 0;
 
-  function spawnRipple(intensity = 1, includeAcousticWave = true) {
-    const clamped = clamp(Number.isFinite(intensity) ? intensity : 1, 0.15, 2.0);
-    const nowSec = elapsed;
-
-    // Avoid visually stacking two identical ripples if onBowlTap also triggers triggerChimeRipple
-    if (lastRippleTimestamp >= 0 && nowSec - lastRippleTimestamp < 0.14) {
-      const prevIdx = (nextRippleSlot + RIPPLE_SLOTS - 1) % RIPPLE_SLOTS;
-      water.rippleStrengths[prevIdx] = Math.max(water.rippleStrengths[prevIdx], clamped);
-      resonanceImpulse = Math.min(1.6, Math.max(resonanceImpulse, clamped * 0.9));
-      return;
-    }
-    lastRippleTimestamp = nowSec;
-
+  function addRipple(x, z, startRadius, strength) {
     water.rippleAges[nextRippleSlot] = 0;
-    water.rippleStrengths[nextRippleSlot] = clamped;
+    water.rippleStrengths[nextRippleSlot] = strength;
+    water.rippleOrigins[nextRippleSlot].set(x, startRadius, z);
     nextRippleSlot = (nextRippleSlot + 1) % RIPPLE_SLOTS;
+  }
 
-    if (includeAcousticWave) {
-      const wave = bowl.acousticWaves[nextWaveSlot];
-      wave.age = 0;
-      wave.strength = clamped;
-      wave.mesh.visible = true;
-      nextWaveSlot = (nextWaveSlot + 1) % ACOUSTIC_WAVE_SLOTS;
+  function rippleFromDeck(strength) {
+    addRipple(0, DECK_RADIUS - deckShape.b, Math.min(deckShape.a, deckShape.b) - 0.1, strength);
+  }
 
-      resonanceImpulse = Math.min(1.6, resonanceImpulse + clamped * 0.92);
-      resonanceTime = 0;
+  function applyDeckShape() {
+    const grow = Math.max(deckShape.a, deckShape.b) - DECK_RADIUS;
+    const centerZ = DECK_RADIUS - deckShape.b;
+    deck.setShape(deckShape);
+    pond.setShape(deckShape);
+    water.uniforms.uDeck.value.set(centerZ, deckShape.a, deckShape.b);
+    // 投影范围跟着木台走
+    const far = 1 + grow / 8.6;
+    keyLight.target.position.set(0, 0, centerZ);
+    keyLight.position.set(-3.6 * far, 5.6 * far, 5.4 * far + centerZ);
+    const cam = keyLight.shadow.camera;
+    cam.right = 4.6 + grow;
+    cam.left = -cam.right;
+    cam.top = 4.2 + grow;
+    cam.bottom = -cam.top;
+    cam.far = 18 + grow * 2;
+    cam.updateProjectionMatrix();
+  }
+
+  function aimCamera(cam, distance) {
+    cam.position.set(baseCamPos.x, baseCamPos.y + distance * CAMERA_RISE, baseCamPos.z + distance);
+    cam.lookAt(cameraLookAt.x, cameraLookAt.y, cameraLookAt.z - distance * 0.3);
+  }
+
+  /** 找到能把所有人都装进画面的最近距离：左右不出框，头顶不进顶栏。 */
+  function fitCrowd() {
+    pullTarget = 0;
+    const seats = crowd.seats;
+    if (!seats.length) return;
+    fitCam.copy(camera);
+    const inFrame = ({ x, z }) => {
+      fitPoint.set(x + Math.sign(x) * 0.8, DECK_Y + 0.3, z).project(fitCam);
+      if (Math.abs(fitPoint.x) > 0.95) return false;
+      return fitPoint.set(x, DECK_Y + 2.1, z).project(fitCam).y < 0.76;
+    };
+    for (; pullTarget < 40; pullTarget += 0.25) {
+      aimCamera(fitCam, pullTarget);
+      fitCam.updateMatrixWorld();
+      if (seats.every(inFrame)) return;
     }
+  }
+
+  function ringBowl(intensity = 1) {
+    const strength = clamp(Number.isFinite(intensity) ? intensity : 1, 0.15, 2.0);
+    // Avoid visually stacking two identical ripples if onBowlTap also triggers triggerChimeRipple
+    if (lastRippleTimestamp >= 0 && elapsed - lastRippleTimestamp < 0.14) return;
+    lastRippleTimestamp = elapsed;
+    rippleFromDeck(strength);
+    const wave = bowl.waves[nextWaveSlot];
+    wave.age = 0;
+    wave.strength = strength;
+    wave.mesh.visible = true;
+    nextWaveSlot = (nextWaveSlot + 1) % ACOUSTIC_WAVE_SLOTS;
+    resonance = Math.min(1.6, resonance + strength * 0.92);
+    resonanceTime = 0;
+    sitter.glance();
   }
 
   function resize() {
@@ -1470,25 +1811,23 @@ export function createCalmScene(containerEl, opts = {}) {
     const height = Math.max(1, containerEl.clientHeight || window.innerHeight || 1);
     const aspect = width / height;
 
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    pixelRatio *= Math.min(1, Math.sqrt(MAX_PIXELS / (width * height * pixelRatio * pixelRatio))) * quality;
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
+    post.setSize(canvas.width, canvas.height);
+    mirror.target.setSize(Math.ceil(canvas.width / 2), Math.ceil(canvas.height / 2));
     motes.uniforms.uPixelRatio.value = pixelRatio;
 
-    // Gracefully adapt camera framing for portrait mobile vs desktop widescreen
-    // Slight downward lookAt offset keeps the bowl harmoniously centered above the bottom HUD dock
-    if (aspect < 0.95) {
-      const portraitFactor = clamp((0.95 - aspect) / 0.52, 0, 1);
-      camera.fov = 44 + portraitFactor * 6;
-      baseCamPos.set(0, 2.45 + portraitFactor * 0.72, 7.25 + portraitFactor * 3.15);
-      cameraLookAt.set(0, -0.14 - portraitFactor * 0.12, 0);
-    } else {
-      camera.fov = 42;
-      baseCamPos.set(0, 2.38, 7.25);
-      cameraLookAt.set(0, -0.10, 0);
-    }
+    // 竖屏拉远，保证木台与金钵完整入镜；画面主体上移，给底部操作栏让位
+    const portrait = clamp((1.15 - aspect) / 0.65, 0, 1);
+    camera.fov = 32 + portrait * 6;
+    baseCamPos.set(0, 1.62 + portrait * 0.5, 8.7 + portrait * 2.6);
+    cameraLookAt.set(0, 1.34, 0);
     camera.aspect = aspect;
-    camera.updateProjectionMatrix();
+    camera.setViewOffset(width, height, 0, height * (0.095 - portrait * 0.05), width, height);
+    crowd.setAspect(aspect);
+    fittedDeck = null;
   }
 
   function testBowlHit(clientX, clientY) {
@@ -1501,15 +1840,13 @@ export function createCalmScene(containerEl, opts = {}) {
     ndcPoint.y = -(localY / rect.height) * 2 + 1;
 
     raycaster.setFromCamera(ndcPoint, camera);
-    const hits = raycaster.intersectObject(bowl.hitMesh, false);
-    if (hits.length > 0) return true;
+    if (raycaster.intersectObject(bowl.hitMesh, false).length > 0) return true;
 
-    // Gentle center-tap radius fallback for comfortable mobile touch ergonomics
-    bowlProj.set(0, bowl.bowlGroup.position.y + 0.16, 0).project(camera);
+    // 手机上金钵较小，保证至少 34px 的点击半径
+    bowlProj.copy(BOWL_POS).project(camera);
     const bowlScreenX = (bowlProj.x * 0.5 + 0.5) * rect.width;
     const bowlScreenY = (-bowlProj.y * 0.5 + 0.5) * rect.height;
-    const tapDist = Math.hypot(localX - bowlScreenX, localY - bowlScreenY);
-    return tapDist <= Math.min(rect.width, rect.height) * 0.16;
+    return Math.hypot(localX - bowlScreenX, localY - bowlScreenY) <= 34;
   }
 
   function onPointerMove(ev) {
@@ -1536,12 +1873,7 @@ export function createCalmScene(containerEl, opts = {}) {
 
   function onCanvasPointerDown(ev) {
     if (disposed || ev.button > 0) return;
-    pointerDownInfo = {
-      id: ev.pointerId,
-      x: ev.clientX,
-      y: ev.clientY,
-      time: performance.now(),
-    };
+    pointerDownInfo = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, time: performance.now() };
   }
 
   function onCanvasPointerUp(ev) {
@@ -1551,7 +1883,7 @@ export function createCalmScene(containerEl, opts = {}) {
     pointerDownInfo = null;
 
     if (moved <= 14 && duration <= 650 && testBowlHit(ev.clientX, ev.clientY)) {
-      spawnRipple(1.0, true);
+      ringBowl(1.0);
       safeCall(options.onBowlTap);
     }
   }
@@ -1567,7 +1899,7 @@ export function createCalmScene(containerEl, opts = {}) {
 
   function onContextRestored() {
     contextLost = false;
-    lastNow = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    lastNow = performance.now();
     if (!paused && !disposed && !rafId) {
       rafId = requestAnimationFrame(animate);
     }
@@ -1584,12 +1916,8 @@ export function createCalmScene(containerEl, opts = {}) {
 
   let resizeObserver = null;
   if (typeof ResizeObserver === 'function') {
-    try {
-      resizeObserver = new ResizeObserver(() => resize());
-      resizeObserver.observe(containerEl);
-    } catch (_) {
-      resizeObserver = null;
-    }
+    resizeObserver = new ResizeObserver(() => resize());
+    resizeObserver.observe(containerEl);
   }
 
   resize();
@@ -1599,143 +1927,122 @@ export function createCalmScene(containerEl, opts = {}) {
     if (!breathRunning || breathPhase === 'idle') {
       return 0.24 + 0.16 * (0.5 - 0.5 * Math.cos(t * 0.72));
     }
-    if (breathPhase === 'inhale') {
-      return 0.14 + easeInOutSine(breathProgress) * 0.86;
-    }
-    if (breathPhase === 'hold') {
-      return 1.0 + Math.sin(breathProgress * Math.PI * 2) * 0.035;
-    }
-    if (breathPhase === 'exhale') {
-      return 1.0 - easeInOutSine(breathProgress) * 0.86;
-    }
-    return 0.26;
+    if (breathPhase === 'inhale') return 0.06 + easeInOutSine(breathProgress) * 0.94;
+    if (breathPhase === 'hold') return 1.0;
+    return 1.0 - easeInOutSine(breathProgress) * 0.94;
   }
 
   function stepFrame(dt) {
     elapsed += dt;
 
-    // Smooth breath & completion state
-    const targetBreath = computeTargetBreath(elapsed);
-    breathLevel += (targetBreath - breathLevel) * Math.min(1, dt * 4.5);
+    breathLevel += (computeTargetBreath(elapsed) - breathLevel) * Math.min(1, dt * 4.5);
+    activeLevel += ((breathRunning ? 1 : 0) - activeLevel) * Math.min(1, dt * 1.6);
     completedLevel += (completedTarget - completedLevel) * Math.min(1, dt * 1.8);
 
-    // Damped singing bowl resonance shimmer
     resonanceTime += dt;
-    resonanceImpulse *= Math.exp(-dt * 2.1);
-    if (resonanceImpulse < 0.001) resonanceImpulse = 0;
-    const harmonicVib = Math.sin(resonanceTime * 26.0) * resonanceImpulse;
+    resonance *= Math.exp(-dt * 2.1);
+    if (resonance < 0.001) resonance = 0;
 
-    // Advance water ripple ring buffer
     for (let i = 0; i < RIPPLE_SLOTS; i++) {
       if (water.rippleAges[i] >= 0) {
         water.rippleAges[i] += dt;
-        if (water.rippleAges[i] > 6.3) {
-          water.rippleAges[i] = -1;
-          water.rippleStrengths[i] = 0;
-        }
+        if (water.rippleAges[i] > 6.3) water.rippleAges[i] = -1;
       }
     }
 
-    // Advance 3D expanding acoustic bowl waves
-    for (let i = 0; i < ACOUSTIC_WAVE_SLOTS; i++) {
-      const wave = bowl.acousticWaves[i];
-      if (wave.age >= 0) {
-        wave.age += dt;
-        const life = wave.age / 2.4;
-        if (life >= 1) {
-          wave.age = -1;
-          wave.mesh.visible = false;
-          wave.mat.opacity = 0;
-        } else {
-          const eased = 1 - Math.pow(1 - life, 2.2);
-          const scale = 1.0 + eased * 2.35;
-          wave.mesh.scale.set(scale, scale, 1);
-          wave.mesh.position.y = bowl.bowlGroup.position.y + 0.34 + eased * 0.42;
-          wave.mat.opacity = clamp((1 - life) * (1 - life) * 0.65 * wave.strength, 0, 0.85);
-        }
+    for (const wave of bowl.waves) {
+      if (wave.age < 0) continue;
+      wave.age += dt;
+      const life = wave.age / 2.2;
+      if (life >= 1) {
+        wave.age = -1;
+        wave.mesh.visible = false;
+        continue;
       }
+      const eased = 1 - Math.pow(1 - life, 2.2);
+      wave.mesh.scale.set(1 + eased * 2.4, 1 + eased * 2.4, 1);
+      wave.mesh.position.y = 0.24 + eased * 0.3;
+      wave.mat.opacity = clamp((1 - life) * (1 - life) * 0.8 * wave.strength, 0, 0.9);
     }
+    bowl.bowl.rotation.z = Math.sin(resonanceTime * 26.0) * resonance * 0.022;
+    bowl.bowlMat.emissiveIntensity = 0.2 + resonance * 0.5 + completedLevel * 0.2;
 
-    // Singing bowl levitation, breathing choreography & subtle resonance
-    const hoverBase = -0.06 + Math.sin(elapsed * 0.62) * 0.045 + breathLevel * 0.14;
-    bowl.bowlGroup.position.y = hoverBase;
-    bowl.bowlGroup.rotation.y = elapsed * 0.065;
-    const bowlScale = 1.0 + harmonicVib * 0.014;
-    bowl.bowlGroup.scale.set(bowlScale, 1.0 - harmonicVib * 0.008, bowlScale);
-
-    const holdShimmer = breathPhase === 'hold' && breathRunning ? 0.08 * (0.5 + 0.5 * Math.sin(elapsed * 3.8)) : 0;
-    bowl.bowlMat.emissiveIntensity = 0.15 + breathLevel * 0.22 + resonanceImpulse * 0.36 + completedLevel * 0.26 + holdShimmer;
-    bowl.bandMat.emissiveIntensity = 0.20 + breathLevel * 0.30 + resonanceImpulse * 0.48 + completedLevel * 0.34;
-    bowl.innerPoolMat.opacity = clamp(0.32 + breathLevel * 0.34 + resonanceImpulse * 0.32 + completedLevel * 0.24, 0, 0.92);
-
-    // Breathing luminous core
-    const coreScale = 0.84 + breathLevel * 0.48 + resonanceImpulse * 0.12 + completedLevel * 0.09;
-    bowl.coreGroup.position.y = 0.56 + breathLevel * 0.15 + Math.sin(elapsed * 1.1) * 0.022;
-    bowl.coreGroup.scale.setScalar(coreScale);
-
-    const spriteSize = 1.48 + breathLevel * 0.72 + resonanceImpulse * 0.45 + completedLevel * 0.35;
-    bowl.coreSprite.scale.set(spriteSize, spriteSize, 1);
-    bowl.coreSpriteMat.opacity = clamp(0.32 + breathLevel * 0.22 + resonanceImpulse * 0.18 + completedLevel * 0.14, 0, 0.72);
-
-    // Concentric aura rings gently expanding & rotating with breath
-    const ringScale1 = 0.94 + breathLevel * 0.16 + completedLevel * 0.07;
-    const ringScale2 = 0.96 + breathLevel * 0.20 + completedLevel * 0.09;
-    bowl.auraRingInner.scale.setScalar(ringScale1);
-    bowl.auraRingInner.rotation.z = elapsed * 0.14;
-    bowl.ringMat1.opacity = clamp(0.24 + breathLevel * 0.28 + resonanceImpulse * 0.22 + completedLevel * 0.16 + holdShimmer, 0, 0.76);
-
-    bowl.auraRingMid.scale.setScalar(ringScale2);
-    bowl.auraRingMid.rotation.z = -elapsed * 0.095;
-    bowl.ringMat2.opacity = clamp(0.16 + breathLevel * 0.22 + resonanceImpulse * 0.16 + completedLevel * 0.14, 0, 0.64);
-
-    bowl.waterGlowMat.opacity = clamp(0.18 + breathLevel * 0.16 + resonanceImpulse * 0.16 + completedLevel * 0.14, 0, 0.52);
-    const waterGlowScale = 0.90 + breathLevel * 0.20 + completedLevel * 0.12;
-    bowl.waterGlow.scale.set(waterGlowScale, waterGlowScale, 1);
-
-    // Dynamic core light intensity
-    coreLight.position.y = hoverBase + bowl.coreGroup.position.y;
-    coreLight.intensity = 1.45 + breathLevel * 0.95 + resonanceImpulse * 1.15 + completedLevel * 0.75;
-
-    // Sync shader uniforms
-    backdrop.uniforms.uTime.value = elapsed;
-    backdrop.uniforms.uBreath.value = breathLevel;
-    backdrop.uniforms.uCompleted.value = completedLevel;
-
-    water.uniforms.uTime.value = elapsed;
-    water.uniforms.uBreath.value = breathLevel;
-    water.uniforms.uResonance.value = resonanceImpulse;
-    water.uniforms.uCompleted.value = completedLevel;
-    water.uniforms.uBowlY.value = hoverBase;
-
-    bowl.coreUniforms.uTime.value = elapsed;
-    bowl.coreUniforms.uBreath.value = breathLevel;
-    bowl.coreUniforms.uResonance.value = resonanceImpulse;
-    bowl.coreUniforms.uCompleted.value = completedLevel;
-
-    bowl.breathHaloUniforms.uTime.value = elapsed;
-    bowl.breathHaloUniforms.uBreath.value = breathLevel;
-    bowl.breathHaloUniforms.uResonance.value = resonanceImpulse;
-    bowl.breathHaloUniforms.uCompleted.value = completedLevel;
-
-    motes.uniforms.uTime.value = elapsed;
-    motes.uniforms.uBreath.value = breathLevel;
-    motes.uniforms.uCompleted.value = completedLevel;
-
-    // Update fellow-sitter floating lotus lanterns
-    lanterns.update(elapsed, dt, breathLevel, completedLevel);
-
-    // Subtle organic camera drift + clamped gentle mouse/touch parallax
+    // 人物与蒲团
     pointerSmooth.lerp(pointerTarget, Math.min(1, dt * 2.4));
-    const driftX = Math.sin(elapsed * 0.14) * 0.24 + Math.cos(elapsed * 0.085) * 0.11;
-    const driftY = Math.cos(elapsed * 0.11) * 0.09;
-    const driftZ = Math.sin(elapsed * 0.09) * 0.16;
+    sitter.setGaze(pointerSmooth.x, pointerSmooth.y);
+    sitter.update(dt, { breath: breathLevel, meditating: breathRunning, completed: completedTarget > 0 });
+    cushion.scale.y = 1 - 0.1 * sitter.weight;
 
+    // 自己坐好后，木台先扩开，同坐的人再依次落座
+    if (sitter.seated) {
+      const want = crowd.deck;
+      if (want !== fittedDeck) {
+        fittedDeck = want;
+        fitCrowd();
+      }
+      const da = want.a - deckShape.a;
+      const db = want.b - deckShape.b;
+      if (Math.abs(da) + Math.abs(db) > 0.002) {
+        const ease = Math.min(1, dt * 1.6);
+        deckShape.a += da * ease;
+        deckShape.b += db * ease;
+        applyDeckShape();
+      }
+    }
+    crowd.update(dt, { elapsed, breath: breathLevel, open: sitter.seated, deck: deckShape });
+
+    deck.lamps.forEach((lamp, i) => {
+      lamp.rotation.z = Math.sin(elapsed * 0.8 + i * 1.9) * 0.05;
+      lamp.rotation.x = Math.cos(elapsed * 0.6 + i * 2.3) * 0.035;
+    });
+    lampLight.intensity = 2.6 + Math.sin(elapsed * 3.1) * 0.15 + Math.sin(elapsed * 7.7) * 0.1;
+
+    for (const u of [sky.uniforms, moon.uniforms, water.uniforms, aura.uniforms, motes.uniforms]) {
+      if (u.uTime) u.uTime.value = elapsed;
+      if (u.uActive) u.uActive.value = activeLevel;
+      u.uBreath.value = breathLevel;
+      u.uCompleted.value = completedLevel;
+    }
+    lanterns.update(elapsed, dt, breathLevel, completedLevel, deckShape);
+
+    // 镜头：开场从右侧高处推近，之后只留极轻的漂移与视差
+    arrive = Math.min(1, arrive + dt / 9);
+    const away = 1 - easeInOutSine(arrive);
+    pull += (pullTarget - pull) * Math.min(1, dt * 0.9);
+    const lift = pull * CAMERA_RISE;
     camera.position.set(
-      baseCamPos.x + driftX + pointerSmooth.x * 0.48,
-      baseCamPos.y + driftY - pointerSmooth.y * 0.20,
-      baseCamPos.z + driftZ
+      baseCamPos.x + away * 1.1 + Math.sin(elapsed * 0.14) * 0.12 + pointerSmooth.x * 0.3,
+      baseCamPos.y + away * 0.55 + Math.cos(elapsed * 0.11) * 0.05 - pointerSmooth.y * 0.12 + lift,
+      baseCamPos.z + away * 1.5 + pull
     );
-    camera.lookAt(cameraLookAt);
+    camera.lookAt(cameraLookAt.x + away * 0.45, cameraLookAt.y, cameraLookAt.z - pull * 0.3);
+    // 月亮随镜头平移，始终停在人物身后；远景跟着抬高一部分，山脚正好盖住水面尽头
+    const nearness = baseCamPos.z / (baseCamPos.z + pull);
+    moon.mesh.position.x = camera.position.x * -3.2 * nearness;
+    moon.mesh.position.y = 4.1 + lift * 0.39;
+    mountains.uLift.value = lift * 0.45;
+    water.uniforms.uPull.value = pull;
+    scene.fog.density = 0.036 * nearness;
+  }
+
+  function renderFrame() {
+    mirror.render(renderer, scene, camera, water.mesh);
+    renderer.setRenderTarget(post.main);
+    renderer.render(scene, camera);
+    post.present(elapsed);
+  }
+
+  function watchFrameRate(rawDt) {
+    if (elapsed < 2 || quality <= 0.5) return;
+    sampledFrames += 1;
+    if (rawDt > 1 / 36) slowFrames += 1;
+    if (sampledFrames < 90) return;
+    if (slowFrames > 45) {
+      quality -= 0.25;
+      resize();
+    }
+    sampledFrames = 0;
+    slowFrames = 0;
   }
 
   function animate(now) {
@@ -1743,18 +2050,17 @@ export function createCalmScene(containerEl, opts = {}) {
       rafId = 0;
       return;
     }
-    const current = typeof now === 'number' ? now : performance.now();
-    const dt = clamp((current - lastNow) * 0.001, 0.001, 0.05);
-    lastNow = current;
-
-    stepFrame(dt);
-    renderer.render(scene, camera);
+    const rawDt = (now - lastNow) * 0.001;
+    lastNow = now;
+    watchFrameRate(rawDt);
+    stepFrame(clamp(rawDt, 0.001, 0.05));
+    renderFrame();
     rafId = requestAnimationFrame(animate);
   }
 
-  // Render an immediate crisp opening frame and start the animation loop
   stepFrame(0.016);
-  renderer.render(scene, camera);
+  renderFrame();
+  canvas.style.opacity = '1';
   rafId = requestAnimationFrame(animate);
 
   return {
@@ -1762,38 +2068,33 @@ export function createCalmScene(containerEl, opts = {}) {
 
     setBreath(phaseKey, progress, running) {
       if (disposed) return;
-      const validPhase =
-        phaseKey === 'inhale' || phaseKey === 'hold' || phaseKey === 'exhale' || phaseKey === 'idle'
-          ? phaseKey
-          : 'idle';
-      breathPhase = validPhase;
+      breathPhase = ['inhale', 'hold', 'exhale'].includes(phaseKey) ? phaseKey : 'idle';
       breathProgress = clamp(Number.isFinite(progress) ? progress : 0, 0, 1);
       breathRunning = Boolean(running);
 
       // Emit a whisper-quiet calming water ripple when exhale begins
-      if (breathRunning && validPhase === 'exhale' && prevBreathPhase !== 'exhale') {
-        spawnRipple(0.32, false);
+      if (breathRunning && breathPhase === 'exhale' && prevBreathPhase !== 'exhale') {
+        rippleFromDeck(0.35);
       }
-      prevBreathPhase = validPhase;
+      prevBreathPhase = breathPhase;
     },
 
     setSitters(sitters) {
       if (disposed) return;
       lanterns.applySitters(sitters);
+      crowd.setPeers((Array.isArray(sitters) ? sitters : []).filter((s) => s && !s.isSelf));
     },
 
     triggerChimeRipple(intensity = 1) {
       if (disposed) return;
-      spawnRipple(intensity, true);
+      ringBowl(intensity);
     },
 
     setCompleted(done) {
       if (disposed) return;
       const nextDone = Boolean(done);
       completedTarget = nextDone ? 1 : 0;
-      if (nextDone && !wasCompleted) {
-        spawnRipple(1.18, true);
-      }
+      if (nextDone && !wasCompleted) ringBowl(1.18);
       wasCompleted = nextDone;
     },
 
@@ -1808,7 +2109,7 @@ export function createCalmScene(containerEl, opts = {}) {
           rafId = 0;
         }
       } else if (!contextLost) {
-        lastNow = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        lastNow = performance.now();
         if (!rafId) {
           rafId = requestAnimationFrame(animate);
         }
@@ -1835,48 +2136,23 @@ export function createCalmScene(containerEl, opts = {}) {
       canvas.removeEventListener('pointerup', onCanvasPointerUp);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      if (resizeObserver) resizeObserver.disconnect();
 
-      if (resizeObserver) {
-        try {
-          resizeObserver.disconnect();
-        } catch (_) {}
-        resizeObserver = null;
-      }
-
-      const disposedGeos = new Set();
-      const disposedMats = new Set();
+      crowd.dispose();
+      const released = new Set();
+      const release = (res) => {
+        if (!res || released.has(res)) return;
+        released.add(res);
+        res.dispose();
+      };
       scene.traverse((obj) => {
-        if (obj.geometry && !disposedGeos.has(obj.geometry)) {
-          disposedGeos.add(obj.geometry);
-          try {
-            obj.geometry.dispose();
-          } catch (_) {}
-        }
-        if (obj.material) {
-          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-          for (let i = 0; i < mats.length; i++) {
-            const m = mats[i];
-            if (m && !disposedMats.has(m)) {
-              disposedMats.add(m);
-              try {
-                m.dispose();
-              } catch (_) {}
-            }
-          }
-        }
+        if (obj.isInstancedMesh) release(obj);
+        release(obj.geometry);
+        release(obj.material);
       });
-
-      try { glowTex.dispose(); } catch (_) {}
-      try { goldTextures.map.dispose(); } catch (_) {}
-      try { goldTextures.bumpMap.dispose(); } catch (_) {}
-      try { goldTextures.roughnessMap.dispose(); } catch (_) {}
-      if (envRT) {
-        try { envRT.dispose(); } catch (_) {}
-      }
-
-      try {
-        renderer.dispose();
-      } catch (_) {}
+      [glowTex, blushTex, ...Object.values(goldTextures), ...deck.textures, envRT, mirror.target, keyLight.shadow].forEach(release);
+      post.dispose();
+      renderer.dispose();
 
       if (canvas.parentNode === containerEl) {
         containerEl.removeChild(canvas);

@@ -1,12 +1,14 @@
 /* =========================================================
  * 持仓视界 · 3D 东方水镜回撤静坐室交互逻辑 (/zh/calm.html)
  * 复用 window.FundP2（静室身份、清醒三行、颂钵清音、留念卡）
- * 对接 /zh/calm-3d.js（Three.js 水镜金钵）与 /api/meditation/*
+ * 对接 /zh/calm-3d.js（Three.js 水镜静坐场景）与 /api/meditation/*
  * ========================================================= */
 (function () {
     'use strict';
 
     const HOLDINGS_STORAGE_KEY = 'fund_estimate_holdings_v1';
+    const SOUND_STORAGE_KEY = 'jijin_calm_sound_v1';
+    const AUTOPLAY_WHISPER = '轻触任意处 · 梵音即起';
     const SNAPSHOT_URL = '/zh/fund-catalog-snapshot.json';
     const TOTAL_DURATION_MS = 60 * 1000;
     const CYCLE_DURATION_MS = 14 * 1000;
@@ -69,6 +71,9 @@
         webglSupported: true,
         reducedMotion: false,
         soundEnabled: true,
+        audioCtx: null,
+        chant: null,
+        chantSuspendTimer: null,
         hudHidden: false,
         linesExpanded: true,
         cardTheme: 'dark',
@@ -747,8 +752,116 @@
         window.setTimeout(() => ring.remove(), 2500);
     }
 
+    function loadSoundPreference() {
+        try {
+            const raw = localStorage.getItem(SOUND_STORAGE_KEY);
+            if (raw === 'off') return false;
+            if (raw === 'on') return true;
+        } catch {}
+        return true;
+    }
+
+    function saveSoundPreference(enabled) {
+        try {
+            localStorage.setItem(SOUND_STORAGE_KEY, enabled ? 'on' : 'off');
+        } catch {}
+    }
+
+    function shouldPlayChant() {
+        return Boolean(state.soundEnabled && !document.hidden);
+    }
+
+    function resumeAudio(ctx) {
+        if (!ctx || typeof ctx.resume !== 'function') return;
+        try {
+            const p = ctx.resume();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch {}
+    }
+
+    function syncChant() {
+        const ctx = state.audioCtx;
+        const chant = state.chant;
+        if (!ctx || !chant) return;
+
+        if (state.chantSuspendTimer) {
+            window.clearTimeout(state.chantSuspendTimer);
+            state.chantSuspendTimer = null;
+        }
+
+        if (shouldPlayChant()) {
+            resumeAudio(ctx);
+            chant.start();
+        } else {
+            chant.stop();
+            state.chantSuspendTimer = window.setTimeout(() => {
+                state.chantSuspendTimer = null;
+                if (!shouldPlayChant() && state.audioCtx === ctx && typeof ctx.suspend === 'function') {
+                    try {
+                        const p = ctx.suspend();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    } catch {}
+                }
+            }, 1500);
+        }
+    }
+
+    function isInsideSoundBtn(target) {
+        if (!dom.soundBtn || !target) return false;
+        if (target === dom.soundBtn) return true;
+        return typeof dom.soundBtn.contains === 'function' && dom.soundBtn.contains(target);
+    }
+
+    function handleAudioUnlockGesture(event) {
+        if (!shouldPlayChant()) return;
+        const ctx = state.audioCtx;
+        if (!ctx || ctx.state === 'running') return;
+        // 声音按钮交由自身 click 决定开启或静音，避免先解锁再被切换关掉
+        if (isInsideSoundBtn(event && event.target)) return;
+        resumeAudio(ctx);
+    }
+
+    async function initChant() {
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return;
+        const originalWhisper = dom.bowlWhisper ? dom.bowlWhisper.textContent : '';
+        let ctx;
+        let chant;
+        try {
+            const mod = await import('/zh/calm-chant.js?v=20261225');
+            if (!mod || typeof mod.createChant !== 'function') return;
+            ctx = new Ctor();
+            chant = mod.createChant(ctx);
+        } catch {
+            return;
+        }
+        state.audioCtx = ctx;
+        state.chant = chant;
+
+        if (typeof ctx.addEventListener === 'function') {
+            ctx.addEventListener('statechange', () => {
+                if (ctx.state === 'running' && dom.bowlWhisper && dom.bowlWhisper.textContent === AUTOPLAY_WHISPER) {
+                    dom.bowlWhisper.textContent = originalWhisper;
+                }
+            });
+        }
+
+        syncChant();
+        window.setTimeout(() => {
+            if (state.soundEnabled && ctx.state !== 'running' && dom.bowlWhisper) {
+                dom.bowlWhisper.textContent = AUTOPLAY_WHISPER;
+            }
+        }, 500);
+    }
+
     function playChimeAudio() {
         if (!state.soundEnabled) return;
+        if (state.chant && typeof state.chant.strikeBowl === 'function') {
+            try {
+                state.chant.strikeBowl();
+                return;
+            } catch {}
+        }
         const p2 = getP2();
         if (p2 && typeof p2.playCalmChime === 'function') {
             p2.playCalmChime();
@@ -791,7 +904,7 @@
         }
         const useReduced = forceWebGL ? false : state.reducedMotion;
         try {
-            const mod = await import('/zh/calm-3d.js');
+            const mod = await import('/zh/calm-3d.js?v=20261225');
             if (!mod || typeof mod.createCalmScene !== 'function') {
                 state.webglSupported = false;
                 setRenderMode('fallback');
@@ -844,7 +957,7 @@
                 if (typeof state.scene.setPaused === 'function') state.scene.setPaused(false);
                 if (typeof state.scene.resize === 'function') state.scene.resize();
             } catch {}
-            showToast('已切回 3D 水镜金钵模式');
+            showToast('已切回 3D 静坐场景');
             return;
         }
 
@@ -855,7 +968,7 @@
 
         const ok = await initScene(true);
         if (ok) {
-            showToast('已开启 3D 水镜金钵模式');
+            showToast('已开启 3D 静坐场景');
         } else {
             showToast('当前环境暂不支持 WebGL，已保持 2D 节能水镜模式');
         }
@@ -1079,7 +1192,14 @@
         renderPresenceUI();
         postMeditationComplete();
 
-        openCompletionOverlay();
+        if (state.renderMode === 'webgl') {
+            // 先让小行者合十微笑浮起，再弹出圆满卡片
+            window.setTimeout(() => {
+                if (state.completed) openCompletionOverlay();
+            }, 2600);
+        } else {
+            openCompletionOverlay();
+        }
     }
 
     /* =========================================================
@@ -1331,15 +1451,21 @@
     }
 
     function toggleSound() {
-        state.soundEnabled = !state.soundEnabled;
+        if (state.soundEnabled && state.audioCtx && state.audioCtx.state !== 'running') {
+            state.soundEnabled = true;
+        } else {
+            state.soundEnabled = !state.soundEnabled;
+        }
+        saveSoundPreference(state.soundEnabled);
         if (dom.soundBtn) {
             dom.soundBtn.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
         }
+        syncChant();
         if (state.soundEnabled) {
             playChimeAudio();
-            showToast('已开启颂钵清音');
+            showToast('梵音已起');
         } else {
-            showToast('已静音颂钵');
+            showToast('已静音');
         }
     }
 
@@ -1415,6 +1541,7 @@
             } else {
                 state.wasRunningBeforeHide = false;
             }
+            syncChant();
         } else {
             if (state.renderMode === 'webgl' && state.scene && typeof state.scene.setPaused === 'function') {
                 try {
@@ -1430,6 +1557,7 @@
                 state.wasRunningBeforeHide = false;
                 startBreathing();
             }
+            syncChant();
         }
     }
 
@@ -1531,6 +1659,10 @@
 
         document.addEventListener('keydown', handleKeydown);
         document.addEventListener('visibilitychange', handleVisibilityChange);
+        // 持续保留捕获监听，便于自动播放被拒或 iOS 来电中断后恢复音频
+        ['pointerdown', 'touchend', 'click', 'keydown'].forEach(type => {
+            document.addEventListener(type, handleAudioUnlockGesture, true);
+        });
 
         let resizeRaf = null;
         window.addEventListener('resize', () => {
@@ -1562,6 +1694,10 @@
         if (state.reducedMotion) {
             setRenderMode('fallback');
         }
+        state.soundEnabled = loadSoundPreference();
+        if (dom.soundBtn) {
+            dom.soundBtn.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
+        }
         state.zenProfile = loadProfile();
         state.holdings = loadLocalHoldings();
         parseUrlParams();
@@ -1580,6 +1716,7 @@
         // Load catalog snapshot, 3D scene, and live presence concurrently
         loadCatalogSnapshot();
         initPresence();
+        initChant();
         await initScene(false);
     }
 

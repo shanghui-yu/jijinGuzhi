@@ -764,8 +764,10 @@ body.hud-hidden .calm-sitters-popover {
     border-radius: 999px;
     font: 500 12.5px/1.4 var(--font-serif);
     letter-spacing: 0.1em;
-    color: rgba(247, 245, 239, 0.78);
-    text-shadow: 0 2px 12px rgba(4, 15, 11, 0.85);
+    color: rgba(247, 245, 239, 0.88);
+    background: rgba(7, 27, 21, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: opacity 0.4s ease;
     text-align: center;
 }
