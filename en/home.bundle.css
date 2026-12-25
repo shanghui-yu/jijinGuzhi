@@ -582,6 +582,7 @@ transition:background .2s, border-color .2s, transform .2s var(--ease);
 .guide-main { max-width:1280px; width:calc(100% - 56px); margin:0 auto; padding:14px 0 10px; }
 .guide-section { margin-top:22px; padding:26px 28px; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow-card); scroll-margin-top:80px; }
 .guide-section > p, .guide-section > ul > li, .guide-section > ol > li { max-width:75ch; }
+html[lang=en] .guide-section > p, html[lang=en] .guide-section > ul > li, html[lang=en] .guide-section > ol > li { max-width:730px; }
 .section-head { display:flex; align-items:flex-start; gap:16px; margin-bottom:20px; }
 .section-no {
 flex-shrink:0; width:40px; height:40px; border-radius:11px; display:grid; place-items:center;
@@ -988,7 +989,7 @@ html[lang=en] .faq details[open] > p { animation:none; }
 }
 html[lang=en] .guide-section[aria-labelledby=guides-title] .section-no { font-size:0; gap:0; }
 html[lang=en] .guide-section[aria-labelledby=guides-title] .section-no::after { content:'Learn'; margin-left:10px; font-size:11px; }
-html[lang=en] .faq details > p { max-width:75ch; }
+html[lang=en] .faq details > p { max-width:730px; }
 html[lang=en] .faq summary { font:600 14.5px/1.45 var(--sans); }
 @media (min-width:1001px) { html[lang=en] .debt-page .tool-form { position:static; max-height:none; overflow:visible; } }
 @media (min-width:801px) { html[lang=en] .tool-cards > .tool-card:last-child:nth-child(odd) { grid-column:1 / -1; } }

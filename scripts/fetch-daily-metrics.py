@@ -642,8 +642,11 @@ daily_status = defaultdict(Counter)
 daily_total = Counter()
 daily_bots = defaultdict(lambda: defaultdict(Counter))
 daily_google_paths = defaultdict(Counter)
+daily_google_spoof = Counter()
 daily_bing_paths = defaultdict(Counter)
 daily_api = defaultdict(lambda: defaultdict(Counter))
+daily_calm_page = defaultdict(lambda: {"status": Counter(), "ips": set()})
+daily_meditation = defaultdict(lambda: defaultdict(lambda: {"status": Counter(), "ips": set()}))
 
 for lf in relevant_logs:
     opener = gzip.open if lf.endswith(".gz") else open
@@ -660,14 +663,30 @@ for lf in relevant_logs:
             daily_status[day][status] += 1
             parts = req.split(" ")
             path = parts[1] if len(parts) >= 2 else req
+            clean_path = path.split("?", 1)[0]
+            is_bot_ua = False
             for bname, bre in bot_patterns:
                 if bre.search(ua):
+                    is_bot_ua = True
+                    if bname == "googlebot" and not ip.startswith("66.249."):
+                        if status != "444":
+                            daily_google_spoof[day] += 1
+                        break
                     daily_bots[day][bname][status] += 1
                     if bname == "googlebot" and status != "444":
                         daily_google_paths[day][(status, path)] += 1
                     if bname == "bingbot" and status != "444":
                         daily_bing_paths[day][(status, path)] += 1
                     break
+            if clean_path in ("/zh/calm.html", "/zh/calm") and not is_bot_ua and status != "444":
+                daily_calm_page[day]["status"][status] += 1
+                daily_calm_page[day]["ips"].add(ip)
+            elif clean_path.startswith("/api/meditation/"):
+                action = clean_path.split("/api/meditation/", 1)[1].strip("/")
+                if action == "status":
+                    action = "status_room" if "room=" in path else "status_badge"
+                daily_meditation[day][action]["status"][status] += 1
+                daily_meditation[day][action]["ips"].add(ip)
             for prefix in ["/api/tx-quote", "/api/sina-fund", "/api/server-time", "/api/meditation", "/api/fund-valuation", "/api/market-delay", "/api/market"]:
                 if path.startswith(prefix):
                     daily_api[day][prefix][status] += 1
@@ -679,8 +698,17 @@ for day in sorted(daily_total.keys(), key=lambda d: datetime.strptime(d, "%d/%b/
         "total": daily_total[day],
         "status": dict(daily_status[day]),
         "bots": {b: dict(c) for b, c in sorted(daily_bots[day].items())},
+        "googlebot_spoof_non444": daily_google_spoof[day],
         "googlebot_non444": {f"{s} {p}": c for (s, p), c in daily_google_paths[day].most_common(15)},
         "bingbot_non444": {f"{s} {p}": c for (s, p), c in daily_bing_paths[day].most_common(15)},
+        "calm_page": {
+            "status": dict(daily_calm_page[day]["status"]),
+            "uniq_ips": len(daily_calm_page[day]["ips"]),
+        },
+        "meditation": {
+            act: {"status": dict(d["status"]), "uniq_ips": len(d["ips"])}
+            for act, d in sorted(daily_meditation[day].items())
+        },
         "api": {k: dict(v) for k, v in sorted(daily_api[day].items())},
     }
 res["nginx_daily"] = days_out
@@ -966,14 +994,28 @@ def render_markdown(data: dict[str, Any]) -> str:
             c5 = sum(int(v) for k, v in st.items() if str(k).startswith("5"))
             bots = info.get("bots") or {}
             g_cnt = sum((bots.get("googlebot") or {}).values()) - (bots.get("googlebot") or {}).get("444", 0)
+            g_spoof = int(info.get("googlebot_spoof_non444") or 0)
+            g_label = f"`{g_cnt}`（伪造 UA `{g_spoof}`）" if g_spoof else f"`{g_cnt}`"
             b_cnt = sum((bots.get("bingbot") or {}).values()) - (bots.get("bingbot") or {}).get("444", 0)
             lines.append(
-                f"- **Nginx `{day}`**：总请求 **{info.get('total')}**（`200`: {st.get('200', 0)}, `301`: {st.get('301', 0)}, `444`: {st.get('444', 0)}, `499`: {st.get('499', 0)}, **`5xx`: {c5}**）· 真爬（非444）Google `{g_cnt}` / Bing `{b_cnt}`"
+                f"- **Nginx `{day}`**：总请求 **{info.get('total')}**（`200`: {st.get('200', 0)}, `301`: {st.get('301', 0)}, `444`: {st.get('444', 0)}, `499`: {st.get('499', 0)}, **`5xx`: {c5}**）· 真爬（Google `66.249.*` 非444）Google {g_label} / Bing `{b_cnt}`"
             )
             if info.get("googlebot_non444"):
                 lines.append(f"  - Googlebot 路径：`{info['googlebot_non444']}`")
             if info.get("bingbot_non444"):
                 lines.append(f"  - Bingbot 路径：`{info['bingbot_non444']}`")
+            cp = info.get("calm_page") or {}
+            med = info.get("meditation") or {}
+            if cp.get("status") or med:
+                med_parts = []
+                for act in ("status_badge", "status_room", "heartbeat", "leave", "complete"):
+                    ad = med.get(act)
+                    if ad:
+                        st_s = "/".join(f"{k}:{v}" for k, v in sorted((ad.get("status") or {}).items()))
+                        med_parts.append(f"`{act}` {st_s} ({ad.get('uniq_ips', 0)} IP)")
+                cp_st = "/".join(f"{k}:{v}" for k, v in sorted((cp.get("status") or {}).items())) or "0"
+                med_str = " · ".join(med_parts) if med_parts else "无"
+                lines.append(f"  - 静坐室：`/zh/calm.html` {cp_st} ({cp.get('uniq_ips', 0)} IP) | `/api/meditation/*` {med_str}")
         errs = origin.get("error_logs") or {}
         lines.append(f"- **Nginx error.log**：`{errs}`")
         pe = origin.get("product_events") or {}

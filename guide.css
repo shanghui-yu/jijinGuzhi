@@ -47,6 +47,8 @@ body.guide-page { margin:0; font-family:var(--sans); color:var(--text); line-hei
 .guide-main { max-width:1280px; width:calc(100% - 56px); margin:0 auto; padding:14px 0 10px; }
 .guide-section { margin-top:22px; padding:26px 28px; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow-card); scroll-margin-top:80px; }
 .guide-section > p, .guide-section > ul > li, .guide-section > ol > li { max-width:75ch; }
+/* Sora (loaded via font-display:swap) has a much wider 0 glyph than system fallback fonts; avoid 75ch width jumps on English pages. */
+html[lang=en] .guide-section > p, html[lang=en] .guide-section > ul > li, html[lang=en] .guide-section > ol > li { max-width:730px; }
 .section-head { display:flex; align-items:flex-start; gap:16px; margin-bottom:20px; }
 .section-no {
     flex-shrink:0; width:40px; height:40px; border-radius:11px; display:grid; place-items:center;
