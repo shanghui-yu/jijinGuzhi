@@ -20,6 +20,7 @@ import re
 import sys
 import tempfile
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -68,6 +69,39 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CODE_RE = re.compile(r"^\d{6}$")
 BEIJING_TZ = timezone(timedelta(hours=8))
 
+EASTMONEY_MOBILE_HEADERS = {
+    "User-Agent": "okhttp/3.12.13",
+    "Referer": "https://mpservice.com/516939c37bdb4ba2b1138c50cf69a2e1/release/pages/home/index",
+    "Accept": "application/json, text/plain, */*",
+    "Cache-Control": "no-cache",
+}
+EASTMONEY_WEB_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Referer": "https://fundf10.eastmoney.com/",
+    "Accept": "application/json, text/plain, */*",
+    "Cache-Control": "no-cache",
+}
+SINA_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Referer": "https://finance.sina.com.cn/",
+    "Cache-Control": "no-cache",
+}
+_EASTMONEY_RATE_LOCK = threading.Lock()
+_EASTMONEY_NEXT_AT = 0.0
+EASTMONEY_MIN_INTERVAL_SEC = 0.25
+
+
+def _pace_eastmoney(url: str) -> None:
+    global _EASTMONEY_NEXT_AT
+    if "fundmobapi.eastmoney.com" not in url:
+        return
+    with _EASTMONEY_RATE_LOCK:
+        now = time.monotonic()
+        wait = _EASTMONEY_NEXT_AT - now
+        if wait > 0:
+            time.sleep(wait)
+        _EASTMONEY_NEXT_AT = max(now, _EASTMONEY_NEXT_AT) + EASTMONEY_MIN_INTERVAL_SEC
+
 
 def log(msg: str) -> None:
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -83,20 +117,30 @@ def fetch_text(url: str, timeout: int = 12, retries: int = 2, encoding: str = "u
     if headers:
         req_headers.update(headers)
     last_err = None
-    for _ in range(retries + 1):
+    for attempt in range(retries + 1):
         try:
+            _pace_eastmoney(url)
             req = urllib.request.Request(url, headers=req_headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 if resp.status != 200:
                     raise RuntimeError(f"HTTP {resp.status}")
                 return resp.read().decode(encoding, errors="replace")
+        except urllib.error.HTTPError as err:
+            last_err = err
+            if attempt < retries and err.code in (403, 429, 500, 502, 503, 504):
+                time.sleep(0.8 * (2 ** attempt))
+                continue
+            if attempt >= retries or err.code not in (403, 429, 500, 502, 503, 504):
+                break
         except Exception as err:
             last_err = err
+            if attempt < retries:
+                time.sleep(0.8 * (2 ** attempt))
     raise RuntimeError(f"Failed fetching {url}: {last_err}")
 
 
-def fetch_json(url: str, timeout: int = 12, retries: int = 2) -> dict:
-    return json.loads(fetch_text(url, timeout=timeout, retries=retries))
+def fetch_json(url: str, timeout: int = 12, retries: int = 2, headers: dict | None = None) -> dict:
+    return json.loads(fetch_text(url, timeout=timeout, retries=retries, headers=headers))
 
 
 def escape_html(value: str) -> str:
@@ -175,16 +219,59 @@ def fetch_fund_mobile(endpoint: str, code: str, extra: dict | None = None) -> di
         "plat": "Android",
         "appType": "ttjj",
         "product": "EFund",
-        "Version": "1",
-        "deviceid": "local",
+        "Version": "6.5.5",
+        "deviceid": "ttjj_android_1",
     }
     if extra:
         params.update(extra)
     qs = urllib.parse.urlencode(params)
-    payload = fetch_json(f"https://fundmobapi.eastmoney.com/FundMNewApi/{endpoint}?{qs}", timeout=12, retries=2)
+    payload = fetch_json(
+        f"https://fundmobapi.eastmoney.com/FundMNewApi/{endpoint}?{qs}",
+        timeout=12,
+        retries=2,
+        headers=EASTMONEY_MOBILE_HEADERS,
+    )
     if payload.get("Success") is not True or payload.get("ErrCode") != 0:
         raise RuntimeError(f"{endpoint} returned ErrCode={payload.get('ErrCode')}")
     return payload
+
+
+def fetch_sina_official_navs(codes: list[str]) -> dict[str, dict]:
+    found: dict[str, dict] = {}
+    valid_codes = [c for c in codes if CODE_RE.match(str(c or ""))]
+    for i in range(0, len(valid_codes), 30):
+        chunk = valid_codes[i:i + 30]
+        symbols = ",".join(f"f_{c}" for c in chunk)
+        try:
+            text = fetch_text(
+                f"https://hq.sinajs.cn/list={symbols}",
+                timeout=12,
+                retries=2,
+                encoding="gb18030",
+                headers=SINA_HEADERS,
+            )
+            for match in re.finditer(r'var\s+hq_str_f_(\d{6})="([^"]*)";', text):
+                code = match.group(1)
+                fields = match.group(2).split(",")
+                if len(fields) < 5:
+                    continue
+                name = fields[0].strip()
+                nav = nullable_float(fields[1])
+                prev_nav = nullable_float(fields[3])
+                pdate = fields[4].strip()
+                if not DATE_RE.match(pdate) or nav is None or nav <= 0:
+                    continue
+                nav_chgrt = round((nav / prev_nav - 1.0) * 100.0, 2) if prev_nav and prev_nav > 0 else None
+                found[code] = {
+                    "FCODE": code,
+                    "SHORTNAME": name,
+                    "NAV": f"{nav:.4f}",
+                    "PDATE": pdate,
+                    "NAVCHGRT": nav_chgrt,
+                }
+        except Exception as err:
+            log(f"WARN sina official NAV fallback failed: {err}")
+    return found
 
 
 def fetch_tencent_daily_returns(kline_symbol: str, kline_cache: dict[str, dict[str, float]], limit: int = 45, cache_lock: threading.Lock | None = None) -> dict[str, float]:
@@ -225,19 +312,43 @@ def fetch_tencent_daily_returns(kline_symbol: str, kline_cache: dict[str, dict[s
 
 
 def fetch_fund_nav_history(code: str, limit: int = 45) -> dict[str, dict]:
+    history: dict[str, dict] = {}
     try:
         payload = fetch_fund_mobile("FundMNHisNetList", code, {"pageIndex": "1", "pageSize": str(limit)})
         datas = payload.get("Datas") or []
-        history: dict[str, dict] = {}
         for row in datas:
             d = str(row.get("FSRQ") or "")
             nav = nullable_float(row.get("DWJZ"))
             pct = nullable_float(row.get("JZZZL"))
             if DATE_RE.match(d) and nav is not None and nav > 0:
                 history[d] = {"nav": nav, "pct": pct}
-        return history
     except Exception:
-        return {}
+        pass
+    if history:
+        return history
+    try:
+        page_size = min(max(int(limit), 1), 40)
+        qs = urllib.parse.urlencode({
+            "fundCode": code,
+            "pageIndex": "1",
+            "pageSize": str(page_size),
+        })
+        payload = fetch_json(
+            f"https://api.fund.eastmoney.com/f10/lsjz?{qs}",
+            timeout=12,
+            retries=1,
+            headers=EASTMONEY_WEB_HEADERS,
+        )
+        rows = ((payload.get("Data") or {}).get("LSJZList")) or []
+        for row in rows:
+            d = str(row.get("FSRQ") or "")
+            nav = nullable_float(row.get("DWJZ"))
+            pct = nullable_float(row.get("JZZZL"))
+            if DATE_RE.match(d) and nav is not None and nav > 0:
+                history[d] = {"nav": nav, "pct": pct}
+    except Exception:
+        pass
+    return history
 
 
 def fetch_etf_daily_returns(etf_code: str, nav_cache: dict[str, dict[str, float]], limit: int = 45, cache_lock: threading.Lock | None = None) -> dict[str, float]:
@@ -1212,18 +1323,30 @@ def fetch_latest_profiles_and_snapshot(
             "plat": "Android",
             "appType": "ttjj",
             "product": "EFund",
-            "Version": "1",
-            "deviceid": "web",
+            "Version": "6.5.5",
+            "deviceid": "ttjj_android_1",
             "Fcodes": ",".join(chunk),
         })
-        nav_payload = fetch_json(f"https://fundmobapi.eastmoney.com/FundMNewApi/FundMNFInfo?{nav_qs}")
-        datas = nav_payload.get("Datas")
-        if isinstance(datas, list):
-            for item in datas:
-                if isinstance(item, dict) and item.get("FCODE"):
-                    nav_by_code[str(item["FCODE"])] = item
+        try:
+            nav_payload = fetch_json(
+                f"https://fundmobapi.eastmoney.com/FundMNewApi/FundMNFInfo?{nav_qs}",
+                headers=EASTMONEY_MOBILE_HEADERS,
+            )
+            datas = nav_payload.get("Datas")
+            if isinstance(datas, list):
+                for item in datas:
+                    if isinstance(item, dict) and item.get("FCODE"):
+                        nav_by_code[str(item["FCODE"])] = item
+        except Exception as err:
+            log(f"WARN FundMNFInfo batch failed ({err}), will fall back to Sina official NAV")
+    missing_nav_codes = [c for c in codes if c not in nav_by_code]
+    if missing_nav_codes:
+        sina_navs = fetch_sina_official_navs(missing_nav_codes)
+        if sina_navs:
+            log(f"Recovered {len(sina_navs)}/{len(missing_nav_codes)} official NAVs from Sina fallback.")
+            nav_by_code.update(sina_navs)
     if not nav_by_code:
-        raise RuntimeError("Empty Datas from Eastmoney FundMNFInfo")
+        raise RuntimeError("Empty Datas from Eastmoney FundMNFInfo and Sina official NAV fallback")
 
     today = beijing_today()
     kline_cache: dict[str, dict[str, float]] = {}
@@ -1429,7 +1552,7 @@ def fetch_latest_profiles_and_snapshot(
 
     profiles: list[dict] = []
     snapshot_funds: dict[str, dict] = {}
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         for code, profile, snap_entry in pool.map(process_one, valid_codes):
             profiles.append(profile)
             if snap_entry:
