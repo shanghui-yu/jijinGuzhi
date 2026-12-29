@@ -1,0 +1,32 @@
+{
+  "name": "china-fund-valuation-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for real-time China mutual fund estimates, official NAVs, portfolio look-through penetration, and 30-day reconciliation error powered by 113688.xyz.",
+  "type": "module",
+  "bin": {
+    "china-fund-valuation-mcp": "./src/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://113688.xyz/zh/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shanghui-yu/jijinGuzhi.git",
+    "directory": "mcp/china-fund-valuation-mcp"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "china-fund",
+    "fund-valuation",
+    "mutual-fund",
+    "etf",
+    "personal-finance"
+  ],
+  "license": "MIT"
+}

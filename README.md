@@ -39,6 +39,16 @@
 
 ---
 
+## 浏览器扩展（Edge / Chrome）
+
+轻量免登录 Manifest V3 弹窗扩展，支持盘中估值、自选金额汇总与一键跳转到 `113688.xyz/zh/` 持仓穿透与回撤静坐室。源码与上架文案见 [extension/README.md](extension/README.md)。
+
+## MCP Server（AI 助手接入）
+
+零依赖 Node 22 stdio MCP 服务 [`china-fund-valuation-mcp`](mcp/china-fund-valuation-mcp/README.md)，提供 4 个工具：`search_china_fund`、`get_fund_valuation`、`analyze_portfolio_penetration`、`get_fund_reconciliation`，可直接接入 Claude Desktop / Cursor / Antigravity。
+
+---
+
 ## 技术架构与本地校验
 
 - **架构**：纯静态站点 + 轻量前端零框架（Vanilla JS/CSS）+ Node 22 静态构建（`_src/build.mjs`）。
