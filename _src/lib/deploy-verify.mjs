@@ -5,8 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-export const excludedDirectories = new Set(['.git', '_src', 'tests', 'output', 'scripts', 'diagnostics', 'deployment', '.playwright-cli', '.claude']);
-export const excludeFile = name => name === '.DS_Store' || name === '.gitignore' || name === '.env' || name.startsWith('.env.') || name === 'GEMINI.md' || name.startsWith('._') || /^.*\.backup.*\.html$/.test(name);
+export const excludedDirectories = new Set(['.git', '_src', 'tests', 'output', 'scripts', 'diagnostics', 'deployment', 'extension', 'mcp', '.playwright-cli', '.claude']);
+export const excludeFile = name => name === '.DS_Store' || name === '.gitignore' || name === '.env' || name.startsWith('.env.') || name === 'GEMINI.md' || name === 'README.md' || name.startsWith('._') || /^.*\.backup.*\.html$/.test(name);
 const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
 
 export async function siteManifest(root) {

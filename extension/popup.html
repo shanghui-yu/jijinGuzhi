@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>持仓视界 · 基金实时估值</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-32.png" alt="" width="20" height="20" />
+      <span>持仓视界</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="refresh-btn" class="icon-btn" type="button" title="刷新估值">刷新</button>
+      <a class="full-link" href="https://113688.xyz/zh/?utm_source=browser_ext" target="_blank" rel="noopener noreferrer">完整版 ↗</a>
+    </div>
+  </header>
+
+  <section class="summary" id="summary-box">
+    <div class="summary-main">
+      <span class="summary-label" id="summary-label">今日预估盈亏</span>
+      <strong class="summary-value mono" id="summary-value">—</strong>
+    </div>
+    <div class="summary-meta">
+      <span class="mono" id="summary-pct">—</span>
+      <span class="summary-sub" id="summary-sub">加载中…</span>
+    </div>
+  </section>
+
+  <section class="add-bar">
+    <div class="search-wrap">
+      <input id="search-input" type="text" placeholder="输入基金代码或名称（如 161725 / 白酒）" autocomplete="off" />
+      <ul id="suggest-list" class="suggest-list" hidden></ul>
+    </div>
+    <input id="amount-input" class="amount-input mono" type="number" min="0" step="100" placeholder="金额(可选)" />
+    <button id="add-btn" class="add-btn" type="button">添加</button>
+  </section>
+
+  <div id="status-bar" class="status-bar" hidden></div>
+
+  <main id="fund-list" class="fund-list" aria-live="polite"></main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://113688.xyz/zh/?utm_source=browser_ext#penetration" target="_blank" rel="noopener noreferrer">持仓穿透</a>
+      <a href="https://113688.xyz/zh/calm.html?utm_source=browser_ext" target="_blank" rel="noopener noreferrer">回撤静坐室</a>
+      <a href="https://113688.xyz/tools/return.html?utm_source=browser_ext" target="_blank" rel="noopener noreferrer">收益计算</a>
+    </div>
+    <p class="disclaimer">估值仅供参考，以基金公司公布净值为准</p>
+  </footer>
+
+  <script src="lib/valuation.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

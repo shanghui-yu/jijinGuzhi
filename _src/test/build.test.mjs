@@ -410,7 +410,7 @@ test('Marker insertion is idempotent and preserves all original whitespace', () 
 test('Deployment manifest hashes every included file and matches rsync exclusions without network access', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'holdings-vista-manifest-'));
   try {
-    const files = ['index.html', 'en/feed.xml', 'en/learn/article.html', '_src/private.md', 'tests/a.cjs', 'output/a.png', 'diagnostics/a.txt', 'deployment/a.sh', '.playwright-cli/a.txt', '.claude/a.txt', 'en/a.backup-old.html', '.DS_Store', 'en/._article.html', 'sub/_src/a.md'];
+    const files = ['index.html', 'en/feed.xml', 'en/learn/article.html', 'README.md', 'extension/manifest.json', 'mcp/china-fund-valuation-mcp/package.json', '_src/private.md', 'tests/a.cjs', 'output/a.png', 'diagnostics/a.txt', 'deployment/a.sh', '.playwright-cli/a.txt', '.claude/a.txt', 'en/a.backup-old.html', '.DS_Store', 'en/._article.html', 'sub/_src/a.md'];
     for (const file of files) {
       await mkdir(path.dirname(path.join(root, file)), { recursive: true });
       await writeFile(path.join(root, file), file);

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "持仓视界 · 场外基金实时估值",
+  "version": "1.0.0",
+  "description": "轻量免登录的场外基金盘中实时估值与持仓盈亏速查，支持 30 日误差追踪与一键打开持仓穿透。",
+  "homepage_url": "https://113688.xyz/zh/",
+  "permissions": ["storage"],
+  "host_permissions": ["https://113688.xyz/*"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "持仓视界 · 基金实时估值",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  }
+}
